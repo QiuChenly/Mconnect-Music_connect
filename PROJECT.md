@@ -11,7 +11,7 @@
 | 名称 | Mconnect |
 | 版本 | 1.7.1+36 |
 | Application ID | com.mconnect.mconnect |
-| 技术栈 | Flutter 3.47.5 / Dart 3.13.4 |
+| 技术栈 | Flutter 3.19.6 / Dart 3.3.4 |
 | 平台 | Android（主）+ Windows 桌面端口（`windows/`，含自研原生悬浮歌词窗口与 Inno Setup 安装器） |
 | 架构 | Feature-first + 平台抽象层 |
 | 状态管理 | Riverpod |
@@ -413,8 +413,8 @@ class LyricsDocument {
 
 ### 6.1 环境要求
 
-- Flutter 3.47.5 (路径: `%USERPROFILE%\flutter\flutter`)
-- Dart 3.13.4
+- Flutter 3.19.6 (路径: `%USERPROFILE%\flutter\flutter`)（API19 移植：最后支持 minSdk 19 的 Flutter 版本）
+- Dart 3.3.4
 - Android SDK
 - Java 17
 
@@ -537,11 +537,10 @@ dart run scripts/test_kugou_info.dart
 | shimmer | ^3.0.0 | 加载动画（骨架屏） |
 | flutter_svg | ^2.0.10+1 | SVG 渲染 |
 | liquid_glass_widgets | ^1.7.2 | 液态玻璃底栏与控件（1.0.0 起有破坏性重命名，底栏必须用 `GlassTabBar.bottom`） |
-| mobile_scanner | ^5.2.0 | 二维码扫描 |
 | qr_flutter | ^4.1.0 | 二维码生成 |
 | pointycastle | ^3.9.1 | AES/RSA |
 | encrypt | ^5.0.3 | AES 加密 |
-| intl | 0.20.3 | 国际化（**精确锁定**，不带 `^`） |
+| intl | 0.18.1 | 国际化（**精确锁定**，不带 `^`；API19 移植：与 Flutter 3.19 的 flutter_localizations 对齐） |
 | charset | ^2.0.1 | GBK/GB18030 解码（用户提供的 `.lrc` 常是 GBK，只按 UTF-8 解会乱码） |
 | collection | ^1.19.0 | 集合工具 |
 | json_annotation | ^4.9.0 | JSON 序列化注解 |
