@@ -1,5 +1,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+    <!-- API19 移植：sqlite3_flutter_libs 0.5.42 声明 minSdk 21，这里用 tools:overrideLibrary
+         强制允许合并到 minSdk 19；libsqlite3 的 so 本身没有高于 API19 的符号强依赖，
+         仅影响打包校验（与 PiliPala 对高版本插件库的处理方式一致）。 -->
+    <!-- API19 移植：home_widget 0.5.0 引入了 androidx.glance:glance-appwidget:1.0.0
+         （minSdk 21），但本项目的小组件走 RemoteViews（MconnectWidgetProvider），
+         运行时不会触达 Glance 代码，overrideLibrary 允许合并到 minSdk 19。 -->
+    <uses-sdk tools:overrideLibrary="eu.simonbinder.sqlite3_flutter_libs,androidx.glance,androidx.glance.appwidget,androidx.glance.appwidget.proto,androidx.glance.appwidget.lazy,androidx.glance.layout,androidx.glance.text,androidx.glance.action,androidx.glance.background,androidx.glance.compose,androidx.glance.unit,androidx.glance.color,androidx.glance.preview,androidx.glance.content,androidx.glance.size,androidx.glance.state,androidx.glance.theme,androidx.glance.weiget,androidx.glance.remoteeviews,androidx.glance.appwidget.remoteeviews,androidx.compose.ui.graphics,androidx.compose.ui.unit,androidx.compose.ui.geometry,androidx.compose.runtime,androidx.compose.ui.util"/>
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
@@ -13,9 +20,11 @@
         android:maxSdkVersion="28"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <!-- API19 移植：Android 4.4 的 Dalvik 不会自动挂载 classes2/classes3.dex，
+         由 MconnectApplication 在 attachBaseContext 最早处调用 MultiDex.install。 -->
     <application
         android:label="Mconnect"
-        android:name="${applicationName}"
+        android:name=".MconnectApplication"
         android:icon="@mipmap/ic_launcher"
         android:networkSecurityConfig="@xml/network_security_config">
         <activity

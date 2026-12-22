@@ -1,0 +1,85 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+
+def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
+if (flutterVersionCode == null) {
+    flutterVersionCode = '1'
+}
+
+def flutterVersionName = localProperties.getProperty('flutter.versionName')
+if (flutterVersionName == null) {
+    flutterVersionName = '1.0'
+}
+
+android {
+    namespace "com.mconnect.mconnect"
+    compileSdk flutter.compileSdkVersion
+    // API19 移植：本机 SDK 未装 Flutter 3.19 默认的 23.1.7779620，
+    // 使用已安装的 27.0.12077973（与 PiliPala 一致）。
+    ndkVersion "27.0.12077973"
+
+    // API19 移植：AGP 7.2.0 只能运行在 JDK 11 上，Java/Kotlin 目标统一降到 11。
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    kotlinOptions {
+        jvmTarget = '11'
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+
+    defaultConfig {
+        applicationId "com.mconnect.mconnect"
+        // API19 移植：上游 minSdk 24，降到 19（Android 4.4.4 / Dalvik）。
+        // Flutter 3.19.6 是官方最后支持 API19 的稳定版。
+        minSdkVersion 19
+        targetSdkVersion flutter.targetSdkVersion
+        versionCode flutterVersionCode.toInteger()
+        versionName flutterVersionName
+        // API19 移植：Android 4.4 不自动加载 classes2/classes3.dex，需 multidex 挂载。
+        multiDexEnabled true
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.debug
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+    }
+}
+
+flutter {
+    source '../..'
+}
+
+dependencies {
+    implementation "androidx.core:core-ktx:1.13.1"
+    implementation "androidx.documentfile:documentfile:1.0.1"
+    // API19 移植：Android 4.4 的 Dalvik 需要 MultiDex 库挂载附加 dex。
+    implementation "androidx.multidex:multidex:2.0.1"
+}

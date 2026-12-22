@@ -1,0 +1,30 @@
+// API19 移植：Flutter 3.19.6 的工具链只识别 Groovy DSL 的 settings.gradle /
+// build.gradle（不识别 .kts），因此从上游的 .kts 迁移为 Groovy 脚本。
+pluginManagement {
+    def flutterSdkPath = {
+        def properties = new Properties()
+        file("local.properties").withInputStream { properties.load(it) }
+        def flutterSdkPath = properties.getProperty("flutter.sdk")
+        assert flutterSdkPath != null, "flutter.sdk not set in local.properties"
+        return flutterSdkPath
+    }
+    settings.ext.flutterSdkPath = flutterSdkPath()
+
+    includeBuild("${settings.ext.flutterSdkPath}/packages/flutter_tools/gradle")
+
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+plugins {
+    id "dev.flutter.flutter-plugin-loader" version "1.0.0"
+    // API19 移植：AGP 7.2.0 是最后一个支持 JDK 11 的版本，与 Flutter 3.19.6 的 Gradle 插件匹配；
+    // Kotlin 降到 1.9.0（与 PiliPala 已验证组合一致）。
+    id "com.android.application" version "7.2.0" apply false
+    id "org.jetbrains.kotlin.android" version "1.9.0" apply false
+}
+
+include ":app"

@@ -411,7 +411,8 @@ class _GlassTabBarState extends State<GlassTabBar> {
         ? const Color(0x33FFFFFF)
         : const Color(0x26000000);
     final indicatorColor = widget.indicatorColor ??
-        scheme.secondaryContainer.withValues(alpha: isDark ? 0.55 : 0.85);
+        // API19 移植：Flutter 3.19 没有 withValues，改用 withOpacity。
+        scheme.secondaryContainer.withOpacity(isDark ? 0.55 : 0.85);
 
     final bottomRadius = BorderRadius.circular(widget.barBorderRadius);
 

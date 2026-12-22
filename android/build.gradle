@@ -1,0 +1,58 @@
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = '../build'
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+// API19 移植：与 PiliPala 已验证的降级方案一致。
+// 1) 部分插件声明 compileSdk 低于本机已装 SDK（本机只有 android-34 及以上），统一抬到 34；
+// 2) 插件要求 Java 17 / Kotlin jvmTarget 17，但 AGP 7.2 只能跑在 JDK 11 上，
+//    统一降为 Java 11 / jvmTarget 11（只改本应用构建配置，不修改 pub 缓存）。
+subprojects { proj ->
+    proj.afterEvaluate {
+        if (proj.plugins.hasPlugin('com.android.library') || proj.plugins.hasPlugin('com.android.application')) {
+            def currentCompileSdk = proj.android.hasProperty('compileSdkVersion') ? proj.android.compileSdkVersion : null
+            if (currentCompileSdk != null) {
+                def sdkInt = 34
+                try {
+                    if (currentCompileSdk instanceof String && currentCompileSdk.startsWith('android-')) {
+                        sdkInt = Integer.parseInt(currentCompileSdk.substring('android-'.length()))
+                    } else if (currentCompileSdk instanceof Number) {
+                        sdkInt = currentCompileSdk.intValue()
+                    }
+                } catch (ignored) {
+                    sdkInt = 34
+                }
+                if (sdkInt < 34) {
+                    proj.android.compileSdkVersion 34
+                }
+            }
+            def co = proj.android.compileOptions
+            if (co.sourceCompatibility != null && co.sourceCompatibility.toString().contains('17')) {
+                co.sourceCompatibility = JavaVersion.VERSION_11
+            }
+            if (co.targetCompatibility != null && co.targetCompatibility.toString().contains('17')) {
+                co.targetCompatibility = JavaVersion.VERSION_11
+            }
+            if (proj.plugins.hasPlugin('kotlin-android') || proj.plugins.hasPlugin('org.jetbrains.kotlin.android')) {
+                def jvm = proj.android.kotlinOptions.jvmTarget
+                if (jvm != null && jvm.toString() == '17') {
+                    proj.android.kotlinOptions.jvmTarget = '11'
+                }
+            }
+        }
+    }
+}
+
+subprojects {
+    project.evaluationDependsOn(':app')
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}

@@ -63,6 +63,22 @@ class LiquidRoundedSuperellipse extends LiquidShape {
         side: side,
       );
 
+  // API19 移植：Flutter 3.19 的 ShapeBorder 还要求实现 getInnerPath /
+  // getOuterPath / paint（后续版本才提供默认实现），这里委托给等价的
+  // RoundedRectangleBorder。
+
+  @override
+  Path getInnerPath(Rect rect, {TextDirection? textDirection}) =>
+      equivalentOutlinedBorder.getInnerPath(rect, textDirection: textDirection);
+
+  @override
+  Path getOuterPath(Rect rect, {TextDirection? textDirection}) =>
+      equivalentOutlinedBorder.getOuterPath(rect, textDirection: textDirection);
+
+  @override
+  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) =>
+      equivalentOutlinedBorder.paint(canvas, rect, textDirection: textDirection);
+
   @override
   LiquidRoundedSuperellipse copyWith({
     BorderSide? side,
