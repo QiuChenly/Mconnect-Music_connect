@@ -118,9 +118,11 @@ void main() {
 
       await _pump(tester, const DesktopAmbientBackground(child: SizedBox()));
 
+      // API19 移植：Flutter 3.19 的 Color 以 8 位整数存 alpha（withOpacity 量化），
+      // 0.55 会落成 140/255≈0.549，这里按 1/255 的量化误差做容差比较。
       expect(
         _surface(tester).color.aCompat,
-        desktopAmbientSurfaceAlpha(backdropActive: true),
+        closeTo(desktopAmbientSurfaceAlpha(backdropActive: true), 1 / 255),
       );
       expect(
         _surface(tester).color.aCompat,

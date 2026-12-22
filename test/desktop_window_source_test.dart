@@ -35,7 +35,8 @@ void main() {
     expect(source, contains("Key('desktop-route-opaque-backing')"));
     expect(
       source,
-      contains('surfaceContainerLow.withOpacity(1.0)'),
+      // API19 移植：Flutter 3.19 无 surfaceContainerLow，改用兼容扩展属性。
+      contains('surfaceContainerLowCompat.withOpacity(1.0)'),
       reason: 'the route floor must be fully opaque',
     );
     expect(source, contains('SizedBox.expand'));

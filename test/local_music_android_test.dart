@@ -26,7 +26,9 @@ void main() {
   });
 
   test('Android build includes DocumentFile for SAF traversal', () {
-    final buildFile = File('android/app/build.gradle.kts').readAsStringSync();
+    // API19 移植：Android 工程已从 Kotlin DSL 迁移为 Groovy DSL，
+    // 这里读取实际存在的 android/app/build.gradle。
+    final buildFile = File('android/app/build.gradle').readAsStringSync();
 
     expect(buildFile, contains('androidx.documentfile:documentfile'));
   });

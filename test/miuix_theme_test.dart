@@ -279,14 +279,16 @@ void main() {
       };
       expect(slots.values, everyElement(isNotNull));
       for (final entry in slots.entries) {
+        // API19 移植：Flutter 3.19 的 Color 以 8 位整数存 alpha（withOpacity 量化），
+        // 0.08 会落成 20/255≈0.0784，这里按 1/255 的量化误差做容差比较。
         expect(
           _overlayAlpha(entry.value, WidgetState.pressed),
-          closeTo(miuixPressedOverlayAlpha, 1e-6),
+          closeTo(miuixPressedOverlayAlpha, 1 / 255),
           reason: 'no press feedback on ${entry.key}',
         );
         expect(
           _overlayAlpha(entry.value, WidgetState.hovered),
-          closeTo(miuixPressedOverlayAlpha / 2, 1e-6),
+          closeTo(miuixPressedOverlayAlpha / 2, 1 / 255),
           reason: 'no hover feedback on ${entry.key}',
         );
         expect(
