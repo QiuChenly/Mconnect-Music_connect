@@ -61,6 +61,12 @@ typedef SongLikeToggle = Future<void> Function(Song song);
 /// Hive/Connectivity.
 typedef OfflineFilePathResolver = Future<String?> Function(Song song);
 
+/// API19 移植：换源缓存失效回调的公开类型别名（从私有命名参数改造而来）。
+typedef InvalidateCrossSource = Future<void> Function(
+  Song song,
+  PlatformType platform,
+);
+
 @visibleForTesting
 PlayerAudioController defaultPlayerAudioControllerFactory() {
   if (PlatformUtils.isAndroid) {
@@ -413,8 +419,7 @@ class PlayerNotifier extends StateNotifier<PlayerState> {
   /// 由 `playerProvider` 注入 `SourceMatchService.invalidateCache`；`null` 时只是
   /// 不做失效。存在的理由：一条"时间上仍有效、但服务端已失效"的直链会被复用满
   /// 整个 TTL（20 分钟），而**没有任何东西**在播放失败时把它作废。
-  final Future<void> Function(Song song, PlatformType platform)?
-  _invalidateCrossSource;
+  final InvalidateCrossSource? _invalidateCrossSource;
 
   /// 失败链最多连续跳几首，防止"整张队列都取不到流"时无限跳（见 [_failureChainSkips]）。
   final int _maxFailureChainSkips;
@@ -503,40 +508,61 @@ class PlayerNotifier extends StateNotifier<PlayerState> {
   bool _isForcingReset = false;
   Future<void>? _recreateInFlight;
 
+  // API19 移植：Dart 3.3 不允许以下划线开头的命名参数（private named
+  // parameters），把 `this._x` 拆成公开命名参数 + 初始化列表赋值。
   PlayerNotifier({
     PlayerAudioController? audioController,
     MusicPlatform Function(PlatformType)? platformResolver,
     PlayerAudioController Function()? audioControllerFactory,
     Duration audioOperationTimeout = const Duration(seconds: 10),
-    this._audioDisposeTimeout = const Duration(seconds: 3),
+    Duration audioDisposeTimeout = const Duration(seconds: 3),
     Duration? qualitySwitchTimeout,
-    this._playbackMemoryStore = const NoopPlayerPlaybackMemoryStore(),
-    this._playbackMemorySaveInterval = const Duration(seconds: 5),
+    PlayerPlaybackMemoryStore playbackMemoryStore =
+        const NoopPlayerPlaybackMemoryStore(),
+    Duration playbackMemorySaveInterval = const Duration(seconds: 5),
     playback_notification.PlaybackNotificationController?
     notificationController,
     PlaybackKeepAliveController? keepAliveController,
     SongLikeResolver? isSongLiked,
-    this._toggleSongLike,
-    this._offlineFilePathResolver,
-    this._crossSourceResolver,
-    this._prefetcher,
-    this._invalidateCrossSource,
-    this._maxFailureChainSkips = 3,
+    SongLikeToggle? toggleSongLike,
+    OfflineFilePathResolver? offlineFilePathResolver,
+    CrossSourceResolver? crossSourceResolver,
+    NextTrackPrefetcher? prefetcher,
+    InvalidateCrossSource? invalidateCrossSource,
+    int maxFailureChainSkips = 3,
     bool Function()? isOfflineModeEnabled,
     bool Function()? isOnline,
-    this._toggleFloatingLyrics,
+    Future<void> Function()? toggleFloatingLyrics,
     bool Function()? isFloatingLyricsEnabled,
-    this._playbackHealthCheckInterval = const Duration(seconds: 5),
-    this._playbackStallThreshold = const Duration(seconds: 12),
-    this._playbackRecoveryCooldown = const Duration(seconds: 30),
-    this._playbackStartupGracePeriod = const Duration(seconds: 8),
-    this._mutexWaitTimeout = const Duration(seconds: 8),
-    this._mutexMaxPending = 8,
-    this._stuckWatchdogInterval = const Duration(seconds: 5),
-    this._stuckWatchdogThreshold = const Duration(seconds: 30),
+    Duration playbackHealthCheckInterval = const Duration(seconds: 5),
+    Duration playbackStallThreshold = const Duration(seconds: 12),
+    Duration playbackRecoveryCooldown = const Duration(seconds: 30),
+    Duration playbackStartupGracePeriod = const Duration(seconds: 8),
+    Duration mutexWaitTimeout = const Duration(seconds: 8),
+    int mutexMaxPending = 8,
+    Duration stuckWatchdogInterval = const Duration(seconds: 5),
+    Duration stuckWatchdogThreshold = const Duration(seconds: 30),
     DateTime Function()? now,
     Random? random,
   }) : _audioController = audioController,
+       _audioDisposeTimeout = audioDisposeTimeout,
+       _playbackMemoryStore = playbackMemoryStore,
+       _playbackMemorySaveInterval = playbackMemorySaveInterval,
+       _toggleSongLike = toggleSongLike,
+       _offlineFilePathResolver = offlineFilePathResolver,
+       _crossSourceResolver = crossSourceResolver,
+       _prefetcher = prefetcher,
+       _invalidateCrossSource = invalidateCrossSource,
+       _maxFailureChainSkips = maxFailureChainSkips,
+       _toggleFloatingLyrics = toggleFloatingLyrics,
+       _playbackHealthCheckInterval = playbackHealthCheckInterval,
+       _playbackStallThreshold = playbackStallThreshold,
+       _playbackRecoveryCooldown = playbackRecoveryCooldown,
+       _playbackStartupGracePeriod = playbackStartupGracePeriod,
+       _mutexWaitTimeout = mutexWaitTimeout,
+       _mutexMaxPending = mutexMaxPending,
+       _stuckWatchdogInterval = stuckWatchdogInterval,
+       _stuckWatchdogThreshold = stuckWatchdogThreshold,
        _random = random ?? Random(),
        _platformResolver = platformResolver ?? PlatformRegistry.get,
        _audioControllerFactory =
@@ -1952,7 +1978,8 @@ class PlayerNotifier extends StateNotifier<PlayerState> {
       final others = List<Song>.from(state.playlist)
         ..removeAt(state.currentIndex);
       others.shuffle(_random);
-      final newPlaylist = <Song>[?current, ...others];
+      // API19 移植：Dart 3.3 不支持 `?expr` 空值省略元素语法，改用 collection-if。
+      final newPlaylist = <Song>[if (current != null) current, ...others];
       _setState(
         state.copyWith(isShuffle: true, playlist: newPlaylist, currentIndex: 0),
       );
@@ -2473,7 +2500,8 @@ final playerProvider = StateNotifierProvider<PlayerNotifier, PlayerState>((
   );
   ref.listen<bool>(
     floatingLyricsProvider.select((state) => state.enabled),
-    (_, _) => notifier.refreshNotificationState(),
+    // API19 移植：Dart 3.3 不允许重复的通配符参数 `_`，第二个参数改名。
+    (_, _enabled) => notifier.refreshNotificationState(),
   );
   return notifier;
 });

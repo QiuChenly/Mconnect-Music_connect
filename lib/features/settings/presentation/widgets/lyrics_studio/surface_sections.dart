@@ -9,6 +9,7 @@ import 'package:mconnect/core/lyrics/lyrics_overlay_sink.dart';
 import 'package:mconnect/features/floating_lyrics/data/sinks/desktop_lyrics_sinks.dart';
 import 'package:mconnect/features/floating_lyrics/presentation/providers/floating_lyrics_provider.dart';
 import 'package:mconnect/features/floating_lyrics/presentation/providers/taskbar_lyrics_provider.dart';
+import '../../../../../core/compat/flutter_compat.dart';
 
 /// The geometry, typography and behaviour half of the lyrics studio.
 ///
@@ -642,7 +643,7 @@ class TaskbarStatusBar extends ConsumerWidget {
       child: Container(
         padding: const EdgeInsets.fromLTRB(12, 6, 6, 6),
         decoration: BoxDecoration(
-          color: theme.colorScheme.surfaceContainerHighest,
+          color: theme.colorScheme.surfaceContainerHighestCompat,
           borderRadius: BorderRadius.circular(8),
         ),
         child: Row(
@@ -798,10 +799,10 @@ class _ColorSwatches extends StatelessWidget {
                         color: preset,
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: preset.toARGB32() == value.toARGB32()
+                          color: preset.toARGB32Compat() == value.toARGB32Compat()
                               ? Theme.of(context).colorScheme.primary
                               : Theme.of(context).colorScheme.outlineVariant,
-                          width: preset.toARGB32() == value.toARGB32() ? 3 : 1,
+                          width: preset.toARGB32Compat() == value.toARGB32Compat() ? 3 : 1,
                         ),
                       ),
                     ),

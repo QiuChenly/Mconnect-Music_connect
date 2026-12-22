@@ -378,7 +378,7 @@ class _PlaylistRow extends StatelessWidget {
     final radius = BorderRadius.circular(tokens.tileRadius);
     final fill = selected
         ? (tokens.glass
-              ? scheme.primaryContainer.withValues(alpha: 0.78)
+              ? scheme.primaryContainer.withOpacity(0.78)
               : scheme.primaryContainer)
         : Colors.transparent;
     return Material(
@@ -387,7 +387,7 @@ class _PlaylistRow extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         borderRadius: radius,
-        hoverColor: scheme.onSurface.withValues(alpha: 0.06),
+        hoverColor: scheme.onSurface.withOpacity(0.06),
         child: Container(
           height: 30,
           padding: const EdgeInsets.symmetric(horizontal: DesktopSpacing.sm),
@@ -723,7 +723,7 @@ class _NavItem extends StatelessWidget {
     final fill = !selected
         ? null
         : tokens.glass
-        ? scheme.primaryContainer.withValues(alpha: 0.78)
+        ? scheme.primaryContainer.withOpacity(0.78)
         : scheme.primaryContainer;
     final contents = Container(
       height: compact ? 30 : 36,
@@ -777,7 +777,7 @@ class _NavItem extends StatelessWidget {
       child: InkWell(
         onTap: onTap ?? () => context.go(path),
         borderRadius: radius,
-        hoverColor: scheme.onSurface.withValues(alpha: 0.06),
+        hoverColor: scheme.onSurface.withOpacity(0.06),
         child: contents,
       ),
     );
@@ -813,7 +813,7 @@ class _ThemeToggle extends ConsumerWidget {
             .setMode(isDark ? ThemeMode.light : ThemeMode.dark),
         borderRadius: radius,
         hoverColor: Theme.of(context).colorScheme.onSurface
-            .withValues(alpha: 0.06),
+            .withOpacity(0.06),
         child: Container(
           height: compact ? 30 : 34,
           padding: EdgeInsets.symmetric(
@@ -863,7 +863,7 @@ class _AccountChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(
           DesignTokens.of(context).tileRadius,
         ),
-        hoverColor: scheme.onSurface.withValues(alpha: 0.06),
+        hoverColor: scheme.onSurface.withOpacity(0.06),
         child: Container(
           height: compact ? 34 : 40,
           padding: EdgeInsets.symmetric(
@@ -876,7 +876,7 @@ class _AccountChip extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: compact ? 12 : 13,
-                backgroundColor: scheme.primary.withValues(alpha: 0.16),
+                backgroundColor: scheme.primary.withOpacity(0.16),
                 child: Icon(
                   Icons.person_outline,
                   size: compact ? 13 : 15,

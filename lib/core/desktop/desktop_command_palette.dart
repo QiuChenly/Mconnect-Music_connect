@@ -85,61 +85,61 @@ class _CommandPaletteDialogState extends ConsumerState<_CommandPaletteDialog> {
         label: l.navSearch,
         hint: 'Ctrl F',
         icon: Icons.search,
-        run: (_, _) => go('/search'),
+        run: (_, _context) => go('/search'),
       ),
       DesktopCommand(
         id: 'discover',
         label: l.navDiscover,
         icon: Icons.explore_outlined,
-        run: (_, _) => go('/'),
+        run: (_, _context) => go('/'),
       ),
       DesktopCommand(
         id: 'library',
         label: l.navLibrary,
         icon: Icons.library_music_outlined,
-        run: (_, _) => go('/library'),
+        run: (_, _context) => go('/library'),
       ),
       DesktopCommand(
         id: 'downloads',
         label: l.navDownloads,
         icon: Icons.download_outlined,
-        run: (_, _) => go('/downloads'),
+        run: (_, _context) => go('/downloads'),
       ),
       DesktopCommand(
         id: 'likes',
         label: l.libraryLikes,
         icon: Icons.favorite_border,
-        run: (_, _) => go('/likes'),
+        run: (_, _context) => go('/likes'),
       ),
       DesktopCommand(
         id: 'history',
         label: l.libraryHistory,
         icon: Icons.history,
-        run: (_, _) => go('/history'),
+        run: (_, _context) => go('/history'),
       ),
       DesktopCommand(
         id: 'stats',
         label: l.statsTitle,
         icon: Icons.insights_outlined,
-        run: (_, _) => go('/listening-stats'),
+        run: (_, _context) => go('/listening-stats'),
       ),
       DesktopCommand(
         id: 'smart',
         label: l.smartPlaylistTitle,
         icon: Icons.auto_awesome_outlined,
-        run: (_, _) => go('/smart-playlists'),
+        run: (_, _context) => go('/smart-playlists'),
       ),
       DesktopCommand(
         id: 'settings',
         label: l.settingsTitle,
         icon: Icons.settings_outlined,
-        run: (_, _) => go('/settings'),
+        run: (_, _context) => go('/settings'),
       ),
       DesktopCommand(
         id: 'player',
         label: l.playerNowPlaying,
         icon: Icons.album_outlined,
-        run: (_, _) {
+        run: (_, _context) {
           Navigator.of(context).pop();
           if (GoRouterState.of(context).uri.path != playerRoutePath) {
             router.push(playerRoutePath);
@@ -160,7 +160,7 @@ class _CommandPaletteDialogState extends ConsumerState<_CommandPaletteDialog> {
         label: l.playerPlay,
         hint: 'Space',
         icon: Icons.play_arrow,
-        run: (_, _) {
+        run: (_, _context) {
           Navigator.of(context).pop();
           player.togglePlay();
         },
@@ -170,7 +170,7 @@ class _CommandPaletteDialogState extends ConsumerState<_CommandPaletteDialog> {
         label: l.playerNext,
         hint: 'Ctrl →',
         icon: Icons.skip_next,
-        run: (_, _) {
+        run: (_, _context) {
           Navigator.of(context).pop();
           player.skipToNext();
         },
@@ -180,7 +180,7 @@ class _CommandPaletteDialogState extends ConsumerState<_CommandPaletteDialog> {
         label: l.playerPrevious,
         hint: 'Ctrl ←',
         icon: Icons.skip_previous,
-        run: (_, _) {
+        run: (_, _context) {
           Navigator.of(context).pop();
           player.skipToPrevious();
         },
@@ -315,7 +315,7 @@ class _CommandPaletteDialogState extends ConsumerState<_CommandPaletteDialog> {
                                 ),
                                 color: selected
                                     ? Theme.of(context).colorScheme.primary
-                                          .withValues(alpha: 0.12)
+                                          .withOpacity(0.12)
                                     : null,
                                 child: Row(
                                   children: [

@@ -74,7 +74,7 @@ class _NewSongsPageState extends ConsumerState<NewSongsPage> {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               itemCount: NewSongRegionLabels.ordered.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 8),
+              separatorBuilder: (_context, _) => const SizedBox(width: 8),
               itemBuilder: (context, index) {
                 final region = NewSongRegionLabels.ordered[index];
                 return ChoiceChip(

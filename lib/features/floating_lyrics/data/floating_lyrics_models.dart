@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/compat/flutter_compat.dart';
 import '../../../core/lyrics/lyrics_animation_catalog.dart';
 import '../../../core/lyrics/lyrics_overlay_config.dart';
 
@@ -251,9 +252,9 @@ class FloatingLyricsSettings {
   Map<String, Object?> toJson() {
     return {
       'enabled': enabled,
-      'textColor': textColor.toARGB32(),
-      'highlightColor': highlightColor.toARGB32(),
-      'backgroundColor': backgroundColor.toARGB32(),
+      'textColor': textColor.toARGB32Compat(),
+      'highlightColor': highlightColor.toARGB32Compat(),
+      'backgroundColor': backgroundColor.toARGB32Compat(),
       'fontSize': fontSize,
       'strokeWidth': strokeWidth,
       'shadowOpacity': shadowOpacity,
@@ -270,7 +271,7 @@ class FloatingLyricsSettings {
       'easing': easing.id,
       'windowAnimation': windowAnimation.id,
       'backgroundMode': backgroundMode.id,
-      'backgroundColor2': backgroundColor2.toARGB32(),
+      'backgroundColor2': backgroundColor2.toARGB32Compat(),
       'backgroundOpacity': backgroundOpacity,
       'cornerRadius': cornerRadius,
       'fontFamily': fontFamily,
@@ -286,7 +287,7 @@ class FloatingLyricsSettings {
       'alwaysOnTop': alwaysOnTop,
       'hideInFullscreen': hideInFullscreen,
       'reduceMotion': reduceMotion,
-      'strokeColor': strokeColor.toARGB32(),
+      'strokeColor': strokeColor.toARGB32Compat(),
       'shadowBlur': shadowBlur,
       'wordHighlight': wordHighlight,
       'coverImagePath': coverImagePath,
@@ -298,15 +299,15 @@ class FloatingLyricsSettings {
       enabled: json['enabled'] as bool? ?? false,
       textColor: Color(
         (json['textColor'] as num?)?.toInt() ??
-            const Color(0xFFFFFFFF).toARGB32(),
+            const Color(0xFFFFFFFF).toARGB32Compat(),
       ),
       highlightColor: Color(
         (json['highlightColor'] as num?)?.toInt() ??
-            const Color(0xFFFFD44A).toARGB32(),
+            const Color(0xFFFFD44A).toARGB32Compat(),
       ),
       backgroundColor: Color(
         (json['backgroundColor'] as num?)?.toInt() ??
-            Colors.transparent.toARGB32(),
+            Colors.transparent.toARGB32Compat(),
       ),
       fontSize: clampFontSize((json['fontSize'] as num?)?.toDouble() ?? 23),
       strokeWidth: clampStrokeWidth(
@@ -383,8 +384,8 @@ class FloatingLyricsSettings {
       easing: easing,
       windowAnimation: windowAnimation,
       backgroundMode: backgroundMode,
-      backgroundColor: backgroundColor.toARGB32(),
-      backgroundColor2: backgroundColor2.toARGB32(),
+      backgroundColor: backgroundColor.toARGB32Compat(),
+      backgroundColor2: backgroundColor2.toARGB32Compat(),
       backgroundOpacity: backgroundOpacity,
       cornerRadius: cornerRadius,
       fontFamily: fontFamily,
@@ -400,9 +401,9 @@ class FloatingLyricsSettings {
       alwaysOnTop: alwaysOnTop,
       hideInFullscreen: hideInFullscreen,
       reduceMotion: reduceMotion,
-      textColor: textColor.toARGB32(),
-      highlightColor: highlightColor.toARGB32(),
-      strokeColor: strokeColor.toARGB32(),
+      textColor: textColor.toARGB32Compat(),
+      highlightColor: highlightColor.toARGB32Compat(),
+      strokeColor: strokeColor.toARGB32Compat(),
       strokeWidth: strokeWidth,
       shadowOpacity: shadowOpacity,
       shadowBlur: shadowBlur,
@@ -590,10 +591,10 @@ class TaskbarLyricsSettings {
       'fontSize': fontSize,
       'fontFamily': fontFamily,
       'fontWeight': fontWeight,
-      'textColor': textColor.toARGB32(),
-      'highlightColor': highlightColor.toARGB32(),
+      'textColor': textColor.toARGB32Compat(),
+      'highlightColor': highlightColor.toARGB32Compat(),
       'backgroundMode': backgroundMode.id,
-      'backgroundColor': backgroundColor.toARGB32(),
+      'backgroundColor': backgroundColor.toARGB32Compat(),
       'backgroundOpacity': backgroundOpacity,
       'lineMode': lineMode.id,
       'translationLayout': translationLayout.id,
@@ -626,11 +627,11 @@ class TaskbarLyricsSettings {
       fontWeight: clampFontWeight((json['fontWeight'] as num?)?.toInt() ?? 600),
       textColor: Color(
         (json['textColor'] as num?)?.toInt() ??
-            const Color(0xFFFFFFFF).toARGB32(),
+            const Color(0xFFFFFFFF).toARGB32Compat(),
       ),
       highlightColor: Color(
         (json['highlightColor'] as num?)?.toInt() ??
-            const Color(0xFFFFD44A).toARGB32(),
+            const Color(0xFFFFD44A).toARGB32Compat(),
       ),
       backgroundMode: LyricsBackgroundMode.fromId(
         json['backgroundMode'],
@@ -683,10 +684,10 @@ class TaskbarLyricsSettings {
       fontSize: fontSize,
       fontFamily: fontFamily,
       fontWeight: fontWeight,
-      textColor: textColor.toARGB32(),
-      highlightColor: highlightColor.toARGB32(),
+      textColor: textColor.toARGB32Compat(),
+      highlightColor: highlightColor.toARGB32Compat(),
       backgroundMode: backgroundMode,
-      backgroundColor: backgroundColor.toARGB32(),
+      backgroundColor: backgroundColor.toARGB32Compat(),
       backgroundOpacity: backgroundOpacity,
       lineMode: lineMode,
       translationLayout: translationLayout,
@@ -818,9 +819,9 @@ class FloatingLyricsPayload {
   Map<String, Object?> toJson(FloatingLyricsSettings settings) {
     return {
       'enabled': settings.enabled,
-      'textColor': settings.textColor.toARGB32(),
-      'highlightColor': settings.highlightColor.toARGB32(),
-      'backgroundColor': settings.backgroundColor.toARGB32(),
+      'textColor': settings.textColor.toARGB32Compat(),
+      'highlightColor': settings.highlightColor.toARGB32Compat(),
+      'backgroundColor': settings.backgroundColor.toARGB32Compat(),
       'fontSize': settings.fontSize,
       'strokeWidth': settings.strokeWidth,
       'shadowOpacity': settings.shadowOpacity,

@@ -93,11 +93,15 @@ class QueuePage extends ConsumerWidget {
                   count: queue.length,
                   totalDuration: _totalDuration(queue),
                 ),
-                // `onReorderItem`（不是已弃用的 `onReorder`）已经替调用方
-                // 修正过 `newIndex`，所以这里直接交给 `moveInQueue`，
-                // **不能再做经典的 -1 修正**。
-                onReorderItem: (oldIndex, newIndex) =>
-                    notifier.moveInQueue(oldIndex, newIndex),
+                // API19 移植：Flutter 3.19 的 ReorderableListView 只有
+                // `onReorder`（没有 `onReorderItem`），这里补上经典的 `-1`
+                // 修正后再交给 `moveInQueue`。
+                onReorder: (oldIndex, newIndex) {
+                  final adjusted = newIndex > oldIndex
+                      ? newIndex - 1
+                      : newIndex;
+                  notifier.moveInQueue(oldIndex, adjusted);
+                },
                 proxyDecorator: (child, index, animation) => Material(
                   elevation: 4,
                   color: Colors.transparent,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/compat/flutter_compat.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../domain/yearly_review.dart';
 
@@ -51,7 +52,7 @@ class YearlyReviewCard extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [colors.surface, colors.surfaceContainerHighest],
+              colors: [colors.surface, colors.surfaceContainerHighestCompat],
             ),
           ),
           // 固定尺寸的卡片必须锁死字号缩放：系统字号调到 1.3 时，720×960 里
@@ -228,7 +229,7 @@ class _Header extends StatelessWidget {
         const Spacer(),
         DecoratedBox(
           decoration: BoxDecoration(
-            color: colors.primary.withValues(alpha: 0.14),
+            color: colors.primary.withOpacity(0.14),
             borderRadius: BorderRadius.circular(16),
           ),
           child: Padding(

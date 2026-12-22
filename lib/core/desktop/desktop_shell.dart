@@ -185,7 +185,7 @@ class _PanelResizeHandleState extends State<_PanelResizeHandle> {
               width: 2,
               height: double.infinity,
               color: _hovered
-                  ? scheme.primary.withValues(alpha: 0.45)
+                  ? scheme.primary.withOpacity(0.45)
                   : Colors.transparent,
             ),
           ),

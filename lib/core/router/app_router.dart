@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../compat/flutter_compat.dart';
 import '../desktop/desktop_shell.dart';
 import '../desktop/desktop_shell_policy.dart';
 import '../desktop/desktop_tokens.dart';
@@ -460,7 +461,7 @@ class _DesktopRouteBacking extends StatelessWidget {
       child: ClipRRect(
         borderRadius: borderRadius,
         child: Scaffold(
-          backgroundColor: scheme.surfaceContainerLow.withValues(alpha: 1.0),
+          backgroundColor: scheme.surfaceContainerLowCompat.withOpacity(1.0),
           resizeToAvoidBottomInset: false,
           body: DecoratedBox(
             key: const Key('desktop-route-opaque-backing'),
@@ -468,12 +469,12 @@ class _DesktopRouteBacking extends StatelessWidget {
               // Force alpha 1 even if a future theme makes the container colour
               // translucent: the floor exists specifically to stop the covered
               // route from compositing through during the slide.
-              color: scheme.surfaceContainerLow.withValues(alpha: 1.0),
+              color: scheme.surfaceContainerLowCompat.withOpacity(1.0),
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  scheme.primary.withValues(alpha: 0.035),
+                  scheme.primary.withOpacity(0.035),
                   Colors.transparent,
                 ],
               ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../compat/flutter_compat.dart';
 import '../../theme/app_text.dart';
 import '../design_tokens.dart';
 
@@ -55,7 +56,7 @@ class AppBadge extends StatelessWidget {
 
     final (base, foreground) = switch (tone) {
       AppBadgeTone.neutral => (
-        scheme.surfaceContainerHighest,
+        scheme.surfaceContainerHighestCompat,
         scheme.onSurfaceVariant,
       ),
       AppBadgeTone.accent => (
@@ -72,7 +73,7 @@ class AppBadge extends StatelessWidget {
       ),
       AppBadgeTone.danger => (scheme.errorContainer, scheme.onErrorContainer),
     };
-    final background = base.withValues(alpha: tokens.glass ? 0.55 : 0.95);
+    final background = base.withValuesCompat(tokens.glass ? 0.55 : 0.95);
 
     return Container(
       height: height,

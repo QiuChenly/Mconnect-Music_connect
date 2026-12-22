@@ -205,8 +205,9 @@ void _record({
       'mode': mode.wireName,
       'dark': dark,
       'applied': applied,
-      'extended': ?extended,
-      'reason': ?reason,
+      // API19 移植：Dart 3.3 不支持 `'k': ?v` 空值省略元素语法，改用 collection-if。
+      if (extended != null) 'extended': extended,
+      if (reason != null) 'reason': reason,
     },
   );
 }

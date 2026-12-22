@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/player/presentation/providers/player_provider.dart';
 import 'desktop_backdrop.dart';
+import '../compat/flutter_compat.dart';
 import '../design/animation_preference.dart';
 import 'desktop_network_image.dart';
 
@@ -63,9 +64,7 @@ class DesktopAmbientBackground extends ConsumerWidget {
         final active = backdropActive && !forceOpaque;
         return ColoredBox(
           key: surfaceKey,
-          color: scheme.surface.withValues(
-            alpha: desktopAmbientSurfaceAlpha(backdropActive: active),
-          ),
+          color: scheme.surface.withValuesCompat(desktopAmbientSurfaceAlpha(backdropActive: active)),
           child: Stack(
             fit: StackFit.expand,
             children: [
@@ -114,7 +113,7 @@ class DesktopAmbientBackground extends ConsumerWidget {
                         for (final alpha in desktopAmbientScrimAlphas(
                           backdropActive: active,
                         ))
-                          scheme.surface.withValues(alpha: alpha),
+                          scheme.surface.withValuesCompat(alpha),
                       ],
                     ),
                   ),
@@ -143,19 +142,15 @@ class _BrandGradient extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            scheme.primary.withValues(
-              alpha: desktopAmbientBrandAlpha(
+            scheme.primary.withValuesCompat(desktopAmbientBrandAlpha(
                 0.14,
                 backdropActive: backdropActive,
-              ),
-            ),
-            scheme.surface.withValues(alpha: backdropActive ? 0.35 : 1),
-            scheme.tertiary.withValues(
-              alpha: desktopAmbientBrandAlpha(
+              ),),
+            scheme.surface.withValuesCompat(backdropActive ? 0.35 : 1),
+            scheme.tertiary.withValuesCompat(desktopAmbientBrandAlpha(
                 0.08,
                 backdropActive: backdropActive,
-              ),
-            ),
+              ),),
           ],
           stops: const [0, 0.55, 1],
         ),

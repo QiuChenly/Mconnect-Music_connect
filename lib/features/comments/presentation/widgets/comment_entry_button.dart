@@ -105,7 +105,7 @@ class CommentEntryButton extends ConsumerWidget {
                         vertical: 1,
                       ),
                       decoration: BoxDecoration(
-                        color: scheme.primary.withValues(alpha: 0.16),
+                        color: scheme.primary.withOpacity(0.16),
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(

@@ -138,7 +138,7 @@ void main() {
     });
 
     test('POST（musicu：点赞/歌单写）5xx 绝不重放', () async {
-      final adapter = _ScriptedAdapter((_, _) => _errorBody());
+      final adapter = _ScriptedAdapter((_context, _) => _errorBody());
       final api = QqApi(dio: _fastPlatformDio());
       api.dioForTest.httpClientAdapter = adapter;
 
@@ -159,7 +159,7 @@ void main() {
     });
 
     test('GET（toplist_cp：榜单读取）5xx 会重试到上限', () async {
-      final adapter = _ScriptedAdapter((_, _) => _errorBody());
+      final adapter = _ScriptedAdapter((_context, _) => _errorBody());
       final api = QqApi(dio: _fastPlatformDio());
       api.dioForTest.httpClientAdapter = adapter;
 

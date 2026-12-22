@@ -8,6 +8,7 @@ import 'package:mconnect/core/desktop/desktop_panel_provider.dart';
 import 'package:mconnect/features/player/data/playback_keep_alive_service.dart';
 import 'package:mconnect/features/player/data/playback_notification_service.dart';
 import 'package:mconnect/features/player/presentation/providers/player_provider.dart';
+import '../lib/core/compat/flutter_compat.dart';
 
 import 'support/content_page_fakes.dart';
 
@@ -97,7 +98,7 @@ void main() {
     (widget) =>
         widget is Container &&
         widget.color != null &&
-        (widget.color!.a - 0.12).abs() < 0.001,
+        (widget.color!.aCompat - 0.12).abs() < 0.001,
   );
 
   testWidgets('opens with at least 12 commands', (tester) async {

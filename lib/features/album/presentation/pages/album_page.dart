@@ -243,7 +243,7 @@ class _AlbumHeader extends StatelessWidget {
                               vertical: 2,
                             ),
                             decoration: BoxDecoration(
-                              color: accent.withValues(alpha: 0.12),
+                              color: accent.withOpacity(0.12),
                               borderRadius: AppRadius.xsAll,
                             ),
                             child: Text(

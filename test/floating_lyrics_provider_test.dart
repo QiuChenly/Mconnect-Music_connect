@@ -17,6 +17,7 @@ import 'package:mconnect/models/artist.dart';
 import 'package:mconnect/models/platform_type.dart';
 import 'package:mconnect/models/song.dart';
 import 'package:mconnect/lyrics/models/lyrics_line.dart';
+import '../lib/core/compat/flutter_compat.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -382,7 +383,7 @@ void main() {
       expect(updates, hasLength(2));
       final latestArgs = updates.last.arguments as Map<Object?, Object?>;
       expect(latestArgs['text'], 'Styled lyric');
-      expect(latestArgs['textColor'], const Color(0xFF00FFAA).toARGB32());
+      expect(latestArgs['textColor'], const Color(0xFF00FFAA).toARGB32Compat());
     },
   );
 
@@ -1052,8 +1053,8 @@ void main() {
     final json = payload.toJson(settings);
 
     // 这三个字段 Windows 原生窗口过去只收不使用；Dart 侧必须先保证发出来。
-    expect(json['highlightColor'], const Color(0xFF112233).toARGB32());
-    expect(json['textColor'], const Color(0xFFEEDDCC).toARGB32());
+    expect(json['highlightColor'], const Color(0xFF112233).toARGB32Compat());
+    expect(json['textColor'], const Color(0xFFEEDDCC).toARGB32Compat());
     expect(json['nextText'], 'Next line');
     expect(json['highlightProgress'], isA<double>());
     expect(json['highlightProgress'], closeTo(0.2, 0.0001));

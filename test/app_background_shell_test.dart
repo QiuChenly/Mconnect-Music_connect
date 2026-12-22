@@ -10,6 +10,7 @@ import 'package:mconnect/core/design/design_tokens.dart';
 import 'package:mconnect/core/theme/app_background.dart';
 import 'package:mconnect/core/theme/app_background_provider.dart';
 import 'package:mconnect/core/theme/app_theme.dart';
+import '../lib/core/compat/flutter_compat.dart';
 
 void main() {
   late Directory tempDir;
@@ -137,8 +138,8 @@ void main() {
       // The shape `InteractiveViewer` produces: translation first, then scale,
       // so the translation lives in storage[12]/[13] and carries no scale.
       final matrix = Matrix4.identity()
-        ..translateByDouble(12, -8, 0, 1)
-        ..scaleByDouble(1.75, 1.75, 1, 1);
+        ..translateByDoubleCompat(12, -8, 0, 1)
+        ..scaleByDoubleCompat(1.75, 1.75, 1, 1);
 
       final transform = appBackgroundTransformFromMatrix(matrix);
 
@@ -319,7 +320,7 @@ void main() {
             )
             .first,
       );
-      expect(base.color.a, greaterThan(0.8));
+      expect(base.color.aCompat, greaterThan(0.8));
     });
 
     testWidgets('drawImage: true still paints the image once', (tester) async {

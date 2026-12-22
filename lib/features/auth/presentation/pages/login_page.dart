@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:mconnect/core/theme/app_colors.dart';
 
+import '../../../../core/compat/flutter_compat.dart';
 import '../../../../core/theme/platform_accent.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -197,9 +198,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: cs.surfaceContainerHighest.withValues(
-                          alpha: 0.5,
-                        ),
+                        color: cs.surfaceContainerHighestCompat.withValuesCompat(0.5),
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: _qrResult?.qrBytes != null
@@ -217,7 +216,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           : Container(
                               width: 200,
                               height: 200,
-                              color: cs.surfaceContainerHighest,
+                              color: cs.surfaceContainerHighestCompat,
                               child: const Icon(Icons.qr_code, size: 64),
                             ),
                     ),

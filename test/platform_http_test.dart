@@ -124,7 +124,7 @@ void main() {
   group('重试只作用于幂等方法', () {
     test('GET 5xx 重试到 maxRetries 后用尽，并翻译成 ApiException', () async {
       final dio = _fastDio(maxRetries: 2, label: '网易云');
-      final adapter = _ScriptedAdapter((_, _) => _json('{"e":1}', 500));
+      final adapter = _ScriptedAdapter((_context, _) => _json('{"e":1}', 500));
       dio.httpClientAdapter = adapter;
 
       final err = await _captureError(dio.get<dynamic>('/api/x'));
@@ -139,7 +139,7 @@ void main() {
 
     test('POST 5xx 绝不重放（否则会重复点赞/重复写歌单）', () async {
       final dio = _fastDio(maxRetries: 2, label: 'QQ音乐');
-      final adapter = _ScriptedAdapter((_, _) => _json('{"e":1}', 500));
+      final adapter = _ScriptedAdapter((_context, _) => _json('{"e":1}', 500));
       dio.httpClientAdapter = adapter;
 
       final err = await _captureError(dio.post<dynamic>('/api/like'));
@@ -151,7 +151,7 @@ void main() {
 
     test('HEAD 也会重试', () async {
       final dio = _fastDio(maxRetries: 1);
-      final adapter = _ScriptedAdapter((_, _) => _json('', 503));
+      final adapter = _ScriptedAdapter((_context, _) => _json('', 503));
       dio.httpClientAdapter = adapter;
 
       await _captureError(dio.head<dynamic>('/api/x'));
@@ -199,7 +199,7 @@ void main() {
     }) async {
       final dio = _fastDio(maxRetries: 0, label: label);
       dio.httpClientAdapter = _ScriptedAdapter(
-        (_, _) => _json('{"e":1}', statusCode),
+        (_context, _) => _json('{"e":1}', statusCode),
       );
       final err = await _captureError(dio.get<dynamic>('/api/x'));
       // The typed exception must be reachable from the DioException…

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
+import '../../../../core/compat/flutter_compat.dart';
 import '../../../../core/design/components/app_empty_state.dart';
 import '../../../../core/design/components/app_notice.dart';
 import '../../../../core/share/share_service.dart';

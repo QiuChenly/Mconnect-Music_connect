@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/compat/flutter_compat.dart';
 import '../../../../core/share/song_actions.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_text.dart';
@@ -89,8 +90,8 @@ class _RankBadge extends StatelessWidget {
       height: 34,
       decoration: BoxDecoration(
         color: isTop
-            ? accent.withValues(alpha: 0.16)
-            : cs.surfaceContainerHighest,
+            ? accent.withOpacity(0.16)
+            : cs.surfaceContainerHighestCompat,
         borderRadius: AppRadius.xsAll,
       ),
       alignment: Alignment.center,

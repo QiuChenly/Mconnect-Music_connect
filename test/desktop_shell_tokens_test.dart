@@ -297,7 +297,7 @@ void main() {
       expect(
         decoration.color,
         tokens.glass
-            ? scheme.primaryContainer.withValues(alpha: 0.78)
+            ? scheme.primaryContainer.withOpacity(0.78)
             : scheme.primaryContainer,
         reason: 'the selected fill is the chip treatment, not a 12 % wash',
       );

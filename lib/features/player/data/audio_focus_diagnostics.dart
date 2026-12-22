@@ -10,11 +10,15 @@ import '../../../core/diagnostics/diagnostics_service.dart';
 /// 这里仅把事件写进诊断日志，用于定位后台静音的故障来源
 /// （例如焦点被抢占、duck 后音量未恢复、拔耳机等）。
 class AudioFocusDiagnosticsObserver {
+  // API19 移植：Dart 3.3 不允许以下划线开头的命名参数（private named
+  // parameters），把 `this._x` 拆成公开命名参数 + 初始化列表赋值。
   AudioFocusDiagnosticsObserver({
-    required this._interruptionStream,
-    required this._becomingNoisyStream,
+    required Stream<AudioInterruptionEvent> interruptionStream,
+    required Stream<void> becomingNoisyStream,
     DiagnosticsService? diagnostics,
-  }) : _diagnostics = diagnostics ?? DiagnosticsService.instance;
+  }) : _interruptionStream = interruptionStream,
+       _becomingNoisyStream = becomingNoisyStream,
+       _diagnostics = diagnostics ?? DiagnosticsService.instance;
 
   final Stream<AudioInterruptionEvent> _interruptionStream;
   final Stream<void> _becomingNoisyStream;

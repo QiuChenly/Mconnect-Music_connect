@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
+import '../../../../core/compat/flutter_compat.dart';
 import '../../../../core/design/glass_surface.dart';
 import '../../../../core/design/animation_preference.dart';
 import '../../../../core/diagnostics/diagnostics_service.dart';
@@ -166,11 +167,11 @@ class _MiniPlayerBarState extends ConsumerState<MiniPlayerBar> {
     return Container(
       height: 64,
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerHighest
-            .withValues(alpha: 0.92),
+        color: Theme.of(context).colorScheme.surfaceContainerHighestCompat
+            .withOpacity(0.92),
         boxShadow: [
           BoxShadow(
-            color: Theme.of(context).shadowColor.withValues(alpha: 0.08),
+            color: Theme.of(context).shadowColor.withOpacity(0.08),
             blurRadius: 8,
             offset: const Offset(0, -2),
           ),
@@ -244,7 +245,7 @@ class _MiniPlayerBarState extends ConsumerState<MiniPlayerBar> {
             position: position,
             duration: duration,
             isPlaying: isPlaying,
-            trackColor: scheme.outlineVariant.withValues(alpha: 0.55),
+            trackColor: scheme.outlineVariant.withOpacity(0.55),
             progressColor: scheme.primary,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(8, 0, 4, 0),
@@ -297,8 +298,8 @@ class _MiniPlayerBarState extends ConsumerState<MiniPlayerBar> {
                   height: coverSize,
                   memCacheWidth: (coverSize * 2).round(),
                   fit: BoxFit.cover,
-                  placeholder: (_, _) => _coverPlaceholder(context, coverSize),
-                  errorWidget: (_, _, _) =>
+                  placeholder: (_context, _) => _coverPlaceholder(context, coverSize),
+                  errorWidget: (_context, _, _error) =>
                       _coverPlaceholder(context, coverSize),
                 )
               : _coverPlaceholder(context, coverSize),

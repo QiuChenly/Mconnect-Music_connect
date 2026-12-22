@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../../core/compat/flutter_compat.dart';
 import '../../../../../core/desktop/desktop_tokens.dart';
 
 /// One rounded, hairline-bordered block of settings rows on the desktop page.
@@ -24,9 +25,9 @@ class DesktopSettingsCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(DesktopSpacing.lg),
       decoration: BoxDecoration(
-        color: scheme.surfaceContainerLow.withValues(alpha: 0.62),
+        color: scheme.surfaceContainerLowCompat.withOpacity(0.62),
         borderRadius: DesktopRadii.lgAll,
-        border: Border.all(color: scheme.outlineVariant.withValues(alpha: 0.4)),
+        border: Border.all(color: scheme.outlineVariant.withOpacity(0.4)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

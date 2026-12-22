@@ -373,7 +373,7 @@ class _NowPlayingColumn extends ConsumerWidget {
                   vertical: 4,
                 ),
                 decoration: BoxDecoration(
-                  color: scheme.primary.withValues(alpha: 0.1),
+                  color: scheme.primary.withOpacity(0.1),
                   borderRadius: DesktopRadii.smAll,
                 ),
                 child: Row(
@@ -599,7 +599,7 @@ class _QueuePreview extends ConsumerWidget {
           final song = queue[queueIndex];
           return InkWell(
             borderRadius: DesktopRadii.smAll,
-            hoverColor: scheme.onSurface.withValues(alpha: 0.05),
+            hoverColor: scheme.onSurface.withOpacity(0.05),
             onTap: () => unawaited(notifier.playAtIndex(queueIndex)),
             child: Padding(
               padding: const EdgeInsets.symmetric(

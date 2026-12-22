@@ -82,7 +82,7 @@ class QualityBottomSheet extends ConsumerWidget {
             padding: EdgeInsets.all(24),
             child: CircularProgressIndicator(strokeWidth: 2),
           ),
-          error: (_, _) => Padding(
+          error: (_context, _) => Padding(
             padding: const EdgeInsets.all(24),
             child: Text(
               '加载失败',
@@ -108,7 +108,7 @@ class QualityBottomSheet extends ConsumerWidget {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: qualities.length,
-              separatorBuilder: (_, _) => const Divider(height: 1),
+              separatorBuilder: (_context, _) => const Divider(height: 1),
               itemBuilder: (context, index) {
                 final q = qualities[index];
                 final isSelected = q.level == currentQuality;
@@ -136,7 +136,7 @@ class QualityBottomSheet extends ConsumerWidget {
                     '${_bitrateLabel(q)} · ${q.format.toUpperCase()}',
                     style: AppText.caption.copyWith(
                       color: isSelected
-                          ? scheme.primary.withValues(alpha: 0.7)
+                          ? scheme.primary.withOpacity(0.7)
                           : scheme.onSurfaceVariant,
                     ),
                   ),

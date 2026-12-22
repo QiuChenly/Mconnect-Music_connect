@@ -74,8 +74,11 @@ class RecommendationsNotifier extends StateNotifier<RecommendationsState> {
   RecommendationsNotifier({
     List<PlatformType>? supportedTypes,
     MusicPlatform Function(PlatformType)? platformResolver,
-    this._operationTimeout = const Duration(seconds: 12),
-  }) : _supportedTypes = (() =>
+    // API19 移植：Dart 3.3 不允许以下划线开头的命名参数，拆成公开参数 +
+    // 初始化列表赋值。
+    Duration operationTimeout = const Duration(seconds: 12),
+  }) : _operationTimeout = operationTimeout,
+       _supportedTypes = (() =>
            supportedTypes ?? PlatformRegistry.supportedTypes),
        _platformResolver = platformResolver ?? PlatformRegistry.get,
        super(const RecommendationsState());

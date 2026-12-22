@@ -100,7 +100,7 @@ class SettingsDesktopPage extends StatelessWidget {
               ),
               VerticalDivider(
                 width: 1,
-                color: scheme.outlineVariant.withValues(alpha: 0.4),
+                color: scheme.outlineVariant.withOpacity(0.4),
               ),
               Expanded(
                 child: AppScrollbar(
@@ -244,14 +244,14 @@ class _SectionTile extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 2),
       child: Material(
         color: selected
-            ? scheme.primary.withValues(alpha: 0.12)
+            ? scheme.primary.withOpacity(0.12)
             : Colors.transparent,
         borderRadius: DesktopRadii.mdAll,
         child: InkWell(
           key: ValueKey('settings-section-${item.id}'),
           onTap: onTap,
           borderRadius: DesktopRadii.mdAll,
-          hoverColor: scheme.onSurface.withValues(alpha: 0.05),
+          hoverColor: scheme.onSurface.withOpacity(0.05),
           child: Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: DesktopSpacing.md,

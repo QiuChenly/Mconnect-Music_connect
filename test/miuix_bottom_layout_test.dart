@@ -18,6 +18,7 @@ import 'package:mconnect/features/player/presentation/widgets/mini_player_bar.da
 import 'package:mconnect/models/artist.dart';
 import 'package:mconnect/models/platform_type.dart';
 import 'package:mconnect/models/song.dart';
+import '../lib/core/compat/flutter_compat.dart';
 
 const _song = Song(
   id: 'song-1',

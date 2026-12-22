@@ -13,6 +13,7 @@ import 'package:mconnect/models/artist.dart';
 import 'package:mconnect/models/platform_type.dart';
 import 'package:mconnect/models/song.dart';
 import 'package:mconnect/platform/base/platform_registry.dart';
+import '../lib/core/compat/flutter_compat.dart';
 
 import 'fake_music_platform.dart';
 import 'support/content_page_fakes.dart';
@@ -90,7 +91,7 @@ void main() {
       await _pump(tester, const PlayerDesktopPage());
 
       expect(
-        _surface(tester).color.a,
+        _surface(tester).color.aCompat,
         1.0,
         reason: '沉浸页底下是主壳内容，任何透明度都会让侧栏/列表透出来（截图现象）',
       );
@@ -107,7 +108,7 @@ void main() {
     testWidgets('Mica 未生效时同样 alpha 1.0（回归保护）', (tester) async {
       await _pump(tester, const PlayerDesktopPage());
 
-      expect(_surface(tester).color.a, 1.0);
+      expect(_surface(tester).color.aCompat, 1.0);
     });
   });
 
@@ -118,11 +119,11 @@ void main() {
       await _pump(tester, const DesktopAmbientBackground(child: SizedBox()));
 
       expect(
-        _surface(tester).color.a,
+        _surface(tester).color.aCompat,
         desktopAmbientSurfaceAlpha(backdropActive: true),
       );
       expect(
-        _surface(tester).color.a,
+        _surface(tester).color.aCompat,
         lessThan(1.0),
         reason: '把主壳也钉成不透明等于把 Mica 关掉',
       );
@@ -131,7 +132,7 @@ void main() {
     testWidgets('普通页面在 Mica 未生效时是完全不透明的老样子', (tester) async {
       await _pump(tester, const DesktopAmbientBackground(child: SizedBox()));
 
-      expect(_surface(tester).color.a, 1.0);
+      expect(_surface(tester).color.aCompat, 1.0);
     });
   });
 
@@ -153,7 +154,7 @@ void main() {
         find.byKey(const Key('player-glass-route-base')),
       );
       expect(
-        base.color.a,
+        base.color.aCompat,
         1.0,
         reason: 'floor 一旦不透明不了，手机端 push /player 时也会看到旧页',
       );

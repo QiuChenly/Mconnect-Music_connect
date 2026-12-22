@@ -37,8 +37,12 @@ class SharePlusChannel implements ShareChannel {
 
   @override
   Future<void> shareText(String text, {String? subject, Rect? origin}) async {
-    await SharePlus.instance.share(
-      ShareParams(text: text, subject: subject, sharePositionOrigin: origin),
+    // API19 移植：share_plus 7.2.2 还没有 `SharePlus.instance.share(ShareParams)`
+    // 新 API，改用等价的静态方法 `Share.share`。
+    await Share.share(
+      text,
+      subject: subject,
+      sharePositionOrigin: origin,
     );
   }
 
@@ -50,13 +54,12 @@ class SharePlusChannel implements ShareChannel {
     Rect? origin,
   }) async {
     if (paths.isEmpty) return;
-    await SharePlus.instance.share(
-      ShareParams(
-        files: [for (final path in paths) XFile(path)],
-        subject: subject,
-        text: text,
-        sharePositionOrigin: origin,
-      ),
+    // API19 移植：share_plus 7.2.2 用 `Share.shareXFiles` 分享附件。
+    await Share.shareXFiles(
+      [for (final path in paths) XFile(path)],
+      subject: subject,
+      text: text,
+      sharePositionOrigin: origin,
     );
   }
 }

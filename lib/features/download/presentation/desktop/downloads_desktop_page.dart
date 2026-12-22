@@ -349,7 +349,7 @@ class _DownloadRow extends StatelessWidget {
         decoration: BoxDecoration(
           border: Border(
             bottom: BorderSide(
-              color: scheme.outlineVariant.withValues(alpha: 0.25),
+              color: scheme.outlineVariant.withOpacity(0.25),
             ),
           ),
         ),

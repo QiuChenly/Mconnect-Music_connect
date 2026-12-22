@@ -12,6 +12,7 @@ import '../../features/player/presentation/widgets/quality_bottom_sheet.dart';
 import '../../features/player/presentation/widgets/volume_control.dart';
 import '../../l10n/l10n.dart';
 import '../../models/song.dart';
+import '../compat/flutter_compat.dart';
 import '../design/components/app_button.dart';
 import '../design/components/app_slider.dart';
 import '../design/components/app_surface.dart';
@@ -149,7 +150,7 @@ class _PanelTabs extends ConsumerWidget {
                     // 72 % track would not.
                     color: item == tab
                         ? (tokens.glass
-                              ? tokens.surface.withValues(alpha: 0.92)
+                              ? tokens.surface.withOpacity(0.92)
                               : tokens.surface)
                         : Colors.transparent,
                     borderRadius: radius,
@@ -279,7 +280,7 @@ class _NowPlayingState extends ConsumerState<_NowPlaying> {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: scheme.primary.withValues(alpha: 0.1),
+                    color: scheme.primary.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(
                       DesignTokens.of(context).pillRadius,
                     ),
@@ -450,7 +451,7 @@ class _NowPlayingState extends ConsumerState<_NowPlaying> {
 
   Widget _coverPlaceholder(ColorScheme scheme) {
     return ColoredBox(
-      color: scheme.surfaceContainerHighest,
+      color: scheme.surfaceContainerHighestCompat,
       child: Icon(Icons.music_note, size: 64, color: scheme.onSurfaceVariant),
     );
   }
@@ -521,7 +522,7 @@ class _QueuePanel extends ConsumerWidget {
                 // Same selected treatment as the sidebar rail and `AppChip`.
                 color: selected
                     ? (tokens.glass
-                          ? scheme.primaryContainer.withValues(alpha: 0.78)
+                          ? scheme.primaryContainer.withOpacity(0.78)
                           : scheme.primaryContainer)
                     : Colors.transparent,
                 borderRadius: radius,
@@ -603,7 +604,7 @@ class _QueuePanel extends ConsumerWidget {
 
   Widget _miniPlaceholder(ColorScheme scheme) {
     return ColoredBox(
-      color: scheme.surfaceContainerHighest,
+      color: scheme.surfaceContainerHighestCompat,
       child: Icon(Icons.music_note, size: 16, color: scheme.onSurfaceVariant),
     );
   }

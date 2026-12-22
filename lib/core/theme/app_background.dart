@@ -13,6 +13,7 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
         LiquidGlassSettings,
         LiquidRoundedSuperellipse;
 
+import '../compat/flutter_compat.dart';
 import '../design/design_tokens.dart';
 import 'app_background_provider.dart';
 
@@ -163,8 +164,8 @@ Matrix4 appBackgroundMatrixFromTransform({
   required Offset offset,
 }) {
   return Matrix4.identity()
-    ..translateByDouble(offset.dx, offset.dy, 0, 1)
-    ..scaleByDouble(scale, scale, 1, 1);
+    ..translateByDoubleCompat(offset.dx, offset.dy, 0, 1)
+    ..scaleByDoubleCompat(scale, scale, 1, 1);
 }
 
 /// The one viewport every layer that paints the user's picture must agree on.
@@ -263,8 +264,8 @@ class AppBackgroundShell extends ConsumerWidget {
     final settings = ref.watch(appBackgroundSettingsProvider);
     final theme = Theme.of(context);
     final scrim = theme.brightness == Brightness.dark
-        ? AppColors.imageBase.withValues(alpha: 0.48)
-        : theme.colorScheme.surface.withValues(alpha: 0.72);
+        ? AppColors.imageBase.withOpacity(0.48)
+        : theme.colorScheme.surface.withOpacity(0.72);
     final showImage = drawImage && settings.enabled;
 
     final stack = Stack(
@@ -286,7 +287,7 @@ class AppBackgroundShell extends ConsumerWidget {
       // The base is what masks the page below during a transition. With
       // `drawImage: false` there is no image layer on top of it, so it must be
       // semi-transparent for the app-level image to remain visible.
-      color: theme.colorScheme.surface.withValues(alpha: baseOpacity),
+      color: theme.colorScheme.surface.withValuesCompat(baseOpacity),
       child: drawImage
           // Only the app-level shell publishes the viewport — see
           // [AppBackgroundViewport] for why a route-level shell must not.
@@ -493,9 +494,7 @@ class SecondaryGlassSurface extends ConsumerWidget {
           IgnorePointer(
             child: ColoredBox(
               key: const Key('secondary-acrylic-surface'),
-              color: theme.colorScheme.surface.withValues(
-                alpha: AcrylicSettings.fillAlpha,
-              ),
+              color: theme.colorScheme.surface.withValuesCompat(AcrylicSettings.fillAlpha),
             ),
           ),
           child,
@@ -662,7 +661,7 @@ class PlayerGlassRouteSurface extends ConsumerWidget {
       // almost-opaque surface, which is what makes body copy readable without a
       // glass layer. Dropping the picture entirely would silently remove a
       // feature the user configured, so only the *material* changes here.
-      final flatVeil = tokens.surface.withValues(alpha: 0.88);
+      final flatVeil = tokens.surface.withOpacity(0.88);
       return ColoredBox(
         key: const Key('player-glass-route-base'),
         color: tokens.surface,

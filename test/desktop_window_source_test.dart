@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import '../lib/core/compat/flutter_compat.dart';
 
 /// Regression guards for the Windows window-sizing order.
 ///
@@ -34,7 +35,7 @@ void main() {
     expect(source, contains("Key('desktop-route-opaque-backing')"));
     expect(
       source,
-      contains('surfaceContainerLow.withValues(alpha: 1.0)'),
+      contains('surfaceContainerLow.withOpacity(1.0)'),
       reason: 'the route floor must be fully opaque',
     );
     expect(source, contains('SizedBox.expand'));

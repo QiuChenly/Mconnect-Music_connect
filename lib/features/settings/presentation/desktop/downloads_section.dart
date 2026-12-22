@@ -55,7 +55,10 @@ class _DesktopDownloadsSectionState
     setState(() => _busy = true);
     final messenger = ScaffoldMessenger.maybeOf(context);
     try {
-      final picked = await FilePicker.getDirectoryPath(dialogTitle: '选择下载目录');
+      // API19 移植：file_picker 8.0.0 中 getDirectoryPath 是实例方法，走 platform 单例。
+      final picked = await FilePicker.platform.getDirectoryPath(
+        dialogTitle: '选择下载目录',
+      );
       if (picked == null || picked.trim().isEmpty) return;
       final result = await ref
           .read(downloadProvider.notifier)

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../compat/flutter_compat.dart';
 
 import 'desktop_network_image.dart';
 import 'desktop_tokens.dart';
@@ -150,7 +151,7 @@ class _DesktopMediaCardState extends State<DesktopMediaCard> {
 
   Widget _placeholder(ColorScheme scheme) {
     return ColoredBox(
-      color: scheme.surfaceContainerHighest,
+      color: scheme.surfaceContainerHighestCompat,
       child: Icon(
         Icons.music_note,
         size: widget.width * 0.22,

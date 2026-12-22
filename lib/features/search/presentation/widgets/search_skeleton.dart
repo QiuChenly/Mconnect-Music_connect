@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
+import '../../../../core/compat/flutter_compat.dart';
 import '../../../../core/design/animation_preference.dart';
 
 /// Skeleton list shown while a search is in flight.
@@ -15,8 +16,8 @@ class SearchResultsSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final base = Theme.of(context).colorScheme.surfaceContainerHighest;
-    final highlight = Theme.of(context).colorScheme.surfaceContainerLow;
+    final base = Theme.of(context).colorScheme.surfaceContainerHighestCompat;
+    final highlight = Theme.of(context).colorScheme.surfaceContainerLowCompat;
     // A skeleton is decoration. Users who asked the OS to remove animations
     // must not get a 1.5 s shimmer sweep, so that case renders static blocks.
     final reduceMotion = prefersReducedMotion(context);

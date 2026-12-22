@@ -46,11 +46,11 @@ class PlatformBadge extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: filled
-            ? accent.withValues(alpha: 0.16)
-            : accent.withValues(alpha: 0.1),
+            ? accent.withOpacity(0.16)
+            : accent.withOpacity(0.1),
         borderRadius: BorderRadius.circular(AppRadius.xs),
         border: filled
-            ? Border.all(color: accent.withValues(alpha: 0.4))
+            ? Border.all(color: accent.withOpacity(0.4))
             : null,
       ),
       child: Text(

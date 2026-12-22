@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../compat/flutter_compat.dart';
 import '../design_style.dart';
 import '../design_tokens.dart';
 
@@ -93,15 +94,15 @@ class StylePreviewCard extends StatelessWidget {
             key: keyFor(style),
             onTap: onTap,
             borderRadius: radius,
-            focusColor: scheme.primary.withValues(alpha: 0.14),
-            hoverColor: scheme.primary.withValues(alpha: 0.06),
+            focusColor: scheme.primary.withOpacity(0.14),
+            hoverColor: scheme.primary.withOpacity(0.06),
             child: AnimatedContainer(
               duration: crossFade,
               curve: tokens.standardCurve,
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
                 color: selected
-                    ? scheme.primary.withValues(alpha: 0.07)
+                    ? scheme.primary.withOpacity(0.07)
                     : Colors.transparent,
                 borderRadius: radius,
                 border: Border.all(
@@ -232,8 +233,8 @@ class _MiniInterface extends StatelessWidget {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                   colors: <Color>[
-                    scheme.primary.withValues(alpha: isGlass ? 0.55 : 1),
-                    scheme.tertiary.withValues(alpha: isGlass ? 0.5 : 1),
+                    scheme.primary.withValuesCompat(isGlass ? 0.55 : 1),
+                    scheme.tertiary.withValuesCompat(isGlass ? 0.5 : 1),
                   ],
                 ),
               ),
@@ -258,7 +259,7 @@ class _MiniInterface extends StatelessWidget {
             width: 12,
             height: 12,
             decoration: BoxDecoration(
-              color: scheme.onSurface.withValues(alpha: 0.35),
+              color: scheme.onSurface.withOpacity(0.35),
               borderRadius: BorderRadius.circular(3),
             ),
           ),
@@ -286,7 +287,7 @@ class _MiniInterface extends StatelessWidget {
       width: width,
       height: height,
       decoration: BoxDecoration(
-        color: scheme.onSurface.withValues(alpha: alpha),
+        color: scheme.onSurface.withValuesCompat(alpha),
         borderRadius: BorderRadius.circular(height / 2),
       ),
     );
@@ -330,7 +331,7 @@ class _MiniInterface extends StatelessWidget {
                   shape: BoxShape.circle,
                   color: i == 0
                       ? scheme.primary
-                      : scheme.onSurfaceVariant.withValues(alpha: 0.5),
+                      : scheme.onSurfaceVariant.withOpacity(0.5),
                 ),
               ),
           ],

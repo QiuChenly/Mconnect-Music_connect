@@ -80,7 +80,7 @@ void main() {
     await tester.fling(find.byType(PageView), const Offset(-360, 0), 1200);
     await tester.pumpAndSettle();
     expect(selected(), 1, reason: '左滑到第 1 页后底部栏必须选中第 1 项');
-    expect(router.state.uri.queryParameters['tab'], '1');
+    expect(router.state!.uri.queryParameters['tab'], '1');
     final inner = find.byType(NavigationBar);
     if (inner.evaluate().isNotEmpty) {
       // The material NavigationBar is what the user actually sees highlighted.
@@ -91,6 +91,6 @@ void main() {
     await tester.fling(find.byType(PageView), const Offset(360, 0), 1200);
     await tester.pumpAndSettle();
     expect(selected(), 0, reason: '右滑回首页后底部栏必须回到第 0 项');
-    expect(router.state.uri.queryParameters['tab'], isNull);
+    expect(router.state!.uri.queryParameters['tab'], isNull);
   });
 }

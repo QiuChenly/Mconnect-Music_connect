@@ -399,7 +399,7 @@ class _LibraryDesktopPageState extends ConsumerState<LibraryDesktopPage> {
               ? const DesktopInlineLoading(label: '正在读取我的歌单…')
               : ListView.separated(
                   itemCount: playlists.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 2),
+                  separatorBuilder: (_context, _) => const SizedBox(height: 2),
                   itemBuilder: (context, index) => _PlaylistRow(
                     playlist: playlists[index],
                     onOpen: () => _openPlaylist(playlists[index]),
@@ -579,7 +579,7 @@ class _PlaylistRow extends StatelessWidget {
       borderRadius: DesktopRadii.smAll,
       child: InkWell(
         borderRadius: DesktopRadii.smAll,
-        hoverColor: scheme.onSurface.withValues(alpha: 0.05),
+        hoverColor: scheme.onSurface.withOpacity(0.05),
         onTap: onOpen,
         child: Padding(
           padding: const EdgeInsets.symmetric(

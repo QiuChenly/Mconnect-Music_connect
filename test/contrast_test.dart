@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mconnect/core/design/design_tokens.dart';
 import 'package:mconnect/core/theme/app_theme.dart';
+import '../lib/core/compat/flutter_compat.dart';
 
 /// WCAG 2.1 contrast floors for the two token sets.
 ///
@@ -34,9 +35,9 @@ void main() {
       return v;
     }
 
-    return 0.2126 * channel(color.r) +
-        0.7152 * channel(color.g) +
-        0.0722 * channel(color.b);
+    return 0.2126 * channel(color.rCompat) +
+        0.7152 * channel(color.gCompat) +
+        0.0722 * channel(color.bCompat);
   }
 
   /// WCAG 2.1 contrast ratio, always >= 1.
@@ -51,11 +52,11 @@ void main() {
   /// Paints [fill] (possibly translucent) over [backdrop] and returns the
   /// visible colour — the only colour a user can actually see.
   Color flatten(Color fill, Color backdrop) {
-    final a = fill.a;
+    final a = fill.aCompat;
     if (a >= 1) return fill;
     // Component-wise lerp *is* the source-over composite for straight-alpha
     // colours: c = backdrop + (fill - backdrop) * a.
-    return Color.lerp(backdrop, fill, a)!.withValues(alpha: 1);
+    return Color.lerp(backdrop, fill, a)!.withOpacity(1);
   }
 
   /// Every combination the app actually renders.
@@ -118,16 +119,16 @@ void main() {
     test('$name: the plate itself is opaque enough to be a backdrop', () {
       // If the page plate were translucent, every number above would be a lie:
       // the fill would composite over the user's wallpaper instead.
-      expect(tokens.surface.a, greaterThanOrEqualTo(1.0));
+      expect(tokens.surface.aCompat, greaterThanOrEqualTo(1.0));
     });
 
     test('$name: glass fills are actually translucent, flat fills are not', () {
       if (tokens.glass) {
-        expect(tokens.raised.a, lessThan(1.0));
-        expect(tokens.glassTint.a, lessThan(1.0));
+        expect(tokens.raised.aCompat, lessThan(1.0));
+        expect(tokens.glassTint.aCompat, lessThan(1.0));
       } else {
-        expect(tokens.raised.a, 1.0);
-        expect(tokens.glassTint.a, 1.0);
+        expect(tokens.raised.aCompat, 1.0);
+        expect(tokens.glassTint.aCompat, 1.0);
       }
     });
   });

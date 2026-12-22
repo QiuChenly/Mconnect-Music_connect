@@ -59,15 +59,23 @@ const Duration kScrobblePendingRetention = Duration(days: 30);
 Future<void> _defaultDelay(Duration duration) => Future<void>.delayed(duration);
 
 class ScrobbleCoordinator {
+  // API19 移植：Dart 3.3 不允许以下划线开头的命名参数，拆成公开参数 +
+  // 初始化列表赋值。
   ScrobbleCoordinator({
-    required this._queue,
-    required this._backendProvider,
-    this._pumpInterval = kScrobblePumpInterval,
-    this._lease = kScrobbleLease,
-    this._pendingRetention = kScrobblePendingRetention,
+    required ScrobbleQueueDao queue,
+    required ScrobbleBackend? Function() backendProvider,
+    Duration pumpInterval = kScrobblePumpInterval,
+    Duration lease = kScrobbleLease,
+    Duration pendingRetention = kScrobblePendingRetention,
     DateTime Function()? now,
-    this._delay = _defaultDelay,
-  }) : _now = now ?? DateTime.now;
+    Future<void> Function(Duration duration) delay = _defaultDelay,
+  }) : _queue = queue,
+       _backendProvider = backendProvider,
+       _pumpInterval = pumpInterval,
+       _lease = lease,
+       _pendingRetention = pendingRetention,
+       _delay = delay,
+       _now = now ?? DateTime.now;
 
   final ScrobbleQueueDao _queue;
   final ScrobbleBackend? Function() _backendProvider;

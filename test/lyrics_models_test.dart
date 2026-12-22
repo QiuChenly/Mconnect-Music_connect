@@ -4,6 +4,7 @@ import 'package:mconnect/core/lyrics/lyrics_animation_catalog.dart';
 import 'package:mconnect/core/lyrics/lyrics_overlay_config.dart';
 import 'package:mconnect/core/lyrics/lyrics_overlay_frame.dart';
 import 'package:mconnect/features/floating_lyrics/data/floating_lyrics_models.dart';
+import '../lib/core/compat/flutter_compat.dart';
 
 /// Guards the persisted settings contract: old records keep loading, new
 /// fields have the protocol defaults, and every ranged field clamps exactly
@@ -207,7 +208,7 @@ void main() {
       expect(config.enabled, isTrue);
       expect(config.positionY, 240);
       expect(config.positionX, 0.5);
-      expect(config.textColor, const Color(0xFF00FFAA).toARGB32());
+      expect(config.textColor, const Color(0xFF00FFAA).toARGB32Compat());
       expect(config.lineAnimation, LyricsLineTransition.glowSoft);
       expect(config.animationDurationMs, 420);
     });

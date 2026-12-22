@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../compat/flutter_compat.dart';
 import '../design_tokens.dart';
 
 /// The redesign's switch.
@@ -46,7 +47,7 @@ class AppSwitch extends StatelessWidget {
       data: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith<Color?>((states) {
           if (states.contains(WidgetState.disabled)) {
-            return scheme.onSurface.withValues(alpha: 0.38);
+            return scheme.onSurface.withOpacity(0.38);
           }
           return states.contains(WidgetState.selected)
               ? scheme.onPrimary
@@ -54,7 +55,7 @@ class AppSwitch extends StatelessWidget {
         }),
         trackColor: WidgetStateProperty.resolveWith<Color?>((states) {
           if (states.contains(WidgetState.disabled)) {
-            return tokens.raised.withValues(alpha: 0.55);
+            return tokens.raised.withOpacity(0.55);
           }
           return states.contains(WidgetState.selected)
               ? scheme.primary
@@ -66,7 +67,7 @@ class AppSwitch extends StatelessWidget {
         }),
         overlayColor: WidgetStateProperty.resolveWith<Color?>((states) {
           if (states.contains(WidgetState.pressed)) {
-            return scheme.primary.withValues(alpha: 0.12);
+            return scheme.primary.withOpacity(0.12);
           }
           return null;
         }),

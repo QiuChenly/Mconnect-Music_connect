@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
+import '../compat/flutter_compat.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_radius.dart';
 
@@ -59,8 +60,8 @@ class SongCover extends StatelessWidget {
                 fit: BoxFit.cover,
                 // One rule for every cover: decode at 2x the logical size.
                 memCacheWidth: (size * 2).round(),
-                placeholder: (_, _) => placeholder,
-                errorWidget: (_, _, _) => placeholder,
+                placeholder: (_context, _) => placeholder,
+                errorWidget: (_context, _, _error) => placeholder,
               ),
       ),
     );
@@ -81,7 +82,7 @@ class _Placeholder extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ColoredBox(
-      color: tint.withValues(alpha: 0.12),
+      color: tint.withOpacity(0.12),
       child: Icon(
         Icons.music_note,
         size: size * iconScale,
@@ -119,10 +120,10 @@ class ArtistAvatar extends StatelessWidget {
                 height: size,
                 fit: BoxFit.cover,
                 memCacheWidth: (size * 2).round(),
-                placeholder: (_, _) =>
+                placeholder: (_context, _) =>
                     ColoredBox(color: AppColors.placeholder(context)),
-                errorWidget: (_, _, _) => ColoredBox(
-                  color: scheme.surfaceContainerHighest,
+                errorWidget: (_context, _, _error) => ColoredBox(
+                  color: scheme.surfaceContainerHighestCompat,
                   child: Icon(Icons.person, size: size * 0.5),
                 ),
               ),

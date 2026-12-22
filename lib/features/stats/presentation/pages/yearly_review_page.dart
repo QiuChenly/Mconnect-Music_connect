@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/compat/flutter_compat.dart';
 import '../../../../core/widgets/app_scrollbar.dart';
 import '../../../../core/widgets/async_state_view.dart';
 import '../../domain/yearly_review.dart';
@@ -170,8 +171,8 @@ class _HeroCard extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            colors.primaryContainer.withValues(alpha: 0.75),
-            colors.surfaceContainerHighest,
+            colors.primaryContainer.withOpacity(0.75),
+            colors.surfaceContainerHighestCompat,
           ],
         ),
       ),
@@ -276,7 +277,7 @@ class _NoticeCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest,
+        color: colors.surfaceContainerHighestCompat,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(

@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
-// `SemanticsFlag` is NOT exported by `material.dart` (it lives in
-// src/semantics/semantics.dart), and `SemanticsData.hasFlag(SemanticsFlag…)` is
-// the only public way to ask "is this node an image?" — `SemanticsData` has no
-// `isImage` getter (verified by analyze: `undefined_getter`).
-// NOTE: `package:flutter/semantics.dart` is NOT needed any more - the flag is read
-// through `SemanticsData.flagsCollection`, which comes from material.dart. The
-// deprecated `hasFlag(SemanticsFlag.isImage)` needed it.
+// API19 移植：Flutter 3.19 没有 `SemanticsData.flagsCollection`（3.32+ 才有），
+// 用 `SemanticsData.hasFlag(SemanticsFlag.isImage)` 判断图片语义，因此需要
+// 引入 `package:flutter/semantics.dart` 提供 `SemanticsFlag`。
+import 'package:flutter/semantics.dart' show SemanticsFlag;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mconnect/features/album/presentation/pages/album_page.dart';
@@ -156,9 +153,9 @@ void main() {
       final cover = tester.getSemantics(find.bySemanticsLabel('专辑封面'));
       final coverData = cover.getSemanticsData();
       expect(
-        // `hasFlag` is deprecated as of Flutter 3.32 in favour of the flag
-        // collection; `flagsCollection.isImage` is the current read.
-        coverData.flagsCollection.isImage,
+        // API19 移植：Flutter 3.19 用 `hasFlag(SemanticsFlag.isImage)` 代替
+        // 3.32+ 的 `flagsCollection.isImage`。
+        coverData.hasFlag(SemanticsFlag.isImage),
         isTrue,
         reason: '封面是有意义的图，不是装饰',
       );
@@ -205,7 +202,12 @@ void main() {
       // label. A repeated-avatar list would need a parent-scoped finder instead.
       final avatar = tester.getSemantics(find.bySemanticsLabel('歌手头像'));
       final avatarData = avatar.getSemanticsData();
-      expect(avatarData.flagsCollection.isImage, isTrue, reason: '头像是图，不是装饰');
+      // API19 移植：Flutter 3.19 用 `hasFlag` 代替 `flagsCollection`。
+      expect(
+        avatarData.hasFlag(SemanticsFlag.isImage),
+        isTrue,
+        reason: '头像是图，不是装饰',
+      );
       expect(avatarData.label, '歌手头像');
       expect(
         avatarData.label,

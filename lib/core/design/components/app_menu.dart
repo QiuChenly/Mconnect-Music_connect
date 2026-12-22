@@ -55,7 +55,9 @@ class AppMenu {
   /// Height of one menu row.
   static const double itemHeight = 48;
 
-  static const EdgeInsets _menuPadding = EdgeInsets.symmetric(vertical: 8);
+  // API19 移植：Flutter 3.19 的 `showMenu` 没有 `menuPadding` 参数，其
+  // 内部 `_PopupMenu` 固定使用 `_kMenuVerticalPadding = 8.0`，与上游
+  // `EdgeInsets.symmetric(vertical: 8)` 等价，因此不再显式传入。
   static const EdgeInsets _itemPadding = EdgeInsets.symmetric(horizontal: 12);
   static const BoxConstraints _constraints = BoxConstraints(minWidth: 180);
   static const double _flatElevation = 6;
@@ -92,7 +94,6 @@ Future<T?> showAppMenu<T>(
     elevation: tokens.glass ? AppMenu._glassElevation : AppMenu._flatElevation,
     color: tokens.overlay,
     surfaceTintColor: Colors.transparent,
-    menuPadding: AppMenu._menuPadding,
     constraints: AppMenu._constraints,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(tokens.tileRadius),
@@ -135,7 +136,7 @@ Future<T?> showAppMenu<T>(
 }
 
 Color _foreground(ColorScheme scheme, AppMenuItem<Object?> item) {
-  if (!item.enabled) return scheme.onSurface.withValues(alpha: 0.38);
+  if (!item.enabled) return scheme.onSurface.withOpacity(0.38);
   if (item.destructive) return scheme.error;
   return scheme.onSurface;
 }

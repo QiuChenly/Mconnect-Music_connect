@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/compat/flutter_compat.dart';
 import '../../../../core/desktop/desktop_empty_state.dart';
 import '../../../../core/desktop/desktop_page_scaffold.dart';
 import '../../../../core/desktop/desktop_song_table.dart';
@@ -465,7 +466,7 @@ class _SearchDesktopPageState extends ConsumerState<SearchDesktopPage> {
                 builder: (controller) => ListView.separated(
                   controller: controller,
                   itemCount: playlists.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 2),
+                  separatorBuilder: (_context, _) => const SizedBox(height: 2),
                   itemBuilder: (context, index) =>
                       _PlaylistResultRow(playlist: playlists[index]),
                 ),
@@ -581,9 +582,9 @@ class _PlatformErrorStrip extends StatelessWidget {
         vertical: DesktopSpacing.sm,
       ),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.08),
+        color: color.withOpacity(0.08),
         borderRadius: DesktopRadii.smAll,
-        border: Border.all(color: color.withValues(alpha: 0.25)),
+        border: Border.all(color: color.withOpacity(0.25)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -625,11 +626,11 @@ class _HistoryChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Material(
-      color: scheme.surfaceContainerHigh.withValues(alpha: 0.55),
+      color: scheme.surfaceContainerHighCompat.withOpacity(0.55),
       borderRadius: DesktopRadii.smAll,
       child: InkWell(
         borderRadius: DesktopRadii.smAll,
-        hoverColor: scheme.onSurface.withValues(alpha: 0.05),
+        hoverColor: scheme.onSurface.withOpacity(0.05),
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.only(left: DesktopSpacing.md, right: 2),
@@ -680,7 +681,7 @@ class _PlaylistResultRow extends StatelessWidget {
       borderRadius: DesktopRadii.smAll,
       child: InkWell(
         borderRadius: DesktopRadii.smAll,
-        hoverColor: scheme.onSurface.withValues(alpha: 0.05),
+        hoverColor: scheme.onSurface.withOpacity(0.05),
         onTap: () => context.push(_route()),
         child: Padding(
           padding: const EdgeInsets.symmetric(

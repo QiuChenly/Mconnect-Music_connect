@@ -14,6 +14,7 @@ import 'package:mconnect/core/theme/app_theme.dart';
 import 'package:mconnect/core/theme/app_background_provider.dart';
 import 'package:mconnect/core/theme/ui_style_provider.dart';
 import 'package:mconnect/features/player/presentation/providers/player_provider.dart';
+import '../lib/core/compat/flutter_compat.dart';
 
 /// A 1x1 transparent PNG, so `File(...).existsSync()` is true and the acrylic
 /// branch is actually exercised.
@@ -347,7 +348,7 @@ void main() {
         final fill = tester.widget<ColoredBox>(
           find.byKey(const Key('secondary-acrylic-surface')),
         );
-        expect(fill.color.a, lessThanOrEqualTo(0.2));
+        expect(fill.color.aCompat, lessThanOrEqualTo(0.2));
       },
     );
 
@@ -373,7 +374,7 @@ void main() {
         find.byKey(const Key('secondary-acrylic-base')),
       );
       expect(
-        base.color.a,
+        base.color.aCompat,
         1.0,
         reason:
             'a translucent floor would let the outgoing route composite through, '
@@ -399,7 +400,7 @@ void main() {
       final base = tester.widget<ColoredBox>(
         find.byKey(const Key('secondary-acrylic-base')),
       );
-      expect(base.color.a, 1.0);
+      expect(base.color.aCompat, 1.0);
       expect(
         find.byKey(const Key('secondary-acrylic-frosted-image')),
         findsNothing,
@@ -604,7 +605,7 @@ void main() {
     final base = tester.widget<ColoredBox>(
       find.byKey(const Key('secondary-acrylic-base')),
     );
-    expect(base.color.a, 1.0);
+    expect(base.color.aCompat, 1.0);
     expect(find.byType(BackdropFilter), findsNothing);
     expect(tester.takeException(), isNull);
   });

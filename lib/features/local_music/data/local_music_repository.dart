@@ -99,7 +99,7 @@ class LocalMusicRepository implements LocalMusicScanner {
     final reader = _metadataReader;
     final List<Map<String, Object?>> walked;
     if (reader != null || !_scanInIsolate) {
-      walked = _walkLocalMusic(
+      walked = await _walkLocalMusic(
         rootPath,
         knownSnapshot,
         reader ?? AudioMetadataReader(coverDirectoryPath: coverDirectoryPath),
@@ -134,7 +134,8 @@ class LocalMusicRepository implements LocalMusicScanner {
     Map<String, List<int>> knownSnapshot,
   ) async {
     final coverDirectory = await _resolvedCoverDirectoryPath();
-    List<Map<String, Object?>> walk() => _walkLocalMusic(
+    // API19 移植：_walkLocalMusic 改为异步，Isolate.run 支持 FutureOr 返回值。
+    Future<List<Map<String, Object?>>> walk() => _walkLocalMusic(
       rootPath,
       knownSnapshot,
       AudioMetadataReader(coverDirectoryPath: coverDirectory),
@@ -186,11 +187,11 @@ Future<List<Map<String, Object?>>> runScanInIsolate(
 ///
 /// Top-level and synchronous so it can run inside `Isolate.run`; returns only
 /// primitives (see [LocalScannedFile.fromMap]).
-List<Map<String, Object?>> _walkLocalMusic(
+Future<List<Map<String, Object?>>> _walkLocalMusic(
   String rootPath,
   Map<String, List<int>> known,
   LocalMetadataReader reader,
-) {
+) async {
   final root = Directory(rootPath);
   if (!root.existsSync()) return const [];
 
@@ -241,7 +242,8 @@ List<Map<String, Object?>> _walkLocalMusic(
     final record = file.toMap();
 
     if (!unchanged && size > 0) {
-      final metadata = reader.read(path);
+      // API19 移植：metadata reader 改为异步（audio_metadata_reader 0.0.2）。
+      final metadata = await reader.read(path);
       if (metadata != null) {
         record['title'] = metadata.title;
         record['artist'] = metadata.artist;

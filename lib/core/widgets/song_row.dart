@@ -124,9 +124,9 @@ class SongRow extends StatelessWidget {
 
     return Material(
       color: selected
-          ? scheme.primary.withValues(alpha: 0.12)
+          ? scheme.primary.withOpacity(0.12)
           : isCurrent
-          ? scheme.primary.withValues(alpha: 0.08)
+          ? scheme.primary.withOpacity(0.08)
           : Colors.transparent,
       borderRadius: AppRadius.smAll,
       child: InkWell(

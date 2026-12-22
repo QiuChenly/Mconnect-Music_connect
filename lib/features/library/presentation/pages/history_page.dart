@@ -129,7 +129,8 @@ class HistoryPage extends ConsumerWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ?dateHeader,
+              // API19 移植：Dart 3.3 不支持 `?expr` 空值省略元素语法，改用 collection-if。
+              if (dateHeader != null) dateHeader,
               // 行交给共享 SongRow：封面、平台角标、标题/副标题都是它的参数，
               // "听了多久" 走 secondaryLabel（组件专门为这一行留的第二副标题）。
               SongRow(

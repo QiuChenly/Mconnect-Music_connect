@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../compat/flutter_compat.dart';
 
 import 'desktop_tokens.dart';
 
@@ -34,10 +35,10 @@ class DesktopStatCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(DesktopSpacing.lg),
       decoration: BoxDecoration(
-        color: scheme.surfaceContainerLow.withValues(alpha: 0.72),
+        color: scheme.surfaceContainerLowCompat.withOpacity(0.72),
         borderRadius: DesktopRadii.lgAll,
         border: Border.all(
-          color: scheme.outlineVariant.withValues(alpha: 0.42),
+          color: scheme.outlineVariant.withOpacity(0.42),
         ),
       ),
       child: Column(
@@ -50,7 +51,7 @@ class DesktopStatCard extends StatelessWidget {
                 width: 30,
                 height: 30,
                 decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.12),
+                  color: color.withOpacity(0.12),
                   borderRadius: DesktopRadii.smAll,
                 ),
                 child: Icon(icon, size: 17, color: color),
@@ -144,14 +145,14 @@ class DesktopStatBar extends StatelessWidget {
                 children: [
                   Container(
                     height: 8,
-                    color: scheme.onSurface.withValues(alpha: 0.06),
+                    color: scheme.onSurface.withOpacity(0.06),
                   ),
                   FractionallySizedBox(
                     widthFactor: clamped <= 0 ? 0.001 : clamped,
                     child: Container(
                       height: 8,
                       decoration: BoxDecoration(
-                        color: color.withValues(alpha: 0.78),
+                        color: color.withOpacity(0.78),
                         borderRadius: DesktopRadii.smAll,
                       ),
                     ),

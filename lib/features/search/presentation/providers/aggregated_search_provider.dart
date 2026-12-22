@@ -156,8 +156,11 @@ class AggregatedSearchNotifier extends StateNotifier<AggregatedSearchState> {
     List<PlatformType>? supportedTypes,
     MusicPlatform Function(PlatformType)? platformResolver,
     this.operationTimeout = const Duration(seconds: 12),
-    this._pageSize = 30,
-  }) : _supportedTypes = (() =>
+    // API19 移植：Dart 3.3 不允许以下划线开头的命名参数，拆成公开参数 +
+    // 初始化列表赋值。
+    int pageSize = 30,
+  }) : _pageSize = pageSize,
+       _supportedTypes = (() =>
            supportedTypes ?? PlatformRegistry.supportedTypes),
        _platformResolver = platformResolver ?? PlatformRegistry.get,
        super(const AggregatedSearchState());

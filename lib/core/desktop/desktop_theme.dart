@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../compat/flutter_compat.dart';
 
 import 'desktop_tokens.dart';
 
@@ -50,8 +51,8 @@ ThemeData desktopTheme({
     // `focusColor` left a focused row indistinguishable from a hovered one.
     // These two are the state layers `InkWell` reads, so every interactive row
     // in the desktop shell gains a focus ring without per-widget code.
-    focusColor: scheme.primary.withValues(alpha: 0.16),
-    highlightColor: scheme.onSurface.withValues(alpha: 0.08),
+    focusColor: scheme.primary.withOpacity(0.16),
+    highlightColor: scheme.onSurface.withOpacity(0.08),
   );
 
   // 先把**每一个**槽位钉到统一字体栈上，再把 6 个语义槽位换成 `DesktopText`。
@@ -101,15 +102,16 @@ ThemeData desktopTheme({
       titleTextStyle: DesktopText.title.copyWith(color: scheme.onSurface),
       iconTheme: IconThemeData(color: scheme.onSurfaceVariant, size: 20),
     ),
-    cardTheme: CardThemeData(
+    // API19 移植：Flutter 3.19 的 ThemeData.cardTheme 仍为 CardTheme 类型。
+    cardTheme: CardTheme(
       elevation: 0,
-      color: scheme.surfaceContainerLow,
+      color: scheme.surfaceContainerLowCompat,
       surfaceTintColor: Colors.transparent,
       margin: EdgeInsets.zero,
       shape: const RoundedRectangleBorder(borderRadius: DesktopRadii.lgAll),
     ),
     dividerTheme: DividerThemeData(
-      color: scheme.outlineVariant.withValues(alpha: 0.55),
+      color: scheme.outlineVariant.withOpacity(0.55),
       thickness: 1,
       space: 1,
     ),
@@ -125,7 +127,7 @@ ThemeData desktopTheme({
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: scheme.surfaceContainerHigh.withValues(alpha: 0.55),
+      fillColor: scheme.surfaceContainerHighCompat.withOpacity(0.55),
       isDense: true,
       contentPadding: const EdgeInsets.symmetric(
         horizontal: DesktopSpacing.md,
@@ -134,13 +136,13 @@ ThemeData desktopTheme({
       border: OutlineInputBorder(
         borderRadius: DesktopRadii.mdAll,
         borderSide: BorderSide(
-          color: scheme.outlineVariant.withValues(alpha: 0.6),
+          color: scheme.outlineVariant.withOpacity(0.6),
         ),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: DesktopRadii.mdAll,
         borderSide: BorderSide(
-          color: scheme.outlineVariant.withValues(alpha: 0.5),
+          color: scheme.outlineVariant.withOpacity(0.5),
         ),
       ),
       focusedBorder: OutlineInputBorder(
@@ -148,15 +150,15 @@ ThemeData desktopTheme({
         borderSide: BorderSide(color: scheme.primary, width: 1.4),
       ),
       hintStyle: TextStyle(
-        color: scheme.onSurfaceVariant.withValues(alpha: 0.8),
+        color: scheme.onSurfaceVariant.withOpacity(0.8),
       ),
     ),
     sliderTheme: SliderThemeData(
       trackHeight: 3,
       activeTrackColor: scheme.primary,
-      inactiveTrackColor: scheme.outlineVariant.withValues(alpha: 0.5),
+      inactiveTrackColor: scheme.outlineVariant.withOpacity(0.5),
       thumbColor: scheme.primary,
-      overlayColor: scheme.primary.withValues(alpha: 0.14),
+      overlayColor: scheme.primary.withOpacity(0.14),
       thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
       overlayShape: const RoundSliderOverlayShape(overlayRadius: 14),
       trackShape: const RoundedRectSliderTrackShape(),
@@ -166,7 +168,7 @@ ThemeData desktopTheme({
         final hovered =
             states.contains(WidgetState.hovered) ||
             states.contains(WidgetState.dragged);
-        return scheme.onSurfaceVariant.withValues(alpha: hovered ? 0.55 : 0.28);
+        return scheme.onSurfaceVariant.withValuesCompat(hovered ? 0.55 : 0.28);
       }),
       thickness: WidgetStateProperty.resolveWith(
         (states) => states.contains(WidgetState.hovered) ? 8 : 6,
@@ -188,14 +190,15 @@ ThemeData desktopTheme({
       ),
     ),
     popupMenuTheme: PopupMenuThemeData(
-      color: scheme.surfaceContainerHigh,
+      color: scheme.surfaceContainerHighCompat,
       surfaceTintColor: Colors.transparent,
       elevation: 8,
       shape: const RoundedRectangleBorder(borderRadius: DesktopRadii.mdAll),
       textStyle: DesktopText.body.copyWith(color: scheme.onSurface),
     ),
-    dialogTheme: DialogThemeData(
-      backgroundColor: scheme.surfaceContainerHigh,
+    // API19 移植：Flutter 3.19 的 ThemeData.dialogTheme 仍为 DialogTheme 类型。
+    dialogTheme: DialogTheme(
+      backgroundColor: scheme.surfaceContainerHighCompat,
       surfaceTintColor: Colors.transparent,
       elevation: 12,
       shape: const RoundedRectangleBorder(borderRadius: DesktopRadii.lgAll),
@@ -205,9 +208,9 @@ ThemeData desktopTheme({
       ),
     ),
     bottomSheetTheme: BottomSheetThemeData(
-      backgroundColor: scheme.surfaceContainerHigh,
+      backgroundColor: scheme.surfaceContainerHighCompat,
       surfaceTintColor: Colors.transparent,
-      modalBackgroundColor: scheme.surfaceContainerHigh,
+      modalBackgroundColor: scheme.surfaceContainerHighCompat,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: DesktopRadii.lg),
       ),
@@ -233,7 +236,7 @@ ThemeData desktopTheme({
         minimumSize: const Size(0, 36),
         padding: const EdgeInsets.symmetric(horizontal: DesktopSpacing.lg),
         shape: const RoundedRectangleBorder(borderRadius: DesktopRadii.mdAll),
-        side: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.7)),
+        side: BorderSide(color: scheme.outlineVariant.withOpacity(0.7)),
         textStyle: DesktopText.bodyStrong,
       ),
     ),
@@ -254,7 +257,7 @@ ThemeData desktopTheme({
       ),
     ),
     chipTheme: base.chipTheme.copyWith(
-      side: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.6)),
+      side: BorderSide(color: scheme.outlineVariant.withOpacity(0.6)),
       shape: const RoundedRectangleBorder(borderRadius: DesktopRadii.smAll),
       labelStyle: DesktopText.caption.copyWith(color: scheme.onSurfaceVariant),
       padding: const EdgeInsets.symmetric(horizontal: DesktopSpacing.sm),

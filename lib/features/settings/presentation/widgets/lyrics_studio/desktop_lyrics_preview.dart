@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:mconnect/core/lyrics/lyrics_animation_catalog.dart';
 import 'package:mconnect/core/lyrics/lyrics_overlay_config.dart';
 import 'package:mconnect/core/lyrics/lyrics_overlay_sink.dart';
+import '../../../../../core/compat/flutter_compat.dart';
 
 /// Flutter-side preview of what the native window paints.
 ///
@@ -139,12 +140,12 @@ class _DesktopLyricsPreviewState extends State<DesktopLyricsPreview>
         gradient: _backgroundGradient(config),
         borderRadius: radius,
         border: Border.all(
-          color: Colors.white.withValues(alpha: 0.12),
+          color: Colors.white.withOpacity(0.12),
           width: 0.6,
         ),
         boxShadow: <BoxShadow>[
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.35),
+            color: Colors.black.withOpacity(0.35),
             blurRadius: 18,
             offset: const Offset(0, 6),
           ),
@@ -321,7 +322,7 @@ class _DesktopLyricsPreviewState extends State<DesktopLyricsPreview>
 
   Widget _plainLine(BuildContext context, String text, {required bool dim}) {
     final config = widget.config;
-    final color = Color(config.textColor).withValues(alpha: dim ? 0.62 : 1);
+    final color = Color(config.textColor).withValuesCompat(dim ? 0.62 : 1);
     return Text(
       text,
       style: _textStyle(config, fontSize: config.fontSize * 0.72, color: color),
@@ -346,7 +347,7 @@ class _DesktopLyricsPreviewState extends State<DesktopLyricsPreview>
           : <Shadow>[
               Shadow(
                 color: Color(config.strokeColor)
-                    .withValues(alpha: config.shadowOpacity),
+                    .withValuesCompat(config.shadowOpacity),
                 blurRadius: config.shadowBlur,
               ),
             ],
@@ -373,9 +374,7 @@ class _DesktopLyricsPreviewState extends State<DesktopLyricsPreview>
 
   static Color withPreviewOpacity(int argb, LyricsOverlayConfig config) {
     final base = Color(argb);
-    return base.withValues(
-      alpha: (base.a * config.backgroundOpacity).clamp(0.0, 1.0),
-    );
+    return base.withValuesCompat((base.aCompat * config.backgroundOpacity).clamp(0.0, 1.0));
   }
 
   Widget _lineTransition(
@@ -489,7 +488,7 @@ class _DesktopLyricsPreviewState extends State<DesktopLyricsPreview>
               boxShadow: <BoxShadow>[
                 BoxShadow(
                   color: Color(widget.config.highlightColor)
-                      .withValues(alpha: 0.45 * animation.value),
+                      .withValuesCompat(0.45 * animation.value),
                   blurRadius: 22 * animation.value,
                   spreadRadius: 2 * animation.value,
                 ),

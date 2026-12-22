@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/compat/flutter_compat.dart';
 import '../../../../lyrics/lyrics_display_settings.dart';
 import '../../../../lyrics/lyrics_progress.dart';
 import '../../../../lyrics/models/lyrics_line.dart';
@@ -485,8 +486,8 @@ class _LyricsDisplayState extends ConsumerState<LyricsDisplay>
                             ),
                             decoration: isCurrent
                                 ? BoxDecoration(
-                                    color: colors.surfaceContainerHighest
-                                        .withValues(alpha: 0.38),
+                                    color: colors.surfaceContainerHighestCompat
+                                        .withOpacity(0.38),
                                     borderRadius: BorderRadius.circular(16),
                                   )
                                 : null,
@@ -547,7 +548,7 @@ class _LyricsSourceBadge extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: colors.surfaceContainerHighest.withValues(alpha: 0.6),
+        color: colors.surfaceContainerHighestCompat.withOpacity(0.6),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Padding(

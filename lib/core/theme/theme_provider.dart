@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import '../compat/flutter_compat.dart';
 
 import 'app_theme.dart';
 
@@ -50,7 +51,7 @@ class ThemeSettingsNotifier extends StateNotifier<ThemeSettings> {
       final modeIndex = box.get(_themeModeKey, defaultValue: 0) as int;
       final seedColorValue = box.get(
         _themeSeedColorKey,
-        defaultValue: AppTheme.defaultSeedColor.toARGB32(),
+        defaultValue: AppTheme.defaultSeedColor.toARGB32Compat(),
       ) as int;
       if (!mounted) return;
       state = ThemeSettings(
@@ -78,7 +79,7 @@ class ThemeSettingsNotifier extends StateNotifier<ThemeSettings> {
     state = state.copyWith(seedColor: color);
     try {
       final box = await Hive.openBox(_themeBoxName);
-      await box.put(_themeSeedColorKey, color.toARGB32());
+      await box.put(_themeSeedColorKey, color.toARGB32Compat());
     } catch (e, s) {
       debugPrint('ThemeSettingsNotifier save seed color failed: $e');
       debugPrint('$s');

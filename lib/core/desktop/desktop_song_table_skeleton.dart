@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
 import 'desktop_tokens.dart';
+import '../compat/flutter_compat.dart';
 import '../design/animation_preference.dart';
 import 'desktop_song_table.dart';
 
@@ -25,7 +26,7 @@ class DesktopSongTableSkeleton extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final reduceMotion = prefersReducedMotion(context);
-    final base = scheme.surfaceContainerHighest.withValues(alpha: 0.55);
+    final base = scheme.surfaceContainerHighestCompat.withOpacity(0.55);
 
     Widget box(double width, double height, {double radius = 4}) => Container(
       width: width,
@@ -81,7 +82,7 @@ class DesktopSongTableSkeleton extends StatelessWidget {
         ? list
         : Shimmer.fromColors(
             baseColor: base,
-            highlightColor: scheme.surfaceContainerLow,
+            highlightColor: scheme.surfaceContainerLowCompat,
             child: list,
           );
 
@@ -92,7 +93,7 @@ class DesktopSongTableSkeleton extends StatelessWidget {
           const SizedBox(height: 36),
           Divider(
             height: 1,
-            color: scheme.outlineVariant.withValues(alpha: 0.4),
+            color: scheme.outlineVariant.withOpacity(0.4),
           ),
         ],
         Expanded(child: body),

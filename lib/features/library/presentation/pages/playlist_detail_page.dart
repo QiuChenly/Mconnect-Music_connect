@@ -423,11 +423,15 @@ class _PlaylistDetailPageState extends ConsumerState<PlaylistDetailPage> {
                 color: Colors.transparent,
                 child: child,
               ),
-              // `onReorderItem` (not the deprecated `onReorder`): it already
-              // adjusts `newIndex` for the item that was removed at `oldIndex`,
-              // so [_onReorder] must not apply the classic `-1` correction again.
-              onReorderItem: (oldIndex, newIndex) =>
-                  unawaited(_onReorder(songs, oldIndex, newIndex)),
+              // API19 移植：Flutter 3.19 的 ReorderableListView 只有
+              // `onReorder`（没有 `onReorderItem`），由这里做经典的向下移动
+              // `-1` 修正，让 [_onReorder] 拿到的语义与旧 `onReorderItem` 一致。
+              onReorder: (oldIndex, newIndex) {
+                final adjusted = newIndex > oldIndex
+                    ? newIndex - 1
+                    : newIndex;
+                unawaited(_onReorder(songs, oldIndex, adjusted));
+              },
               itemBuilder: (context, index) => _songTile(
                 songs[index],
                 index,

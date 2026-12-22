@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/compat/flutter_compat.dart';
 import '../../../../core/design/components/app_notice.dart';
 import '../../../../core/design/components/app_surface.dart';
 import '../../../../core/network/api_error_l10n.dart';
@@ -207,7 +208,7 @@ class _HotChartCard extends StatelessWidget {
                               vertical: 2,
                             ),
                             decoration: BoxDecoration(
-                              color: PlatformAccent.qq.withValues(alpha: 0.14),
+                              color: PlatformAccent.qq.withOpacity(0.14),
                               borderRadius: AppRadius.xsAll,
                             ),
                             child: Text(
@@ -430,7 +431,7 @@ class _OfflineBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerHighest,
+        color: Theme.of(context).colorScheme.surfaceContainerHighestCompat,
         borderRadius: AppRadius.xsAll,
       ),
       child: Text('离线缓存', style: AppText.label),
@@ -657,7 +658,7 @@ class _ChartHeader extends StatelessWidget {
                               vertical: 2,
                             ),
                             decoration: BoxDecoration(
-                              color: accent.withValues(alpha: 0.12),
+                              color: accent.withOpacity(0.12),
                               borderRadius: AppRadius.xsAll,
                             ),
                             child: Text(

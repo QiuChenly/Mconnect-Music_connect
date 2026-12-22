@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/compat/flutter_compat.dart';
 import '../../../../core/desktop/desktop_empty_state.dart';
 import '../../../../core/desktop/desktop_page_scaffold.dart';
 import '../../../../core/desktop/desktop_song_table_skeleton.dart';
@@ -167,10 +168,10 @@ class _RuleCard extends ConsumerWidget {
     return Container(
       padding: const EdgeInsets.all(DesktopSpacing.lg),
       decoration: BoxDecoration(
-        color: scheme.surfaceContainerLow.withValues(alpha: 0.72),
+        color: scheme.surfaceContainerLowCompat.withOpacity(0.72),
         borderRadius: DesktopRadii.lgAll,
         border: Border.all(
-          color: scheme.outlineVariant.withValues(alpha: 0.42),
+          color: scheme.outlineVariant.withOpacity(0.42),
         ),
       ),
       child: Column(
@@ -184,7 +185,7 @@ class _RuleCard extends ConsumerWidget {
                 width: 34,
                 height: 34,
                 decoration: BoxDecoration(
-                  color: scheme.primary.withValues(alpha: 0.12),
+                  color: scheme.primary.withOpacity(0.12),
                   borderRadius: DesktopRadii.smAll,
                 ),
                 child: Icon(

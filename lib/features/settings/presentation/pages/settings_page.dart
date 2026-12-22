@@ -42,6 +42,7 @@ import 'package:mconnect/models/platform_type.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
+import '../../../../core/compat/flutter_compat.dart';
 
 String createBackgroundDestinationPath({
   required String backgroundsDirPath,
@@ -261,9 +262,9 @@ class _DiagnosticsExportTileState extends State<_DiagnosticsExportTile> {
         if (share != null) {
           await share(result.filePath);
         } else {
-          await SharePlus.instance.share(
-            ShareParams(files: [XFile(result.filePath)]),
-          );
+          // API19 移植：share_plus 7.2.2 没有 `SharePlus.instance.share(ShareParams)`
+          // 新 API，改用等价的静态方法 `Share.shareXFiles`。
+          await Share.shareXFiles([XFile(result.filePath)]);
         }
         if (!mounted) return;
         showSuccessSnackBar(context, l.diagnosticsExported);
@@ -504,7 +505,8 @@ class SettingsAppearancePage extends ConsumerWidget {
       final cropViewportSize = backgroundCropViewportSize(
         MediaQuery.sizeOf(context),
       );
-      final picked = await FilePicker.pickFiles(
+      // API19 移植：file_picker 8.0.0 中 pickFiles 是实例方法，走 platform 单例。
+      final picked = await FilePicker.platform.pickFiles(
         type: FileType.image,
         allowMultiple: false,
         withData: true,
@@ -1361,7 +1363,7 @@ class _ColorPresetTile extends StatelessWidget {
                     in usesFullPicker ? _fullPickerQuickColors : presets)
                   _ColorSwatchButton(
                     color: color,
-                    selected: color.toARGB32() == selectedColor.toARGB32(),
+                    selected: color.toARGB32Compat() == selectedColor.toARGB32Compat(),
                     onTap: () => onSelected(color),
                   ),
                 if (usesFullPicker)
@@ -1800,7 +1802,7 @@ class _PlatformLoginTile extends StatelessWidget {
 
     return ListTile(
       leading: CircleAvatar(
-        backgroundColor: _platformColor().withValues(alpha: 0.12),
+        backgroundColor: _platformColor().withOpacity(0.12),
         child: Icon(_platformIcon(), color: _platformColor(), size: 20),
       ),
       // platform.label is the localizable path; displayName is the enum's

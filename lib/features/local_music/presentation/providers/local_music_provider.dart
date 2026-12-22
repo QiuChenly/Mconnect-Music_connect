@@ -50,7 +50,8 @@ class FilePickerLocalMusicPicker implements LocalMusicPicker {
 
   @override
   Future<LocalMusicPickResult?> pickAndScanDirectory() async {
-    final path = await FilePicker.getDirectoryPath(
+    // API19 移植：file_picker 8.0.0 中 getDirectoryPath 是实例方法，走 platform 单例。
+    final path = await FilePicker.platform.getDirectoryPath(
       dialogTitle: 'Select local music folder',
     );
     if (path == null || path.isEmpty) return null;

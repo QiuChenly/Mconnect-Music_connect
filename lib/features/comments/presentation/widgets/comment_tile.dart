@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/compat/flutter_compat.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../models/music_comment.dart';
@@ -96,7 +97,7 @@ class _CommentTileState extends State<CommentTile> {
                   height: 32,
                   child: avatar == null
                       ? ColoredBox(
-                          color: theme.colorScheme.surfaceContainerHighest,
+                          color: theme.colorScheme.surfaceContainerHighestCompat,
                           child: Icon(
                             Icons.person,
                             size: 18,
@@ -108,11 +109,11 @@ class _CommentTileState extends State<CommentTile> {
                           width: 32,
                           height: 32,
                           fit: BoxFit.cover,
-                          placeholder: (_, _) => ColoredBox(
-                            color: theme.colorScheme.surfaceContainerHighest,
+                          placeholder: (_context, _) => ColoredBox(
+                            color: theme.colorScheme.surfaceContainerHighestCompat,
                           ),
-                          errorWidget: (_, _, _) => ColoredBox(
-                            color: theme.colorScheme.surfaceContainerHighest,
+                          errorWidget: (_context, _, _error) => ColoredBox(
+                            color: theme.colorScheme.surfaceContainerHighestCompat,
                             child: Icon(
                               Icons.person,
                               size: 18,
@@ -145,9 +146,7 @@ class _CommentTileState extends State<CommentTile> {
               margin: const EdgeInsets.only(top: 8, left: 40),
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
               decoration: BoxDecoration(
-                color: theme.colorScheme.surfaceContainerHighest.withValues(
-                  alpha: 0.6,
-                ),
+                color: theme.colorScheme.surfaceContainerHighestCompat.withValuesCompat(0.6),
                 borderRadius: BorderRadius.circular(6),
               ),
               child: Text(

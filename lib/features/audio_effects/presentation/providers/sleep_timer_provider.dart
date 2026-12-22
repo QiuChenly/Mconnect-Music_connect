@@ -81,15 +81,21 @@ class SleepTimerNotifier extends StateNotifier<SleepTimerState> {
   Timer? _timer;
   Duration _lastPersistedRemaining = Duration.zero;
 
+  // API19 移植：Dart 3.3 不允许以下划线开头的命名参数，拆成公开参数 +
+  // 初始化列表赋值。
   SleepTimerNotifier({
-    required this._pausePlayback,
-    this._fadeOutPause,
-    this._persist,
+    required PausePlayback pausePlayback,
+    PausePlayback? fadeOutPause,
+    PersistSleepTimer? persist,
     Duration initialDuration = const Duration(minutes: 30),
     bool initialEnabled = false,
     Duration initialRemaining = Duration.zero,
-    this._tickInterval = const Duration(seconds: 1),
-  }) : super(
+    Duration tickInterval = const Duration(seconds: 1),
+  }) : _pausePlayback = pausePlayback,
+       _fadeOutPause = fadeOutPause,
+       _persist = persist,
+       _tickInterval = tickInterval,
+       super(
          SleepTimerState(
            enabled: initialEnabled,
            duration: initialDuration,

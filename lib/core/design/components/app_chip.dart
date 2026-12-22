@@ -61,7 +61,7 @@ class AppChip extends StatelessWidget {
 
     final background = selected
         ? (tokens.glass
-              ? scheme.primaryContainer.withValues(alpha: 0.78)
+              ? scheme.primaryContainer.withOpacity(0.78)
               : scheme.primaryContainer)
         : (tokens.glass ? tokens.glassTint : tokens.raised);
     final foreground = selected ? scheme.onPrimaryContainer : scheme.onSurface;

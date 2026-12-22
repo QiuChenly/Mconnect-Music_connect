@@ -9,6 +9,7 @@ import '../../features/player/presentation/providers/player_provider.dart';
 import '../../models/platform_type.dart';
 import '../../models/song.dart';
 import '../../l10n/l10n.dart';
+import '../compat/flutter_compat.dart';
 import '../share/song_actions.dart';
 import '../theme/platform_accent.dart';
 import '../utils/snackbar_helper.dart';
@@ -170,7 +171,7 @@ class DesktopCoverArt extends StatelessWidget {
 
   Widget _placeholder(ColorScheme scheme) {
     return ColoredBox(
-      color: scheme.surfaceContainerHighest,
+      color: scheme.surfaceContainerHighestCompat,
       child: Icon(icon, size: size * 0.45, color: scheme.onSurfaceVariant),
     );
   }
@@ -195,7 +196,7 @@ class DesktopPlatformBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
       decoration: BoxDecoration(
-        color: accent.withValues(alpha: 0.13),
+        color: accent.withOpacity(0.13),
         borderRadius: DesktopRadii.smAll,
       ),
       child: Text(
@@ -231,7 +232,7 @@ class DesktopStatusPill extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.14),
+        color: color.withOpacity(0.14),
         borderRadius: DesktopRadii.smAll,
       ),
       child: Row(
@@ -347,7 +348,7 @@ class DesktopSongTableHeader extends StatelessWidget {
                   : Text(
                       actionsLabel!,
                       style: DesktopText.caption.copyWith(
-                        color: scheme.onSurfaceVariant.withValues(alpha: 0.8),
+                        color: scheme.onSurfaceVariant.withOpacity(0.8),
                       ),
                     ),
             ),
@@ -501,9 +502,9 @@ class _DesktopSongRowState extends State<DesktopSongRow> {
       },
       child: Material(
         color: widget.selected
-            ? scheme.primary.withValues(alpha: 0.16)
+            ? scheme.primary.withOpacity(0.16)
             : widget.isCurrent
-            ? scheme.primary.withValues(alpha: 0.1)
+            ? scheme.primary.withOpacity(0.1)
             : Colors.transparent,
         borderRadius: DesktopRadii.smAll,
         child: InkWell(
@@ -514,7 +515,7 @@ class _DesktopSongRowState extends State<DesktopSongRow> {
           mouseCursor: widget.onTap == null
               ? MouseCursor.defer
               : SystemMouseCursors.click,
-          hoverColor: scheme.onSurface.withValues(alpha: 0.05),
+          hoverColor: scheme.onSurface.withOpacity(0.05),
           child: SizedBox(
             height: DesktopSongTableMetrics.rowHeight,
             child: Padding(
@@ -951,9 +952,9 @@ class _SelectionBar extends StatelessWidget {
       ),
       padding: const EdgeInsets.symmetric(horizontal: DesktopSpacing.md),
       decoration: BoxDecoration(
-        color: scheme.primary.withValues(alpha: 0.1),
+        color: scheme.primary.withOpacity(0.1),
         borderRadius: DesktopRadii.smAll,
-        border: Border.all(color: scheme.primary.withValues(alpha: 0.25)),
+        border: Border.all(color: scheme.primary.withOpacity(0.25)),
       ),
       child: Row(
         children: [
@@ -1042,9 +1043,9 @@ class DesktopSectionCard extends StatelessWidget {
     return Container(
       padding: padding,
       decoration: BoxDecoration(
-        color: scheme.surfaceContainerLow.withValues(alpha: 0.5),
+        color: scheme.surfaceContainerLowCompat.withOpacity(0.5),
         borderRadius: DesktopRadii.lgAll,
-        border: Border.all(color: scheme.outlineVariant.withValues(alpha: 0.4)),
+        border: Border.all(color: scheme.outlineVariant.withOpacity(0.4)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1104,12 +1105,12 @@ class DesktopTabStrip<T> extends StatelessWidget {
         for (final tab in tabs)
           Material(
             color: tab.value == selected
-                ? scheme.primary.withValues(alpha: 0.14)
+                ? scheme.primary.withOpacity(0.14)
                 : Colors.transparent,
             borderRadius: DesktopRadii.smAll,
             child: InkWell(
               borderRadius: DesktopRadii.smAll,
-              hoverColor: scheme.onSurface.withValues(alpha: 0.05),
+              hoverColor: scheme.onSurface.withOpacity(0.05),
               onTap: () => onSelected(tab.value),
               child: Padding(
                 padding: const EdgeInsets.symmetric(
@@ -1169,10 +1170,10 @@ class DesktopInfoChip extends StatelessWidget {
         vertical: 3,
       ),
       decoration: BoxDecoration(
-        color: scheme.surfaceContainerHigh.withValues(alpha: 0.5),
+        color: scheme.surfaceContainerHighCompat.withOpacity(0.5),
         borderRadius: DesktopRadii.smAll,
         border: Border.all(
-          color: scheme.outlineVariant.withValues(alpha: 0.35),
+          color: scheme.outlineVariant.withOpacity(0.35),
         ),
       ),
       child: Row(

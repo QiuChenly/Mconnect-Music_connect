@@ -8,6 +8,7 @@ import 'package:mconnect/core/widgets/platform_badge.dart';
 import 'package:mconnect/core/widgets/section_header.dart';
 import 'package:mconnect/core/widgets/song_cover.dart';
 import 'package:mconnect/models/platform_type.dart';
+import '../lib/core/compat/flutter_compat.dart';
 
 /// The shared visual vocabulary introduced in 2026-12-10 (阶段 R).
 ///
@@ -28,7 +29,7 @@ void main() {
     // ClipRRect; find it by the icon's ancestor rather than by index order.
     final colored = tester.widgetList<ColoredBox>(find.byType(ColoredBox));
     expect(
-      colored.any((box) => box.color.a < 0.2),
+      colored.any((box) => box.color.aCompat < 0.2),
       isTrue,
       reason: '占位色必须是 accent 的低透明度，而不是不透明灰',
     );

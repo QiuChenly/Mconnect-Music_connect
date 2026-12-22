@@ -99,11 +99,12 @@ class DesktopIntegrationService {
     int? durationMs,
   }) {
     return _invokeBool('setMediaMetadata', {
-      'title': ?title,
-      'artist': ?artist,
-      'album': ?album,
-      'coverUrl': ?coverUrl,
-      'durationMs': ?durationMs,
+      // API19 移植：Dart 3.3 不支持 `'k': ?v` 空值省略元素语法，改用 collection-if。
+      if (title != null) 'title': title,
+      if (artist != null) 'artist': artist,
+      if (album != null) 'album': album,
+      if (coverUrl != null) 'coverUrl': coverUrl,
+      if (durationMs != null) 'durationMs': durationMs,
     });
   }
 
@@ -138,8 +139,9 @@ class DesktopIntegrationService {
       'floatingLyrics': floatingLyrics,
       'taskbarLyrics': taskbarLyrics,
       'liked': liked,
-      'title': ?title,
-      'artist': ?artist,
+      // API19 移植：Dart 3.3 不支持 `'k': ?v` 空值省略元素语法，改用 collection-if。
+      if (title != null) 'title': title,
+      if (artist != null) 'artist': artist,
     });
   }
 

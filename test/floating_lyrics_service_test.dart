@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mconnect/core/platform/platform_utils.dart';
 import 'package:mconnect/features/floating_lyrics/data/floating_lyrics_models.dart';
 import 'package:mconnect/features/floating_lyrics/data/floating_lyrics_service.dart';
+import '../lib/core/compat/flutter_compat.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -63,9 +64,9 @@ void main() {
     expect(args['nextText'], payload.nextText);
     expect(args['highlightProgress'], 0.5);
     expect(args['highlightRate'], 0.002);
-    expect(args['backgroundColor'], Colors.transparent.toARGB32());
-    expect(args['textColor'], settings.textColor.toARGB32());
-    expect(args['highlightColor'], settings.highlightColor.toARGB32());
+    expect(args['backgroundColor'], Colors.transparent.toARGB32Compat());
+    expect(args['textColor'], settings.textColor.toARGB32Compat());
+    expect(args['highlightColor'], settings.highlightColor.toARGB32Compat());
     expect(args['positionY'], settings.positionY);
     expect(args['fontSize'], settings.fontSize);
     expect(args['isPlaying'], isTrue);

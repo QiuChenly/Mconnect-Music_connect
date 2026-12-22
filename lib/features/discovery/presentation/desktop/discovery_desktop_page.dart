@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/compat/flutter_compat.dart';
 import '../../../../core/desktop/desktop_empty_state.dart';
 import '../../../../core/desktop/desktop_media_card.dart';
 import '../../../../core/desktop/desktop_network_image.dart';
@@ -168,7 +169,7 @@ class _DiscoveryDesktopPageState extends ConsumerState<DiscoveryDesktopPage> {
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(vertical: 6),
                 itemCount: songs.take(12).length,
-                separatorBuilder: (_, _) =>
+                separatorBuilder: (_context, _) =>
                     const SizedBox(width: DesktopSpacing.md),
                 itemBuilder: (context, index) {
                   final song = songs[index];
@@ -334,8 +335,8 @@ class _HeroCard extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            scheme.primary.withValues(alpha: 0.9),
-            scheme.tertiary.withValues(alpha: 0.72),
+            scheme.primary.withOpacity(0.9),
+            scheme.tertiary.withOpacity(0.72),
           ],
         ),
         boxShadow: DesktopShadows.floating,
@@ -355,7 +356,7 @@ class _HeroCard extends StatelessWidget {
                 Text(
                   total > 0 ? '根据你的口味挑选的 $total 首歌' : '登录平台账号后生成专属推荐',
                   style: DesktopText.body.copyWith(
-                    color: scheme.onPrimary.withValues(alpha: 0.84),
+                    color: scheme.onPrimary.withOpacity(0.84),
                   ),
                 ),
                 const SizedBox(height: DesktopSpacing.xl),
@@ -409,12 +410,12 @@ class _QuickLink extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Material(
-      color: scheme.surfaceContainerLow.withValues(alpha: 0.7),
+      color: scheme.surfaceContainerLowCompat.withOpacity(0.7),
       borderRadius: DesktopRadii.lgAll,
       child: InkWell(
         onTap: onTap,
         borderRadius: DesktopRadii.lgAll,
-        hoverColor: scheme.onSurface.withValues(alpha: 0.05),
+        hoverColor: scheme.onSurface.withOpacity(0.05),
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: DesktopSpacing.md,
@@ -426,7 +427,7 @@ class _QuickLink extends StatelessWidget {
                 width: 32,
                 height: 32,
                 decoration: BoxDecoration(
-                  color: scheme.primary.withValues(alpha: 0.12),
+                  color: scheme.primary.withOpacity(0.12),
                   borderRadius: DesktopRadii.mdAll,
                 ),
                 child: Icon(icon, size: 17, color: scheme.primary),
@@ -508,7 +509,7 @@ class _HeroCover extends StatelessWidget {
 
   Widget _coverPlaceholder(ColorScheme scheme) {
     return ColoredBox(
-      color: scheme.surfaceContainerHighest,
+      color: scheme.surfaceContainerHighestCompat,
       child: Icon(Icons.music_note, color: scheme.onSurfaceVariant),
     );
   }
@@ -571,9 +572,9 @@ class _ToplistCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(DesktopSpacing.lg),
       decoration: BoxDecoration(
-        color: scheme.surfaceContainerLow.withValues(alpha: 0.7),
+        color: scheme.surfaceContainerLowCompat.withOpacity(0.7),
         borderRadius: DesktopRadii.lgAll,
-        border: Border.all(color: scheme.outlineVariant.withValues(alpha: 0.4)),
+        border: Border.all(color: scheme.outlineVariant.withOpacity(0.4)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -592,7 +593,7 @@ class _ToplistCard extends StatelessWidget {
           Expanded(
             child: ListView.separated(
               itemCount: toplists.take(4).length,
-              separatorBuilder: (_, _) => const SizedBox(height: 2),
+              separatorBuilder: (_context, _) => const SizedBox(height: 2),
               itemBuilder: (context, index) {
                 final toplist = toplists[index];
                 return InkWell(
@@ -672,7 +673,7 @@ class _NewSongsRow extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(vertical: 6),
         itemCount: songs.length,
-        separatorBuilder: (_, _) => const SizedBox(width: DesktopSpacing.md),
+        separatorBuilder: (_context, _) => const SizedBox(width: DesktopSpacing.md),
         itemBuilder: (context, index) {
           final song = songs[index];
           return DesktopMediaCard(
@@ -700,7 +701,7 @@ class _PlatformBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.5),
+        color: Colors.black.withOpacity(0.5),
         borderRadius: DesktopRadii.smAll,
       ),
       child: Text(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../l10n/l10n.dart';
+import '../compat/flutter_compat.dart';
 import '../theme/app_colors.dart';
 
 /// Which of the three mutually exclusive page states a view represents.
@@ -78,7 +79,7 @@ class AsyncStateView extends StatelessWidget {
     // a border colour and fails contrast for body copy in both themes.
     final bodyStyle = TextStyle(color: scheme.onSurfaceVariant, fontSize: 16);
     final captionStyle = TextStyle(
-      color: scheme.onSurfaceVariant.withValues(alpha: 0.75),
+      color: scheme.onSurfaceVariant.withOpacity(0.75),
       fontSize: 13,
     );
 
@@ -182,7 +183,7 @@ class _AsyncSkeletonList extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return Shimmer.fromColors(
       baseColor: base,
-      highlightColor: scheme.surfaceContainerHighest,
+      highlightColor: scheme.surfaceContainerHighestCompat,
       child: ListView.builder(
         key: const Key('async-skeleton-list'),
         physics: const NeverScrollableScrollPhysics(),

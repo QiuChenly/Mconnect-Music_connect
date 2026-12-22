@@ -70,12 +70,12 @@ void main() {
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-    expect(router.state.uri.path, '/');
+    expect(router.state!.uri.path, '/');
 
     unawaited(router.push('/platform-playlists'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-    expect(router.state.uri.path, '/platform-playlists');
+    expect(router.state!.uri.path, '/platform-playlists');
 
     unawaited(
       router.push(
@@ -84,18 +84,20 @@ void main() {
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-    expect(router.state.uri.path, '/playlist/netease/123');
+    expect(router.state!.uri.path, '/playlist/netease/123');
 
     // Third level → second level.
-    expect(await tester.binding.handlePopRoute(), isTrue);
+    // API19 移植：Flutter 3.19 的 `handlePopRoute` 返回 void（新版才返回
+    // bool），这里改为调用后直接断言路由栈的变化。
+    await tester.binding.handlePopRoute();
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-    expect(router.state.uri.path, '/platform-playlists');
+    expect(router.state!.uri.path, '/platform-playlists');
 
     // Second level → home tab host.
-    expect(await tester.binding.handlePopRoute(), isTrue);
+    await tester.binding.handlePopRoute();
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-    expect(router.state.uri.path, '/');
+    expect(router.state!.uri.path, '/');
   });
 }

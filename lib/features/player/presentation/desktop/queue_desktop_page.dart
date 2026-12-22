@@ -5,6 +5,7 @@ import 'package:flutter/services.dart' show HardwareKeyboard;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/compat/flutter_compat.dart';
 import '../../../../core/design/components/app_menu.dart';
 import '../../../../core/desktop/desktop_empty_state.dart';
 import '../../../../core/desktop/desktop_page_scaffold.dart';
@@ -126,7 +127,7 @@ class _QueueDesktopPageState extends ConsumerState<QueueDesktopPage> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [scheme.surface, scheme.surfaceContainerLow],
+            colors: [scheme.surface, scheme.surfaceContainerLowCompat],
           ),
         ),
         child: DesktopPageScaffold(
@@ -186,19 +187,22 @@ class _QueueDesktopPageState extends ConsumerState<QueueDesktopPage> {
                                 bottom: DesktopSpacing.xxxl,
                               ),
                               itemCount: queue.length,
-                              // `onReorderItem` already fixes the classic
-                              // off-by-one for downward moves, so the index is
-                              // passed straight to moveInQueue. A reorder moves
-                              // rows under an index-keyed selection, so it is
+                              // API19 移植：Flutter 3.19 的 ReorderableListView
+                              // 只有 `onReorder`，这里补上向下移动的 `-1`
+                              // 修正后再交给 moveInQueue。A reorder moves rows
+                              // under an index-keyed selection, so it is
                               // dropped first.
-                              onReorderItem: (oldIndex, newIndex) {
+                              onReorder: (oldIndex, newIndex) {
                                 _clearSelection();
-                                notifier.moveInQueue(oldIndex, newIndex);
+                                final adjusted = newIndex > oldIndex
+                                    ? newIndex - 1
+                                    : newIndex;
+                                notifier.moveInQueue(oldIndex, adjusted);
                               },
                               proxyDecorator: (child, index, animation) =>
                                   Material(
                                     elevation: 6,
-                                    color: scheme.surfaceContainerHigh,
+                                    color: scheme.surfaceContainerHighCompat,
                                     borderRadius: DesktopRadii.mdAll,
                                     child: child,
                                   ),
@@ -401,7 +405,7 @@ class _QueueSelectionBar extends StatelessWidget {
         vertical: DesktopSpacing.xs,
       ),
       decoration: BoxDecoration(
-        color: scheme.primary.withValues(alpha: 0.1),
+        color: scheme.primary.withOpacity(0.1),
         borderRadius: DesktopRadii.smAll,
       ),
       child: Row(

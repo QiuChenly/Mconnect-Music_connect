@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
+import '../../../../core/compat/flutter_compat.dart';
 import '../../../../core/design/components/app_slider.dart';
 import '../../../../core/design/design_tokens.dart';
 import '../../../../core/diagnostics/diagnostics_service.dart';
@@ -487,7 +488,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                                                                       2)
                                                                   .round(),
                                                           fit: BoxFit.cover,
-                                                          placeholder: (_, _) => Container(
+                                                          placeholder: (_context, _) => Container(
                                                             width:
                                                                 artworkSlotSize,
                                                             height:
@@ -501,7 +502,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                                                               size: 80,
                                                             ),
                                                           ),
-                                                          errorWidget: (_, _, _) => Container(
+                                                          errorWidget: (_context, _, _error) => Container(
                                                             width:
                                                                 artworkSlotSize,
                                                             height:
@@ -598,7 +599,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                                                     color: Theme.of(context)
                                                         .colorScheme
                                                         .primaryContainer
-                                                        .withValues(alpha: 0.5),
+                                                        .withOpacity(0.5),
                                                     borderRadius:
                                                         BorderRadius.circular(
                                                           12,
@@ -788,18 +789,12 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                                                 },
                                                 highlightColor: tokens.glass
                                                     ? tokens.glassHighlight
-                                                    : scheme.onPrimary.withValues(
-                                                        alpha:
-                                                            _playOverlayAlpha,
-                                                      ),
+                                                    : scheme.onPrimary.withValuesCompat(_playOverlayAlpha),
                                                 splashColor: tokens.glass
                                                     ? tokens.glassHighlight
-                                                    : scheme.onPrimary.withValues(
-                                                        alpha:
-                                                            _playOverlayAlpha,
-                                                      ),
+                                                    : scheme.onPrimary.withValuesCompat(_playOverlayAlpha),
                                                 focusColor: scheme.onPrimary
-                                                    .withValues(alpha: 0.18),
+                                                    .withOpacity(0.18),
                                                 child: SizedBox.square(
                                                   dimension: 52,
                                                   child: Center(
@@ -959,7 +954,7 @@ class _SourceBadge extends StatelessWidget {
       key: const ValueKey('player_source_badge'),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: scheme.tertiaryContainer.withValues(alpha: 0.6),
+        color: scheme.tertiaryContainer.withOpacity(0.6),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Text(

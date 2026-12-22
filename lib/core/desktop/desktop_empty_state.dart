@@ -31,7 +31,7 @@ class DesktopEmptyState extends StatelessWidget {
                 width: 56,
                 height: 56,
                 decoration: BoxDecoration(
-                  color: scheme.primary.withValues(alpha: 0.1),
+                  color: scheme.primary.withOpacity(0.1),
                   borderRadius: DesktopRadii.lgAll,
                 ),
                 child: Icon(icon, size: 26, color: scheme.primary),

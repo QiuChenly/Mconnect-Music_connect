@@ -312,7 +312,11 @@ AudioPipeline? _androidAudioPipeline({
   required AndroidEqualizer? equalizer,
   required AndroidLoudnessEnhancer? loudnessEnhancer,
 }) {
-  final effects = <AndroidAudioEffect>[?loudnessEnhancer, ?equalizer];
+  // API19 移植：Dart 3.3 不支持 `?expr` 空值省略元素语法，改用 collection-if。
+  final effects = <AndroidAudioEffect>[
+    if (loudnessEnhancer != null) loudnessEnhancer,
+    if (equalizer != null) equalizer,
+  ];
   if (effects.isEmpty) return null;
   return AudioPipeline(androidAudioEffects: effects);
 }

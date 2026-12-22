@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 
+import '../../../../core/compat/flutter_compat.dart';
 import '../../../../core/design/components/app_menu.dart';
 import '../../../../core/desktop/desktop_empty_state.dart';
 import '../../../../core/desktop/desktop_page_scaffold.dart';
@@ -245,10 +246,10 @@ class _LibraryInfoBar extends StatelessWidget {
         vertical: DesktopSpacing.sm,
       ),
       decoration: BoxDecoration(
-        color: scheme.surfaceContainerLow.withValues(alpha: 0.6),
+        color: scheme.surfaceContainerLowCompat.withOpacity(0.6),
         borderRadius: DesktopRadii.mdAll,
         border: Border.all(
-          color: scheme.outlineVariant.withValues(alpha: 0.35),
+          color: scheme.outlineVariant.withOpacity(0.35),
         ),
       ),
       child: Row(
@@ -319,7 +320,7 @@ class _QueryBar extends StatelessWidget {
                 vertical: DesktopSpacing.sm,
               ),
               filled: true,
-              fillColor: scheme.surfaceContainerLow,
+              fillColor: scheme.surfaceContainerLowCompat,
               border: const OutlineInputBorder(
                 borderRadius: DesktopRadii.mdAll,
                 borderSide: BorderSide.none,
@@ -327,7 +328,7 @@ class _QueryBar extends StatelessWidget {
               enabledBorder: OutlineInputBorder(
                 borderRadius: DesktopRadii.mdAll,
                 borderSide: BorderSide(
-                  color: scheme.outlineVariant.withValues(alpha: 0.5),
+                  color: scheme.outlineVariant.withOpacity(0.5),
                 ),
               ),
               focusedBorder: OutlineInputBorder(
@@ -345,10 +346,10 @@ class _QueryBar extends StatelessWidget {
             right: DesktopSpacing.sm,
           ),
           decoration: BoxDecoration(
-            color: scheme.surfaceContainerLow,
+            color: scheme.surfaceContainerLowCompat,
             borderRadius: DesktopRadii.mdAll,
             border: Border.all(
-              color: scheme.outlineVariant.withValues(alpha: 0.5),
+              color: scheme.outlineVariant.withOpacity(0.5),
             ),
           ),
           child: DropdownButtonHideUnderline(
@@ -594,7 +595,7 @@ class _LocalCover extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final fallback = ColoredBox(
-      color: scheme.surfaceContainerHighest,
+      color: scheme.surfaceContainerHighestCompat,
       child: Icon(Icons.music_note, size: 16, color: scheme.onSurfaceVariant),
     );
     final value = path;

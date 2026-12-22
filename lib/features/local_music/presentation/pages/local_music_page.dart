@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/compat/flutter_compat.dart';
 import '../../../../core/design/components/app_chip.dart';
 import '../../../../core/design/components/app_notice.dart';
 import '../../../../core/share/song_actions.dart';
@@ -791,7 +792,7 @@ class _Cover extends ConsumerWidget {
   Widget _placeholder(BuildContext context) {
     final tint = Theme.of(context).colorScheme.primary;
     return ColoredBox(
-      color: tint.withValues(alpha: 0.12),
+      color: tint.withOpacity(0.12),
       child: SizedBox(
         width: size,
         height: size,
@@ -819,7 +820,7 @@ class _SelectionBar extends ConsumerWidget {
     final theme = Theme.of(context);
     final hasSelection = state.selectedCount > 0;
     return Material(
-      color: theme.colorScheme.surfaceContainerHighest,
+      color: theme.colorScheme.surfaceContainerHighestCompat,
       child: SafeArea(
         top: false,
         child: Padding(

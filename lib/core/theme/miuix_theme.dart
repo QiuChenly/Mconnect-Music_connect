@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../compat/flutter_compat.dart';
 
 import 'app_radius.dart';
 import 'app_theme.dart';
@@ -81,11 +82,11 @@ const EdgeInsets _buttonPadding = EdgeInsets.symmetric(
 WidgetStateProperty<Color?> _stateOverlay(Color color) {
   return WidgetStateProperty.resolveWith((states) {
     if (states.contains(WidgetState.pressed)) {
-      return color.withValues(alpha: miuixPressedOverlayAlpha);
+      return color.withValuesCompat(miuixPressedOverlayAlpha);
     }
     if (states.contains(WidgetState.hovered) ||
         states.contains(WidgetState.focused)) {
-      return color.withValues(alpha: miuixPressedOverlayAlpha / 2);
+      return color.withValuesCompat(miuixPressedOverlayAlpha / 2);
     }
     return null;
   });
@@ -172,7 +173,7 @@ ThemeData miuixTheme({
     inputDecorationTheme: resolvedBase.inputDecorationTheme.copyWith(
       border: const OutlineInputBorder(borderRadius: AppRadius.xlAll),
       filled: true,
-      fillColor: scheme.surfaceContainerHighest.withValues(alpha: 0.55),
+      fillColor: scheme.surfaceContainerHighestCompat.withOpacity(0.55),
       hintStyle: TextStyle(color: scheme.onSurfaceVariant),
     ),
     dividerTheme: resolvedBase.dividerTheme.copyWith(
@@ -183,15 +184,15 @@ ThemeData miuixTheme({
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(miuixDialogRadius)),
       ),
-      backgroundColor: scheme.surfaceContainerHigh,
+      backgroundColor: scheme.surfaceContainerHighCompat,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
     ),
     bottomSheetTheme: resolvedBase.bottomSheetTheme.copyWith(
       shape: const RoundedRectangleBorder(borderRadius: AppRadius.sheetTop),
-      backgroundColor: scheme.surfaceContainerLow,
+      backgroundColor: scheme.surfaceContainerLowCompat,
       showDragHandle: true,
-      dragHandleColor: scheme.onSurfaceVariant.withValues(alpha: 0.4),
+      dragHandleColor: scheme.onSurfaceVariant.withOpacity(0.4),
     ),
     popupMenuTheme: resolvedBase.popupMenuTheme.copyWith(
       shape: const RoundedRectangleBorder(borderRadius: AppRadius.xlAll),
@@ -267,7 +268,7 @@ ThemeData miuixTheme({
         if (states.contains(WidgetState.selected)) {
           return scheme.primary;
         }
-        return scheme.surfaceContainerHighest;
+        return scheme.surfaceContainerHighestCompat;
       }),
       thumbColor: WidgetStateProperty.resolveWith((states) {
         if (states.contains(WidgetState.selected)) {
@@ -300,20 +301,22 @@ ThemeData miuixTheme({
     sliderTheme: resolvedBase.sliderTheme.copyWith(
       trackHeight: 4,
       activeTrackColor: scheme.primary,
-      inactiveTrackColor: scheme.surfaceContainerHighest,
+      inactiveTrackColor: scheme.surfaceContainerHighestCompat,
       thumbColor: scheme.primary,
-      overlayColor: scheme.primary.withValues(alpha: 0.12),
+      overlayColor: scheme.primary.withOpacity(0.12),
       showValueIndicator: ShowValueIndicator.onlyForDiscrete,
     ),
     textSelectionTheme: TextSelectionThemeData(
       cursorColor: scheme.primary,
-      selectionColor: scheme.primary.withValues(alpha: 0.24),
+      selectionColor: scheme.primary.withOpacity(0.24),
       selectionHandleColor: scheme.primary,
     ),
     progressIndicatorTheme: resolvedBase.progressIndicatorTheme.copyWith(
-      linearTrackColor: scheme.surfaceContainerHighest,
+      linearTrackColor: scheme.surfaceContainerHighestCompat,
       linearMinHeight: 3,
-      strokeWidth: miuixCircularStrokeWidth,
+      // API19 移植：Flutter 3.19 的 ProgressIndicatorThemeData 还没有
+      // strokeWidth 字段，圆环线宽由各处 CircularProgressIndicator 显式传入
+      // miuixCircularStrokeWidth（见 app 内进度组件）。
     ),
 
     // ── Pills ───────────────────────────────────────────────────────────────
@@ -336,7 +339,7 @@ ThemeData miuixTheme({
     tabBarTheme: resolvedBase.tabBarTheme.copyWith(
       indicator: BoxDecoration(
         borderRadius: BorderRadius.circular(miuixTabIndicatorRadius),
-        color: scheme.primary.withValues(alpha: 0.14),
+        color: scheme.primary.withOpacity(0.14),
       ),
       indicatorSize: TabBarIndicatorSize.tab,
       dividerColor: Colors.transparent,

@@ -202,7 +202,7 @@ class DownloadButton extends ConsumerWidget {
                       child: ListView.separated(
                         shrinkWrap: true,
                         itemCount: qualities.length,
-                        separatorBuilder: (_, _) => const Divider(height: 1),
+                        separatorBuilder: (_context, _) => const Divider(height: 1),
                         itemBuilder: (context, index) {
                           final quality = qualities[index];
                           return ListTile(

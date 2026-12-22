@@ -4,6 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/compat/flutter_compat.dart';
 import '../../../../core/database/app_database.dart';
 import '../../data/backup_service.dart';
 import '../../data/backup_store.dart';
@@ -73,7 +74,7 @@ class _BackupPageState extends ConsumerState<BackupPage> {
               width: double.infinity,
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: theme.colorScheme.surfaceContainerHighest,
+                color: theme.colorScheme.surfaceContainerHighestCompat,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: SelectableText(_status!),
@@ -129,7 +130,8 @@ class _BackupPageState extends ConsumerState<BackupPage> {
       _status = null;
     });
     try {
-      final picked = await FilePicker.pickFiles(
+      // API19 移植：file_picker 8.0.0 中 pickFiles 是实例方法，走 platform 单例。
+      final picked = await FilePicker.platform.pickFiles(
         type: FileType.custom,
         allowedExtensions: const ['json'],
         allowMultiple: false,

@@ -4,6 +4,7 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../l10n/l10n.dart';
+import '../compat/flutter_compat.dart';
 import '../design/glass_surface.dart';
 import '../platform/platform_utils.dart';
 
@@ -230,7 +231,7 @@ class FloatingGlassNavBar extends StatelessWidget {
     // is a light backdrop: at 11 dp the unselected glyphs and labels dropped
     // below a readable contrast there. 72% keeps them clearly subordinate to the
     // selected tab without letting them vanish on a bright patch.
-    final unselectedColor = colorScheme.onSurface.withValues(alpha: 0.72);
+    final unselectedColor = colorScheme.onSurface.withOpacity(0.72);
 
     // ## Why this surface does **not** take a backdrop slot
     //
@@ -343,7 +344,7 @@ class FloatingGlassNavBar extends StatelessWidget {
       height: height,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: colorScheme.surfaceContainerHigh,
+          color: colorScheme.surfaceContainerHighCompat,
           borderRadius: BorderRadius.circular(radius),
           // 1 dp stroke, solid — no glow.
           border: Border.all(color: colorScheme.outlineVariant, width: 1),
@@ -405,7 +406,7 @@ class _OpaqueDestination extends StatelessWidget {
     // onSurfaceVariant is too faint at 11 dp on a light surface.
     final foreground = selected
         ? colorScheme.onSecondaryContainer
-        : colorScheme.onSurface.withValues(alpha: 0.72);
+        : colorScheme.onSurface.withOpacity(0.72);
 
     return Semantics(
       button: true,

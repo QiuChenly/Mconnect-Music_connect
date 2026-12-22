@@ -46,7 +46,8 @@ class DesktopSectionHeader extends StatelessWidget {
               ],
             ),
           ),
-          ?trailing,
+          // API19 移植：Dart 3.3 不支持 `?expr` 空值省略元素语法，改用 collection-if。
+          if (trailing != null) trailing!,
           if (actionLabel != null && onAction != null)
             TextButton(onPressed: onAction, child: Text(actionLabel!)),
         ],

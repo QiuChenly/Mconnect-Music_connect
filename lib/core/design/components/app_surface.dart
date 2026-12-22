@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../compat/flutter_compat.dart';
 import '../design_tokens.dart';
 import '../glass_surface.dart';
 

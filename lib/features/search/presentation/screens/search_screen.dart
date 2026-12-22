@@ -234,7 +234,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen>
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     itemCount: PlatformType.musicServices.length + 1,
-                    separatorBuilder: (_, _) => const SizedBox(width: 8),
+                    separatorBuilder: (_context, _) => const SizedBox(width: 8),
                     itemBuilder: (context, index) {
                       if (index == 0) {
                         return AppChip(
@@ -313,7 +313,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen>
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       itemCount: suggestions.length,
-                      separatorBuilder: (_, _) => const SizedBox(width: 8),
+                      separatorBuilder: (_context, _) => const SizedBox(width: 8),
                       itemBuilder: (context, index) => AppChip(
                         label: suggestions[index],
                         semanticLabel: suggestions[index],

@@ -15,6 +15,7 @@ import 'package:mconnect/core/design/design_tokens.dart';
 import 'package:mconnect/core/design/glass_surface.dart';
 import 'package:mconnect/core/theme/app_theme.dart';
 import 'package:mconnect/l10n/app_localizations.dart';
+import '../lib/core/compat/flutter_compat.dart';
 
 /// Widget tests for the design component suite (2026-12-11 redesign).
 ///
@@ -70,7 +71,7 @@ void main() {
         );
         final flatDecoration = flatPlate.decoration! as BoxDecoration;
         expect(
-          flatDecoration.color!.a,
+          flatDecoration.color!.aCompat,
           1.0,
           reason:
               'flat surfaces must stay opaque, otherwise the wallpaper shows '
@@ -105,7 +106,7 @@ void main() {
           reason: 'the glass style is the larger shape language',
         );
         expect(
-          glassSurface.tint!.a,
+          glassSurface.tint!.aCompat,
           lessThan(1.0),
           reason: 'the glass tint must be translucent',
         );

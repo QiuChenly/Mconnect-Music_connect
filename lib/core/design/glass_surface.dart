@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import '../compat/flutter_compat.dart';
 
 import 'design_style.dart';
 import 'design_tokens.dart';
@@ -128,9 +129,11 @@ class _GlassSurfaceState extends State<GlassSurface> {
 
   /// `ImageFilter.isShaderFilterSupported` is false on the Windows embedder,
   /// which is exactly where the project already renders an opaque fallback.
+  /// API19 移植：Flutter 3.19 没有 `ImageFilter.isShaderFilterSupported`，
+  /// 改用兼容函数（API19 上恒为 false，走无 BackdropFilter 的降级渲染）。
   static bool get _supportsShader {
     try {
-      return ImageFilter.isShaderFilterSupported;
+      return isShaderFilterSupportedCompat();
     } catch (_) {
       return false;
     }
@@ -197,7 +200,7 @@ abstract final class DefaultShadow {
     if (tokens.glass) {
       return <BoxShadow>[
         BoxShadow(
-          color: Colors.black.withValues(alpha: 0.18),
+          color: Colors.black.withOpacity(0.18),
           blurRadius: 16,
           offset: const Offset(0, 6),
         ),

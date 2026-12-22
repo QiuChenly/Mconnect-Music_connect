@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../compat/flutter_compat.dart';
 import '../../theme/app_text.dart';
 import '../design_tokens.dart';
 
@@ -106,11 +107,11 @@ class _AppButtonState extends State<AppButton> {
 
     final overlay = WidgetStateProperty.resolveWith<Color?>((states) {
       if (states.contains(WidgetState.pressed)) {
-        return colors.foreground.withValues(alpha: 0.14);
+        return colors.foreground.withOpacity(0.14);
       }
       if (states.contains(WidgetState.hovered) ||
           states.contains(WidgetState.focused)) {
-        return colors.foreground.withValues(alpha: 0.08);
+        return colors.foreground.withOpacity(0.08);
       }
       return null;
     });
@@ -132,7 +133,7 @@ class _AppButtonState extends State<AppButton> {
         boxShadow: _focused
             ? <BoxShadow>[
                 BoxShadow(
-                  color: colors.foreground.withValues(alpha: 0.55),
+                  color: colors.foreground.withOpacity(0.55),
                   spreadRadius: AppButton.focusRingWidth,
                   blurRadius: 0,
                 ),
@@ -220,8 +221,8 @@ class _AppButtonState extends State<AppButton> {
   _ButtonColors _resolveColors(ColorScheme scheme, DesignTokens tokens) {
     if (!_enabled) {
       return _ButtonColors(
-        background: scheme.onSurface.withValues(alpha: 0.12),
-        foreground: scheme.onSurface.withValues(alpha: 0.38),
+        background: scheme.onSurface.withOpacity(0.12),
+        foreground: scheme.onSurface.withOpacity(0.38),
       );
     }
     final variant = widget.variant;

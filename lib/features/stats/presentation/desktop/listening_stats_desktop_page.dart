@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/compat/flutter_compat.dart';
 import '../../../../core/desktop/desktop_empty_state.dart';
 import '../../../../core/desktop/desktop_page_scaffold.dart';
 import '../../../../core/desktop/desktop_section_header.dart';
@@ -283,9 +284,7 @@ class _DailyBars extends StatelessWidget {
                           width: double.infinity,
                           height: 112 * day.playCount / maxPlays,
                           decoration: BoxDecoration(
-                            color: scheme.primary.withValues(
-                              alpha: day.playCount == 0 ? 0.14 : 0.72,
-                            ),
+                            color: scheme.primary.withValuesCompat(day.playCount == 0 ? 0.14 : 0.72),
                             borderRadius: const BorderRadius.vertical(
                               top: DesktopRadii.xs,
                             ),
@@ -345,10 +344,10 @@ class _TopSongsList extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: DesktopSpacing.xs),
       decoration: BoxDecoration(
-        color: scheme.surfaceContainerLow.withValues(alpha: 0.55),
+        color: scheme.surfaceContainerLowCompat.withOpacity(0.55),
         borderRadius: DesktopRadii.lgAll,
         border: Border.all(
-          color: scheme.outlineVariant.withValues(alpha: 0.38),
+          color: scheme.outlineVariant.withOpacity(0.38),
         ),
       ),
       child: Column(

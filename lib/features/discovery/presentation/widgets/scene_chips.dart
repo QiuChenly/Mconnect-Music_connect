@@ -51,7 +51,7 @@ class SceneChips extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         padding: padding,
         itemCount: scenes.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 8),
+        separatorBuilder: (_context, _) => const SizedBox(width: 8),
         itemBuilder: (context, index) {
           final scene = scenes[index];
           return ActionChip(

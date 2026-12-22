@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/compat/flutter_compat.dart';
 import '../../../../core/widgets/app_scrollbar.dart';
 import '../../../download/presentation/providers/download_provider.dart';
 import '../providers/offline_cache_provider.dart';
@@ -218,7 +219,7 @@ class _QueueHint extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color: cs.surfaceContainerHighest,
+        color: cs.surfaceContainerHighestCompat,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
@@ -302,7 +303,7 @@ class _MetricChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: cs.surfaceContainerHighest,
+        color: cs.surfaceContainerHighestCompat,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Text('$label $value'),

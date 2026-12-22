@@ -71,9 +71,12 @@ class PlatformPlaylistsNotifier extends StateNotifier<PlatformPlaylistsState> {
   PlatformPlaylistsNotifier({
     List<PlatformType>? supportedTypes,
     MusicPlatform Function(PlatformType)? platformResolver,
-    this._operationTimeout = const Duration(seconds: 8),
+    // API19 移植：Dart 3.3 不允许以下划线开头的命名参数，拆成公开参数 +
+    // 初始化列表赋值。
+    Duration operationTimeout = const Duration(seconds: 8),
     this.onSessionExpired,
-  }) : _supportedTypes = (() => supportedTypes ?? PlatformType.musicServices),
+  }) : _operationTimeout = operationTimeout,
+       _supportedTypes = (() => supportedTypes ?? PlatformType.musicServices),
        _platformResolver = platformResolver ?? PlatformRegistry.get,
        super(const PlatformPlaylistsState());
 

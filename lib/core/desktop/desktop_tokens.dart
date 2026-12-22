@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../compat/flutter_compat.dart';
 
 /// Spacing scale for the desktop shell. One source of truth so the sidebar,
 /// player bar and pages cannot drift apart by a few pixels each.
@@ -54,22 +55,22 @@ abstract final class DesktopColors {
 
   static Color surface(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return scheme.surfaceContainerLow;
+    return scheme.surfaceContainerLowCompat;
   }
 
   static Color raised(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return scheme.surfaceContainer;
+    return scheme.surfaceContainerCompat;
   }
 
   static Color overlay(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return scheme.surfaceContainerHigh;
+    return scheme.surfaceContainerHighCompat;
   }
 
   static Color hairline(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return scheme.outlineVariant.withValues(alpha: 0.55);
+    return scheme.outlineVariant.withOpacity(0.55);
   }
 
   static Color muted(BuildContext context) {
@@ -79,16 +80,16 @@ abstract final class DesktopColors {
 
   static Color hover(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return scheme.onSurface.withValues(alpha: 0.06);
+    return scheme.onSurface.withOpacity(0.06);
   }
 
   static Color selected(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return scheme.primary.withValues(alpha: 0.12);
+    return scheme.primary.withOpacity(0.12);
   }
 
   static Color scrim(BuildContext context) {
-    return Colors.black.withValues(alpha: 0.42);
+    return Colors.black.withOpacity(0.42);
   }
 }
 

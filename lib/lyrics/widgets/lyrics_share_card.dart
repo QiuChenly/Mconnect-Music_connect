@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/compat/flutter_compat.dart';
 import '../../core/constants/app_constants.dart';
 import '../lyrics_display_settings.dart';
 import '../models/lyrics_line.dart';
@@ -74,7 +75,7 @@ class LyricsShareCard extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [colors.surface, colors.surfaceContainerHighest],
+            colors: [colors.surface, colors.surfaceContainerHighestCompat],
           ),
         ),
         child: Padding(
@@ -101,7 +102,7 @@ class LyricsShareCard extends StatelessWidget {
                       padding: const EdgeInsets.only(left: 12),
                       child: DecoratedBox(
                         decoration: BoxDecoration(
-                          color: colors.primary.withValues(alpha: 0.14),
+                          color: colors.primary.withOpacity(0.14),
                           borderRadius: BorderRadius.circular(14),
                         ),
                         child: Padding(

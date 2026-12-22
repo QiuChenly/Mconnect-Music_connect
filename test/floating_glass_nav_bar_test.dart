@@ -1,6 +1,7 @@
-import 'dart:ui' show Tristate;
-
 import 'package:flutter/material.dart';
+// API19 移植：Flutter 3.19 没有 `flagsCollection` / `Tristate`，语义标记改用
+// `SemanticsNode.hasFlag(SemanticsFlag.*)` 读取。
+import 'package:flutter/semantics.dart' show SemanticsFlag;
 import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,6 +12,7 @@ import 'package:mconnect/core/platform/platform_utils.dart';
 import 'package:mconnect/core/theme/app_background_provider.dart';
 import 'package:mconnect/core/theme/ui_style_provider.dart';
 import 'package:mconnect/core/widgets/floating_glass_nav_bar.dart';
+import '../lib/core/compat/flutter_compat.dart';
 
 /// The exact icon/label pairing the Material branch uses. Pinned here as data
 /// so a drift in the Miuix bar is caught by this test rather than by an
@@ -99,7 +101,7 @@ void main() {
           find.bySemanticsLabel(destination.label),
         );
         expect(
-          node.flagsCollection.isButton,
+          node.hasFlag(SemanticsFlag.isButton),
           isTrue,
           reason: '${destination.label} is not exposed as a button',
         );
@@ -126,10 +128,10 @@ void main() {
       );
 
       final selected = tester.getSemantics(find.bySemanticsLabel('下载'));
-      expect(selected.flagsCollection.isSelected, Tristate.isTrue);
+      expect(selected.hasFlag(SemanticsFlag.isSelected), isTrue);
 
       final unselected = tester.getSemantics(find.bySemanticsLabel('搜索'));
-      expect(unselected.flagsCollection.isSelected, Tristate.isFalse);
+      expect(unselected.hasFlag(SemanticsFlag.isSelected), isFalse);
 
       handle.dispose();
     });
@@ -301,9 +303,16 @@ void main() {
       // filtered layer, or the package's shader-backed surface.
       expect(find.byType(BackdropFilter), findsNothing);
       expect(find.byType(ImageFiltered), findsNothing);
-      expect(find.byType(AdaptiveGlass), findsNothing);
-      expect(find.byType(AdaptiveLiquidGlassLayer), findsNothing);
-      expect(find.byType(LightweightLiquidGlass), findsNothing);
+      // API19 移植：本地 liquid_glass_widgets shim 不包含上游的
+      // AdaptiveGlass / AdaptiveLiquidGlassLayer / LightweightLiquidGlass
+      // 类型，这里改为从类型名层面断言 shim 渲染树里没有这些玻璃图层
+      // （shim 本身只使用 DecoratedBox 半透明填充 + 描边）。
+      expect(
+        find.byWidgetPredicate(
+          (widget) => widget.runtimeType.toString().contains('GlassLayer'),
+        ),
+        findsNothing,
+      );
     });
 
     testWidgets('the opaque surface still draws a surface, stroke and shadow', (
@@ -360,7 +369,7 @@ void main() {
             .first,
       );
       final color = (box.decoration as BoxDecoration).color!;
-      expect(color.a, 1.0);
+      expect(color.aCompat, 1.0);
     });
 
     testWidgets('the unselected colour is onSurface at 72%, not the variant', (
@@ -381,7 +390,7 @@ void main() {
       // onSurfaceVariant is roughly 60% of onSurface and disappears on the light
       // patches of a wallpaper; 72% keeps the unselected tab subordinate to the
       // selected one without losing it.
-      final expectedUnselected = scheme.onSurface.withValues(alpha: 0.72);
+      final expectedUnselected = scheme.onSurface.withOpacity(0.72);
       expect(
         tester.widget<Icon>(find.byIcon(Icons.explore)).color,
         expectedUnselected,
@@ -605,7 +614,7 @@ void main() {
         final bar = tester.widget<GlassTabBar>(find.byType(GlassTabBar));
         expect(
           bar.unselectedIconColor,
-          scheme.onSurface.withValues(alpha: 0.72),
+          scheme.onSurface.withOpacity(0.72),
         );
         expect(bar.unselectedIconColor, isNot(scheme.onSurfaceVariant));
         expect(bar.selectedIconColor, scheme.onSecondaryContainer);

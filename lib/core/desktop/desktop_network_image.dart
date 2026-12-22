@@ -33,7 +33,7 @@ class DesktopNetworkImage extends StatelessWidget {
       cacheWidth: cacheWidth,
       loadingBuilder: (context, child, progress) =>
           progress == null ? child : placeholder,
-      errorBuilder: (_, _, _) => error,
+      errorBuilder: (_context, _, _error) => error,
     );
   }
 }

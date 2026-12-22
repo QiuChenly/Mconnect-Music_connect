@@ -79,11 +79,15 @@ class LyricsOffsetNotifier extends StateNotifier<Duration> {
 
   String? _songKey;
 
+  // API19 移植：Dart 3.3 不允许以下划线开头的命名参数，拆成公开参数 +
+  // 初始化列表赋值。
   LyricsOffsetNotifier({
     Duration initial = Duration.zero,
-    this._persist,
-    this._load,
-  }) : super(clampLyricsOffset(initial));
+    LyricsOffsetPersist? persist,
+    LyricsOffsetLoad? load,
+  }) : _persist = persist,
+       _load = load,
+       super(clampLyricsOffset(initial));
 
   /// The song this calibration belongs to, or null when none is bound.
   String? get songKey => _songKey;

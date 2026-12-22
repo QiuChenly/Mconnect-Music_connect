@@ -194,7 +194,7 @@ class _SearchPill extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         borderRadius: radius,
-        hoverColor: scheme.onSurface.withValues(alpha: 0.06),
+        hoverColor: scheme.onSurface.withOpacity(0.06),
         child: Container(
           height: 30,
           // No background here: the Material above carries the plate, so the

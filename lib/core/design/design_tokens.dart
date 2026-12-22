@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+// API19 移植：Flutter 3.19 没有 surfaceContainer* 等新色板与 withValues API，
+// 使用扩展方法兼容。
+import '../compat/flutter_compat.dart';
 import 'design_style.dart';
 
 /// The design-token bundle every widget reads (2026-12-11 redesign).
@@ -85,10 +88,10 @@ class DesignTokens extends ThemeExtension<DesignTokens> {
     return DesignTokens(
       glass: false,
       surface: scheme.surface,
-      raised: scheme.surfaceContainerLow,
-      overlay: scheme.surfaceContainerHigh,
-      hairline: scheme.outlineVariant.withValues(alpha: 0.55),
-      scrim: Colors.black.withValues(alpha: 0.42),
+      raised: scheme.surfaceContainerLowCompat,
+      overlay: scheme.surfaceContainerHighCompat,
+      hairline: scheme.outlineVariant.withOpacity(0.55),
+      scrim: Colors.black.withOpacity(0.42),
       glassTint: scheme.surface,
       glassRim: Colors.transparent,
       glassHighlight: Colors.transparent,
@@ -116,14 +119,14 @@ class DesignTokens extends ThemeExtension<DesignTokens> {
     return DesignTokens(
       glass: true,
       surface: scheme.surface,
-      raised: scheme.surfaceContainerLow.withValues(alpha: 0.55),
-      overlay: scheme.surfaceContainerHigh.withValues(alpha: 0.72),
-      hairline: scheme.outlineVariant.withValues(alpha: 0.6),
-      scrim: Colors.black.withValues(alpha: dark ? 0.55 : 0.35),
-      glassTint: (dark ? scheme.surfaceContainerHigh : scheme.surface)
-          .withValues(alpha: dark ? 0.42 : 0.5),
-      glassRim: scheme.outlineVariant.withValues(alpha: 0.7),
-      glassHighlight: Colors.white.withValues(alpha: dark ? 0.14 : 0.4),
+      raised: scheme.surfaceContainerLowCompat.withOpacity(0.55),
+      overlay: scheme.surfaceContainerHighCompat.withOpacity(0.72),
+      hairline: scheme.outlineVariant.withOpacity(0.6),
+      scrim: Colors.black.withValuesCompat(dark ? 0.55 : 0.35),
+      glassTint: (dark ? scheme.surfaceContainerHighCompat : scheme.surface)
+          .withValuesCompat(dark ? 0.42 : 0.5),
+      glassRim: scheme.outlineVariant.withOpacity(0.7),
+      glassHighlight: Colors.white.withValuesCompat(dark ? 0.14 : 0.4),
       cardRadius: 20,
       tileRadius: 16,
       sheetRadius: 28,

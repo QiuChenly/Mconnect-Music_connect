@@ -23,12 +23,16 @@ import '../../../../models/song.dart';
 /// * 队列变更/换源/清空 → 调用方再 [schedule] 或 [cancel] 即可作废；
 /// * 离线模式 → 直接不发起（也不推进正在跑的那一轮之后的工作）。
 class NextTrackPrefetcher {
+  // API19 移植：Dart 3.3 不允许以下划线开头的命名参数，拆成公开参数 +
+  // 初始化列表赋值。
   NextTrackPrefetcher({
-    required this._service,
+    required SourceMatchService service,
     bool Function()? isOfflineModeEnabled,
-    this._diagnostics,
+    DiagnosticsService? diagnostics,
     this.lookahead = 2,
   }) : assert(lookahead > 0, 'lookahead 至少要预解析 1 首'),
+       _service = service,
+       _diagnostics = diagnostics,
        _isOfflineModeEnabled = isOfflineModeEnabled ?? (() => false);
 
   final SourceMatchService _service;

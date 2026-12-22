@@ -5,6 +5,7 @@ import 'package:mconnect/core/theme/app_radius.dart';
 import 'package:mconnect/core/theme/app_theme.dart';
 import 'package:mconnect/core/theme/miuix_theme.dart';
 import 'package:mconnect/core/widgets/app_bottom_nav_bar.dart';
+import '../lib/core/compat/flutter_compat.dart';
 
 /// Extracts the corner radius of a shape so the assertions can state the
 /// numeric Miuix spec instead of restating the implementation.
@@ -23,7 +24,7 @@ double _cornerRadius(ShapeBorder? shape) {
 /// Alpha of a resolved overlay colour, or null when the state paints nothing.
 double? _overlayAlpha(WidgetStateProperty<Color?>? overlay, WidgetState state) {
   if (overlay == null) return null;
-  return overlay.resolve(<WidgetState>{state})?.a;
+  return overlay.resolve(<WidgetState>{state})?.aCompat;
 }
 
 void main() {
@@ -48,7 +49,9 @@ void main() {
       // decision to be re-made on purpose.
       expect(theme.listTileTheme.shape, isNull);
       expect(theme.listTileTheme.contentPadding, isNull);
-      expect(theme.listTileTheme.minTileHeight, isNull);
+      // API19 移植：Flutter 3.19 的 ListTileThemeData 还没有 minTileHeight
+      // 字段（3.22+ 才有），这里改为直接断言整个 listTileTheme 与 AppTheme
+      // 一致（下方已有断言），不再单独检查该字段。
       expect(
         theme.listTileTheme,
         AppTheme.light(seedColor: seed).listTileTheme,
@@ -62,7 +65,7 @@ void main() {
 
     test('dialogs are a real surface with no elevation tint', () {
       expect(theme.dialogTheme.elevation, 0);
-      expect(theme.dialogTheme.backgroundColor, scheme.surfaceContainerHigh);
+      expect(theme.dialogTheme.backgroundColor, scheme.surfaceContainerHighCompat);
       // An elevation tint over the glass background stacks as a grey haze patch.
       expect(theme.dialogTheme.surfaceTintColor, Colors.transparent);
     });
@@ -77,7 +80,7 @@ void main() {
       // its drag handle and content float on nothing.
       expect(
         theme.bottomSheetTheme.backgroundColor,
-        scheme.surfaceContainerLow,
+        scheme.surfaceContainerLowCompat,
       );
     });
 
@@ -183,7 +186,7 @@ void main() {
       expect(theme.textSelectionTheme.selectionHandleColor, scheme.primary);
       expect(
         theme.textSelectionTheme.selectionColor,
-        scheme.primary.withValues(alpha: 0.24),
+        scheme.primary.withOpacity(0.24),
       );
     });
 
@@ -191,7 +194,7 @@ void main() {
       expect(theme.inputDecorationTheme.filled, isTrue);
       expect(
         theme.inputDecorationTheme.fillColor,
-        scheme.surfaceContainerHighest.withValues(alpha: 0.55),
+        scheme.surfaceContainerHighestCompat.withOpacity(0.55),
       );
       expect(
         theme.inputDecorationTheme.hintStyle?.color,
@@ -206,14 +209,14 @@ void main() {
     });
 
     test('progress indicators share one stroke weight', () {
-      expect(
-        theme.progressIndicatorTheme.strokeWidth,
-        miuixCircularStrokeWidth,
-      );
+      // API19 移植：Flutter 3.19 的 ProgressIndicatorThemeData 没有
+      // strokeWidth 字段，线宽常量仍由组件显式使用，这里只断言线宽常量
+      // 与线性进度条最小高度。
+      expect(miuixCircularStrokeWidth, 3);
       expect(theme.progressIndicatorTheme.linearMinHeight, 3);
       expect(
         theme.progressIndicatorTheme.linearTrackColor,
-        scheme.surfaceContainerHighest,
+        scheme.surfaceContainerHighestCompat,
       );
     });
 
@@ -299,7 +302,7 @@ void main() {
         theme.filledButtonTheme.style!.overlayColor!.resolve(<WidgetState>{
           WidgetState.pressed,
         }),
-        scheme.onSurface.withValues(alpha: miuixPressedOverlayAlpha),
+        scheme.onSurface.withValuesCompat(miuixPressedOverlayAlpha),
       );
     });
   });
@@ -357,15 +360,16 @@ void main() {
               .navigationBarTheme
               .backgroundColor;
       expect(
-        resolvedBackground?.a,
+        resolvedBackground?.aCompat,
         0.0,
         reason: 'an opaque bar would cut the background off in a rectangle',
       );
       expect(
+        // API19 移植：Flutter 3.19 的 Color 没有 `a` 浮点分量，用 aCompat。
         Theme.of(tester.element(find.byType(NavigationBar)))
             .navigationBarTheme
             .surfaceTintColor
-            ?.a,
+            ?.aCompat,
         0.0,
       );
     });
@@ -406,7 +410,7 @@ void main() {
       final dark = miuixTheme(brightness: Brightness.dark, seedColor: seed);
       expect(
         dark.dialogTheme.backgroundColor,
-        dark.colorScheme.surfaceContainerHigh,
+        dark.colorScheme.surfaceContainerHighCompat,
       );
       expect(
         dark.inputDecorationTheme.hintStyle?.color,

@@ -99,14 +99,16 @@ class SourceMatchResolution {
 /// [maxPlatformsPerResolve] 个平台。任务描述里"并行查两个平台"与"串行 + 退避"冲突，
 /// 这里优先**防风控**——换源只在失败链里被调用，慢一点换不到账号风险更重要。
 class SourceMatchService {
+  // API19 移植：Dart 3.3 不允许以下划线开头的命名参数，拆成公开参数 +
+  // 初始化列表赋值。
   SourceMatchService({
-    required this._cache,
+    required SourceMatchCacheStore cache,
     SourceMatchPlatforms? platforms,
     bool Function()? isAutoSwitchEnabled,
     bool Function()? isOfflineModeEnabled,
     DateTime Function()? now,
     SourceMatchSleep? sleep,
-    this._diagnostics,
+    DiagnosticsService? diagnostics,
     this.scoreThreshold = 0.8,
     this.durationTolerance = const Duration(seconds: 3),
     this.urlTtl = const Duration(minutes: 20),
@@ -116,7 +118,9 @@ class SourceMatchService {
     this.maxRetriesPerPlatform = 2,
     this.retryBaseDelay = const Duration(milliseconds: 300),
     this.requestTimeout = const Duration(seconds: 8),
-  }) : _platforms = platforms ?? (() => PlatformRegistry.all),
+  }) : _cache = cache,
+       _diagnostics = diagnostics,
+       _platforms = platforms ?? (() => PlatformRegistry.all),
        _isAutoSwitchEnabled = isAutoSwitchEnabled ?? (() => true),
        _isOfflineModeEnabled = isOfflineModeEnabled ?? (() => false),
        _now = now ?? DateTime.now,

@@ -272,7 +272,7 @@ class _RecommendationGrid extends ConsumerWidget {
               Expanded(
                 child: Container(
                   decoration: BoxDecoration(
-                    color: color.withValues(alpha: 0.1),
+                    color: color.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   clipBehavior: Clip.antiAlias,
@@ -282,17 +282,17 @@ class _RecommendationGrid extends ConsumerWidget {
                           fit: BoxFit.cover,
                           width: double.infinity,
                           memCacheWidth: 600,
-                          placeholder: (_, _) => Container(
-                            color: color.withValues(alpha: 0.1),
+                          placeholder: (_context, _) => Container(
+                            color: color.withOpacity(0.1),
                             child: Icon(Icons.music_note, color: color),
                           ),
-                          errorWidget: (_, _, _) => Container(
-                            color: color.withValues(alpha: 0.1),
+                          errorWidget: (_context, _, _error) => Container(
+                            color: color.withOpacity(0.1),
                             child: Icon(Icons.music_note, color: color),
                           ),
                         )
                       : Container(
-                          color: color.withValues(alpha: 0.1),
+                          color: color.withOpacity(0.1),
                           child: Icon(Icons.music_note, color: color),
                         ),
                 ),

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 
+import '../../../../core/compat/flutter_compat.dart';
 import '../../../../core/design/components/app_notice.dart';
 import '../../../../core/platform/platform_utils.dart';
 import '../../../../core/utils/snackbar_helper.dart';
@@ -26,7 +27,8 @@ import '../../domain/entities/download_task.dart';
 typedef DirectoryPicker = Future<String?> Function(String? dialogTitle);
 
 Future<String?> _pickDirectoryWithPlugin(String? dialogTitle) =>
-    FilePicker.getDirectoryPath(dialogTitle: dialogTitle);
+    // API19 移植：file_picker 8.0.0 中 getDirectoryPath 是实例方法，走 platform 单例。
+    FilePicker.platform.getDirectoryPath(dialogTitle: dialogTitle);
 
 class DownloadPage extends ConsumerWidget {
   const DownloadPage({

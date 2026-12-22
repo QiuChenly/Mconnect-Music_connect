@@ -110,10 +110,13 @@ LyricsLine displayLineFor(LyricsLine line, LyricsDisplayMode mode) {
 class LyricsDisplayModeNotifier extends StateNotifier<LyricsDisplayMode> {
   final Future<void> Function(String value)? _persist;
 
+  // API19 移植：Dart 3.3 不允许以下划线开头的命名参数，拆成公开参数 +
+  // 初始化列表赋值。
   LyricsDisplayModeNotifier({
     LyricsDisplayMode initial = LyricsDisplayMode.bilingual,
-    this._persist,
-  }) : super(initial);
+    Future<void> Function(String value)? persist,
+  }) : _persist = persist,
+       super(initial);
 
   Future<void> setMode(LyricsDisplayMode mode) async {
     state = mode;
@@ -131,10 +134,13 @@ class LyricsDisplayModeNotifier extends StateNotifier<LyricsDisplayMode> {
 class LyricsTypographyNotifier extends StateNotifier<LyricsTypography> {
   final Future<void> Function(LyricsTypography typography)? _persist;
 
+  // API19 移植：Dart 3.3 不允许以下划线开头的命名参数，拆成公开参数 +
+  // 初始化列表赋值。
   LyricsTypographyNotifier({
     LyricsTypography initial = const LyricsTypography(),
-    this._persist,
-  }) : super(initial.clamped());
+    Future<void> Function(LyricsTypography typography)? persist,
+  }) : _persist = persist,
+       super(initial.clamped());
 
   Future<void> setFontSize(double fontSize) =>
       _apply(state.copyWith(fontSize: fontSize));

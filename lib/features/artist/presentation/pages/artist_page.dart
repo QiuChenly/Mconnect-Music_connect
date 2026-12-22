@@ -106,7 +106,7 @@ class _ArtistPageState extends ConsumerState<ArtistPage> {
                         scrollDirection: Axis.horizontal,
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         itemCount: data.albums.length,
-                        separatorBuilder: (_, _) => const SizedBox(width: 12),
+                        separatorBuilder: (_context, _) => const SizedBox(width: 12),
                         itemBuilder: (context, index) => _AlbumCard(
                           album: data.albums[index],
                           platform: widget.platform,

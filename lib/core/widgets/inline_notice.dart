@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/l10n.dart';
+import '../compat/flutter_compat.dart';
 import '../theme/app_radius.dart';
 import '../theme/app_text.dart';
 
@@ -44,22 +45,22 @@ class InlineNotice extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final (background, foreground, icon) = switch (tone) {
       NoticeTone.info => (
-        scheme.surfaceContainerHighest.withValues(alpha: 0.6),
+        scheme.surfaceContainerHighestCompat.withOpacity(0.6),
         scheme.onSurfaceVariant,
         Icons.info_outline,
       ),
       NoticeTone.warning => (
-        scheme.tertiaryContainer.withValues(alpha: 0.45),
+        scheme.tertiaryContainer.withOpacity(0.45),
         scheme.onTertiaryContainer,
         Icons.warning_amber_outlined,
       ),
       NoticeTone.error => (
-        scheme.errorContainer.withValues(alpha: 0.45),
+        scheme.errorContainer.withOpacity(0.45),
         scheme.onErrorContainer,
         Icons.error_outline,
       ),
       NoticeTone.success => (
-        scheme.primaryContainer.withValues(alpha: 0.45),
+        scheme.primaryContainer.withOpacity(0.45),
         scheme.onPrimaryContainer,
         Icons.check_circle_outline,
       ),
@@ -75,7 +76,7 @@ class InlineNotice extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           leading ??
-              Icon(icon, size: 18, color: foreground.withValues(alpha: 0.9)),
+              Icon(icon, size: 18, color: foreground.withOpacity(0.9)),
           const SizedBox(width: 8),
           Expanded(
             child: Column(
@@ -91,7 +92,7 @@ class InlineNotice extends StatelessWidget {
                   Text(
                     detail!,
                     style: AppText.caption.copyWith(
-                      color: foreground.withValues(alpha: 0.82),
+                      color: foreground.withOpacity(0.82),
                     ),
                   ),
                 ],

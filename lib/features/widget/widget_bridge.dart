@@ -1,9 +1,12 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:home_widget/home_widget.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 
 import 'widget_actions.dart';
 import 'widget_state.dart';
@@ -188,10 +191,18 @@ class WidgetBridge {
           coverUrl.isNotEmpty &&
           !_coverIsLocalFile(coverUrl)) {
         try {
-          pluginCallCount++;
-          await HomeWidget.saveImage(
+          // API19 移植：home_widget 0.5.0 没有 `HomeWidget.saveImage`，
+          // 改为由 Dart 侧下载封面字节写到应用支持目录，再把绝对路径写进
+          // `coverPath`（原生 MconnectWidgetProvider 用 BitmapFactory.decodeFile
+          // 读取该路径，与旧 saveImage 落盘后的契约一致）。
+          final savedPath = await _downloadCoverToFile(
+            coverUrl,
             WidgetDataKeys.coverPath,
-            NetworkImage(coverUrl),
+          );
+          pluginCallCount++;
+          await HomeWidget.saveWidgetData<String>(
+            WidgetDataKeys.coverPath,
+            savedPath,
           );
         } catch (error, stack) {
           // 网络/解码失败 → 明确的"没有封面"，不要让上一次的封面残留
@@ -314,6 +325,39 @@ class WidgetBridge {
   /// 已经落盘的封面路径（绝对路径）不需要再解码一次。
   static bool _coverIsLocalFile(String value) =>
       value.startsWith('/') || value.startsWith('file:');
+
+  /// 下载网络封面并落盘到应用支持目录，返回绝对路径。
+  ///
+  /// API19 移植：替代 home_widget 新版才有的 `HomeWidget.saveImage`。
+  /// 目录与文件名与 home_widget 的约定一致：`<support>/home_widget/<key>.png`。
+  static Future<String> _downloadCoverToFile(String url, String key) async {
+    final support = await getApplicationSupportDirectory();
+    final directory = Directory(p.join(support.path, 'home_widget'));
+    if (!directory.existsSync()) {
+      directory.createSync(recursive: true);
+    }
+    final client = HttpClient()
+      ..connectionTimeout = const Duration(seconds: 10);
+    try {
+      final request = await client.getUrl(Uri.parse(url));
+      final response = await request.close();
+      if (response.statusCode != HttpStatus.ok) {
+        throw HttpException('封面下载失败：HTTP ${response.statusCode}');
+      }
+      final bytes = await response.fold<List<int>>(
+        <int>[],
+        (buffer, chunk) => buffer..addAll(chunk),
+      );
+      if (bytes.isEmpty) {
+        throw const HttpException('封面下载结果为空');
+      }
+      final file = File(p.join(directory.path, '$key.png'));
+      await file.writeAsBytes(bytes, flush: true);
+      return file.path;
+    } finally {
+      client.close(force: true);
+    }
+  }
 
   /// 读不到 `playerProvider.notifier` 时的上报口。
   ///

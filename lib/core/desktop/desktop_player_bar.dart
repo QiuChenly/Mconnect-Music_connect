@@ -15,6 +15,7 @@ import '../../features/player/presentation/widgets/volume_control.dart';
 import '../../models/audio_quality.dart';
 import '../../models/song.dart';
 import '../../l10n/l10n.dart';
+import '../compat/flutter_compat.dart';
 import '../design/components/app_menu.dart';
 import '../design/components/app_slider.dart';
 import '../design/design_tokens.dart';
@@ -111,7 +112,7 @@ class _DesktopPlayerBarState extends ConsumerState<DesktopPlayerBar> {
           // nearly opaque (a blurred backdrop here would spend the global budget
           // the navigation capsule and the mini player own).
           color: tokens.glass
-              ? tokens.surface.withValues(alpha: 0.92)
+              ? tokens.surface.withOpacity(0.92)
               : tokens.surface,
           border: Border(top: BorderSide(color: tokens.hairline)),
         ),
@@ -675,7 +676,7 @@ class _Cover extends StatelessWidget {
 
   Widget _placeholder(ColorScheme scheme) {
     return ColoredBox(
-      color: scheme.surfaceContainerHighest,
+      color: scheme.surfaceContainerHighestCompat,
       child: Icon(Icons.music_note, size: 22, color: scheme.onSurfaceVariant),
     );
   }
@@ -707,7 +708,7 @@ class _PlayButton extends StatelessWidget {
           width: size,
           height: size,
           child: Material(
-            color: enabled ? scheme.primary : scheme.surfaceContainerHighest,
+            color: enabled ? scheme.primary : scheme.surfaceContainerHighestCompat,
             shape: const CircleBorder(),
             child: InkWell(
               customBorder: const CircleBorder(),
@@ -764,7 +765,7 @@ class _QualityChip extends StatelessWidget {
           ),
           decoration: BoxDecoration(
             // A capsule, like every other "current value" chip in the redesign.
-            color: scheme.primary.withValues(alpha: 0.1),
+            color: scheme.primary.withOpacity(0.1),
             borderRadius: BorderRadius.circular(
               DesignTokens.of(context).pillRadius,
             ),
