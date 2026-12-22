@@ -97,7 +97,17 @@ dependencies:
   # AndroidManifest.xml) or the lookup silently resolves to nothing; the
   # w2w3 specs doc records that diff. Windows 10+ needs nothing.
   url_launcher: ^6.3.1
-  audio_metadata_reader: 0.0.2
+  # API19 移植：0.0.2 的 FLAC 解析器遇到 PADDING 块不跳过、ID3 的 USLT 歌词处理被注释掉，
+  # 恢复 1.4.1（实际代码不 import intl，其 intl ^0.19.0 约束由下方 dependency_overrides 钉回 0.18.1）
+  audio_metadata_reader: 1.4.1
+
+dependency_overrides:
+  # API19 移植：Flutter 3.19.6 的 flutter_localizations 锁定 intl 0.18.1，
+  # audio_metadata_reader 1.4.1 声明 intl ^0.19.0 但源码未引用，这里统一钉回 0.18.1
+  intl: 0.18.1
+  # API19 移植：share_plus 7.2.2 声明 mime ^1.0.4（仅 Web 路径用 lookupMimeType），
+  # audio_metadata_reader 1.4.1 需要 mime ^2.0.0；2.0.0 保留相同 API，统一钉到 2.0.0
+  mime: 2.0.0
 
 dev_dependencies:
   flutter_test:

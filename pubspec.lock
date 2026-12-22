@@ -101,10 +101,10 @@ packages:
     dependency: "direct main"
     description:
       name: audio_metadata_reader
-      sha256: "7a4dd74781c8ae536f46143b45d3479c9c97cf7e0a3b5a8bfe9dcf0d44c71b9f"
+      sha256: "3a8f69540f2c8ffab3d22fad65d3dd91a29170850766843390d2b5beebc902ee"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "0.0.2"
+    version: "1.4.1"
   audio_service:
     dependency: "direct main"
     description:
@@ -837,13 +837,13 @@ packages:
     source: hosted
     version: "1.11.0"
   mime:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
       name: mime
-      sha256: "801fd0b26f14a4a58ccb09d5892c3fbdeff209594300a542492cf13fba9d247a"
+      sha256: "41a20518f0cb1256669420fdba0cd90d21561e560ac240f26ef8322e45bb7ed6"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "1.0.6"
+    version: "2.0.0"
   nm:
     dependency: transitive
     description:

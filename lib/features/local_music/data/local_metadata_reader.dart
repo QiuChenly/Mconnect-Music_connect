@@ -59,10 +59,7 @@ class LocalAudioMetadata {
 /// returns.
 abstract class LocalMetadataReader {
   /// Returns `null` when the file has no readable tag container at all.
-  ///
-  /// API19 移植：audio_metadata_reader 0.0.2 的 `readMetadata` 返回
-  /// `Future<AudioMetadata>`，接口随之改为异步。
-  Future<LocalAudioMetadata?> read(String path, {bool coverArt = true});
+  LocalAudioMetadata? read(String path, {bool coverArt = true});
 }
 
 /// [LocalMetadataReader] backed by `audio_metadata_reader` (pure Dart: ID3v1 /
@@ -84,18 +81,20 @@ class AudioMetadataReader implements LocalMetadataReader {
   final bool coverArtEnabled;
 
   @override
-  Future<LocalAudioMetadata?> read(String path, {bool coverArt = true}) async {
+  LocalAudioMetadata? read(String path, {bool coverArt = true}) {
     final file = File(path);
-    // API19 移植：audio_metadata_reader 0.0.2 的 `readMetadata` 是异步 API，
-    // 解析失败时返回 `InvalidTag` 而不是抛异常，这里统一按"无标签"处理。
-    // 先嗅探容器，跳过包不支持的文件，避免无谓地打开文件句柄。
+    // `readMetadata` opens the file and only closes it on the *success* path
+    // (`parser.dart:18` + each parser's `reader.closeSync()`); for a file with no
+    // matching parser it throws `NoMetadataParserException` with the handle
+    // still open. On Windows that keeps the user's own music file locked until
+    // the isolate exits, so the container is sniffed first and files the package
+    // would reject are skipped without ever opening them for parsing.
     if (!_hasParseableContainer(file)) return null;
     try {
-      final metadata = await readMetadata(
+      final metadata = readMetadata(
         file,
         getImage: coverArtEnabled && coverArt,
       );
-      if (metadata is InvalidTag) return null;
       return LocalAudioMetadata(
         title: _clean(metadata.title),
         artist: _clean(metadata.artist),
@@ -108,6 +107,13 @@ class AudioMetadataReader implements LocalMetadataReader {
         // sidecar lyric file next to the track decoded.
         lyrics: _clean(metadata.lyrics),
       );
+    } on MetadataParserException {
+      // A recognized-but-corrupt container. The package leaks the handle here
+      // (there is no way to close it from the outside), which is why the scan
+      // runs in a throwaway isolate: every leaked handle dies with it.
+      return null;
+    } on NoMetadataParserException {
+      return null;
     } catch (_) {
       return null;
     }

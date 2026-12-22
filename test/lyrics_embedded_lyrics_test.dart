@@ -25,22 +25,21 @@ void main() {
     }
   });
 
-  test('reads the ID3 USLT lyrics of a real audio file', () async {
+  test('reads the ID3 USLT lyrics of a real audio file', () {
     final path = p.join(root.path, 'embedded.mp3');
     File(path).writeAsBytesSync(_id3v24WithLyrics('[00:01.00]内嵌歌词'));
 
-    // API19 移植：audio_metadata_reader 0.0.2 的读取接口是异步的。
-    final metadata = await AudioMetadataReader().read(path);
+    final metadata = AudioMetadataReader().read(path);
 
     expect(metadata, isNotNull);
     expect(metadata!.lyrics, '[00:01.00]内嵌歌词');
   });
 
-  test('a file without embedded lyrics reports none', () async {
+  test('a file without embedded lyrics reports none', () {
     final path = p.join(root.path, 'no-lyrics.mp3');
     File(path).writeAsBytesSync(_id3v24WithLyrics(null));
 
-    expect((await AudioMetadataReader().read(path))?.lyrics, isNull);
+    expect(AudioMetadataReader().read(path)?.lyrics, isNull);
   });
 
   test('LocalAudioMetadata carries the embedded lyrics', () {

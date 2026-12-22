@@ -120,12 +120,12 @@ void main() {
 
       // Warm the OS file cache so the number reflects parsing, not disk.
       for (var i = 0; i < samples; i++) {
-        await reader.read(p.join(root.path, 'sample$i.flac'));
+        reader.read(p.join(root.path, 'sample$i.flac'));
       }
 
       final watch = Stopwatch()..start();
       for (var i = 0; i < samples; i++) {
-        await reader.read(p.join(root.path, 'sample$i.flac'));
+        reader.read(p.join(root.path, 'sample$i.flac'));
       }
       watch.stop();
 

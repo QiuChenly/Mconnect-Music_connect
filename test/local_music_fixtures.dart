@@ -155,7 +155,7 @@ class CountingMetadataReader implements LocalMetadataReader {
   final List<String> readPaths = [];
 
   @override
-  Future<LocalAudioMetadata?> read(String path, {bool coverArt = true}) async {
+  LocalAudioMetadata? read(String path, {bool coverArt = true}) {
     calls++;
     readPaths.add(path);
     return inner.read(path, coverArt: coverArt);
