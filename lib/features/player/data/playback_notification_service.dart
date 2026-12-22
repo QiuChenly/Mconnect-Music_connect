@@ -135,6 +135,11 @@ class AudioServicePlayerController
           // 【需真机验收】
           androidNotificationIcon: 'drawable/ic_stat_music',
           androidStopForegroundOnPause: false,
+          // API19 移植：Android 4.4 的应用堆上限较小，audio_service 原生侧默认按
+          // 原图尺寸解码封面位图，大图会在设置播放元数据时触发 OutOfMemoryError
+          // 导致进程崩溃；统一限制封面解码边长，通知栏图标 256px 足够清晰。
+          artDownscaleWidth: 256,
+          artDownscaleHeight: 256,
         ),
       );
       _initialized = true;

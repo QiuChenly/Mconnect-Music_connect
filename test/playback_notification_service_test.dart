@@ -979,6 +979,17 @@ void main() {
         reason: 'smallIcon 只能是单色，渐变会被系统涂成灰块',
       );
     });
+
+    test('downscales notification artwork to keep API19 heap bounded', () {
+      // API19 移植：Android 4.4 应用堆上限小，audio_service 默认按原图解码封面
+      // 会触发 OutOfMemoryError 崩溃；配置必须同时给出宽高做采样降分辨率。
+      final source = File(
+        'lib/features/player/data/playback_notification_service.dart',
+      ).readAsStringSync();
+
+      expect(source, contains('artDownscaleWidth: 256'));
+      expect(source, contains('artDownscaleHeight: 256'));
+    });
   });
 }
 
