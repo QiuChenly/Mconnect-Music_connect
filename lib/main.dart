@@ -12,6 +12,7 @@ import 'core/desktop/desktop_shell_policy.dart';
 import 'core/diagnostics/crash_reporter.dart';
 import 'core/diagnostics/diagnostics_service.dart';
 import 'core/network/system_trust.dart';
+import 'core/platform/android_platform_capabilities.dart';
 import 'features/player/data/background_audio_initializer.dart';
 import 'features/widget/widget_bridge.dart';
 import 'features/widget/widget_bridge_observer.dart';
@@ -149,6 +150,9 @@ Future<void> _bootstrap() async {
     ),
   ]);
   diagnostics.startUiHeartbeat();
+  // API19 移植：在创建播放器前读取 Android SDK 级别，低版本据此跳过不支持的
+  // AudioEffect（否则 just_audio 初始化抛异常，setUrl 超时导致播放报错）。
+  await AndroidPlatformCapabilities.initialize();
   // Audio/session setup must finish before playback can be requested, but it
   // does not depend on the three jobs above (it is handed the already
   // initialised diagnostics instance).

@@ -4,6 +4,7 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mconnect/core/diagnostics/diagnostics_service.dart';
+import 'package:mconnect/core/platform/android_platform_capabilities.dart';
 import 'package:mconnect/core/platform/platform_utils.dart';
 import 'package:mconnect/features/audio_effects/presentation/providers/audio_effects_provider.dart';
 import 'package:just_audio/just_audio.dart' as just_audio;
@@ -36,6 +37,34 @@ void main() {
     addTearDown(() => PlatformUtils.setDebugOverride(null));
 
     expect(createAndroidEqualizerForPlatform(), isNull);
+  });
+
+  test('API19 Android skips unsupported AudioEffect pipeline', () {
+    // API19 移植：Android 4.4 的 AudioFlinger 没有 Equalizer/LoudnessEnhancer，
+    // 必须跳过创建，否则 just_audio 初始化抛异常导致播放 setUrl 超时。
+    PlatformUtils.setDebugOverride(AppPlatform.android);
+    AndroidPlatformCapabilities.setSdkIntForTest(19);
+    addTearDown(() {
+      PlatformUtils.setDebugOverride(null);
+      AndroidPlatformCapabilities.setSdkIntForTest(null);
+    });
+
+    expect(AndroidPlatformCapabilities.supportsAndroidAudioEffects, isFalse);
+    expect(createAndroidEqualizerForPlatform(), isNull);
+    expect(createAndroidLoudnessEnhancerForPlatform(), isNull);
+  });
+
+  test('Android 5+ keeps Android AudioEffect pipeline', () {
+    PlatformUtils.setDebugOverride(AppPlatform.android);
+    AndroidPlatformCapabilities.setSdkIntForTest(21);
+    addTearDown(() {
+      PlatformUtils.setDebugOverride(null);
+      AndroidPlatformCapabilities.setSdkIntForTest(null);
+    });
+
+    expect(AndroidPlatformCapabilities.supportsAndroidAudioEffects, isTrue);
+    expect(createAndroidEqualizerForPlatform(), isNotNull);
+    expect(createAndroidLoudnessEnhancerForPlatform(), isNotNull);
   });
 
   test(

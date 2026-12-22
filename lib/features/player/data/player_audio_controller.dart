@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
 
+import '../../../core/platform/android_platform_capabilities.dart';
 import '../../../core/platform/platform_utils.dart';
 
 class AudioPlaybackState {
@@ -300,12 +301,25 @@ class JustAudioController
 
 @visibleForTesting
 AndroidEqualizer? createAndroidEqualizerForPlatform() {
-  return PlatformUtils.isAndroid ? AndroidEqualizer() : null;
+  // API19 移植：Android 4.4（API19）AudioFlinger 不提供 Equalizer 音效实现，
+  // just_audio 初始化时构造 AudioEffect 会抛 IllegalArgumentException，
+  // 导致 setUrl 挂起超时、播放报错；低版本跳过系统音效管线。
+  if (!PlatformUtils.isAndroid ||
+      !AndroidPlatformCapabilities.supportsAndroidAudioEffects) {
+    return null;
+  }
+  return AndroidEqualizer();
 }
 
 @visibleForTesting
 AndroidLoudnessEnhancer? createAndroidLoudnessEnhancerForPlatform() {
-  return PlatformUtils.isAndroid ? AndroidLoudnessEnhancer() : null;
+  // API19 移植：同上，Android 4.4（API19）AudioFlinger 不支持 LoudnessEnhancer，
+  // 构造即失败，低版本不创建该音效。
+  if (!PlatformUtils.isAndroid ||
+      !AndroidPlatformCapabilities.supportsAndroidAudioEffects) {
+    return null;
+  }
+  return AndroidLoudnessEnhancer();
 }
 
 AudioPipeline? _androidAudioPipeline({

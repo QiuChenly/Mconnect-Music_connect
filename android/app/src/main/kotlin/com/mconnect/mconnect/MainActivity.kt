@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.media.MediaMetadataRetriever
 import android.net.Uri
+import android.os.Build
 import android.os.StrictMode
 import android.util.Log
 import android.webkit.MimeTypeMap
@@ -126,6 +127,8 @@ class MainActivity : AudioServiceActivity() {
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "getRoundedCornerRadius" -> result.success(roundedCornerRadiusDp())
+                    // API19 移植：向 Dart 暴露 SDK_INT，供播放器在低版本跳过不支持的 AudioEffect。
+                    "getAndroidSdkInt" -> result.success(Build.VERSION.SDK_INT)
                     else -> result.notImplemented()
                 }
             }
