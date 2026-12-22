@@ -403,9 +403,12 @@ void main() {
     // Auto-cleanup runs from the completion callback and stats real files, so
     // wait for the eviction instead of assuming a fixed number of event-loop
     // turns is enough.
+    // API19 移植：removeTask 移除记录后 cleanupOfflineCache 还会再扫一次磁盘刷新
+    // offlineCacheBytes，这里把字节数刷新也纳入等待条件，避免抢在刷新前断言。
     await _waitFor(
       () =>
-          !notifier.state.tasks.any((task) => task.id == leastRecentlyUsed.id),
+          !notifier.state.tasks.any((task) => task.id == leastRecentlyUsed.id) &&
+          notifier.state.estimatedOfflineCacheBytes < 1024 * 1024,
     );
 
     final remaining = notifier.state.tasks.map((task) => task.id).toList();
