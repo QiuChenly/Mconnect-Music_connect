@@ -94,11 +94,14 @@ void main() {
 
   /// The row that is currently highlighted: its plate is the primary colour at
   /// 12% (see the palette's row builder).
+  ///
+  /// API19 移植：Flutter 3.19 的 Color 以 8 位整数存 alpha（withOpacity 量化），
+  /// 0.12 会落成 31/255≈0.1216，这里按 1/255 的量化误差做容差比较。
   Finder highlightedRow() => find.byWidgetPredicate(
     (widget) =>
         widget is Container &&
         widget.color != null &&
-        (widget.color!.aCompat - 0.12).abs() < 0.001,
+        (widget.color!.aCompat - 0.12).abs() < 1 / 255,
   );
 
   testWidgets('opens with at least 12 commands', (tester) async {
