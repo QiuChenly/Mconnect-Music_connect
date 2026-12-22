@@ -167,14 +167,19 @@ Future<void> _bootstrap() async {
     crashReporter,
     // Unchanged red-screen text: this only adds "report it on the way out".
     buildErrorWidget: (details) {
-      return Material(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(
-              '发生了错误\n${details.exceptionAsString()}',
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: Colors.red),
+      // API19 移植：ErrorWidget 挂在 MaterialApp 之上时没有 Directionality，
+      // 直接渲染 Text 会触发每秒刷屏的 Directionality 断言；这里显式包一层。
+      return Directionality(
+        textDirection: TextDirection.ltr,
+        child: Material(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Text(
+                '发生了错误\n${details.exceptionAsString()}',
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.red),
+              ),
             ),
           ),
         ),

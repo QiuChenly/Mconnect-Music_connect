@@ -206,7 +206,13 @@ class _MconnectAppState extends ConsumerState<MconnectApp>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    ref.read(authProvider.notifier).init();
+    // API19 移植：Flutter 3.19 在首帧挂载期间（initState）同步修改 provider 状态时，
+    // riverpod 的 debugCanModifyProviders 钩子会把 ProviderScope 元素标脏，
+    // 触发 framework.dart '!_dirty' 断言；这里延后到首帧完成后再恢复会话。
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ref.read(authProvider.notifier).init();
+    });
 
     // Windows only: the runner owns SMTC, the tray icon, window state, the
     // single-instance hand-off and the `mconnect://` launch argument. Every call
