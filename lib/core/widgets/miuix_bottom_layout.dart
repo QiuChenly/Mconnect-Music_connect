@@ -32,11 +32,13 @@ import 'floating_glass_nav_bar.dart';
 ///   content inset             144   = 96 + 48
 /// ```
 ///
-/// The player's inset is **independent of whether the nav capsule is visible**.
-/// That is deliberate: a constant inset keeps the page's content padding — and
-/// therefore the mini player itself — identical on every route, which is what
-/// removes the jump. The cost is that on a route without the nav capsule the
-/// player floats 96 dp above the bottom edge.
+/// On the home route the nav capsule is mounted and the player sits above it at
+/// the full 96 dp (glass) / 88 dp (material) inset. On secondary routes the nav
+/// capsule is hidden, so the player drops to just above the system safe area
+/// (`viewPadding.bottom + playerGap`) and the page content only reserves that
+/// player zone — or just `viewPadding.bottom` when nothing is playing. Keeping
+/// the 96 dp column on a secondary route left a blank band where the four nav
+/// buttons used to be.
 class MiuixBottomLayout {
   MiuixBottomLayout._();
 
@@ -70,43 +72,65 @@ class MiuixBottomLayout {
   static const double materialNavBarHeight = 80;
 
   /// Distance from the bottom edge of the screen to the bottom of the player
-  /// capsule.
+  /// capsule when the nav capsule is mounted.
   ///
-  /// Depends only on the nav capsule's own geometry, never on whether that
-  /// capsule is currently mounted.
+  /// Depends only on the nav capsule's own geometry, never on whether the
+  /// player itself is visible.
   static double playerBottomInset(BuildContext context) =>
       navBottomInset(context) + navCapsuleHeight(context) + playerGap;
 
-  /// The player's bottom inset for the active bottom-bar style.
+  /// 没有底部导航胶囊时，播放器胶囊底边到屏幕底部的距离。
   ///
-  /// The two styles have genuinely different bottom geometry, and sharing one
-  /// number between them was a defect: the Miuix inset (`36 + 52`) was applied
-  /// under Material too, where the bar is a flush 80 dp `NavigationBar` with no
-  /// outer margin — so the player sat 16 dp *inside* an opaque bar and its lower
-  /// part was painted over.
-  static double playerBottomInsetFor(BuildContext context, DesignStyle style) =>
-      style == UiStyle.material
-      ? materialNavBarHeight +
-            playerGap // 80 + 8 = 88
-      : playerBottomInset(context); // 36 + 52 + 8 = 96
+  /// 二级页（例如每日推荐、喜欢）隐藏了底部四个按钮；此时若仍沿用主页面
+  /// “导航胶囊 + 间距 + 播放器”的高度，按钮位置会留下一整块空白。没有导航
+  /// 胶囊时只保留系统底部安全区 `viewPadding.bottom` 与设计间隔 [playerGap]，
+  /// 播放器紧贴安全区上方。
+  static double playerBottomInsetWithoutNav(BuildContext context) =>
+      MediaQuery.viewPaddingOf(context).bottom + playerGap;
+
+  /// 按底栏是否挂载返回播放器胶囊的底部内边距。
+  ///
+  /// 有底栏：沿用各风格自己的完整底部几何（Material 80 + 8，Miuix 36 + 52 + 8）。
+  /// 无底栏（二级页）：不再为已隐藏的导航胶囊保留高度，只留系统安全区 + 间距，
+  /// 避免“按钮消失但占位还在”。
+  static double playerBottomInsetFor(
+    BuildContext context,
+    DesignStyle style, {
+    bool hasNavBar = true,
+  }) {
+    if (!hasNavBar) return playerBottomInsetWithoutNav(context);
+    return style == UiStyle.material
+        ? materialNavBarHeight +
+              playerGap // 80 + 8 = 88
+        : playerBottomInset(context); // 36 + 52 + 8 = 96
+  }
 
   /// Total distance the floating stack reaches up from the bottom edge, i.e.
   /// the inset a page must reserve so its content is never covered.
   static double contentInset(BuildContext context) =>
       playerBottomInset(context) + playerHeight;
 
-  /// The page-content reserve for the active style.
+  /// 页面内容需要避让的底部净空（按风格、底栏与播放器状态计算）。
   ///
-  /// The nav bar always sits *below* the player, so it contributes nothing to
-  /// this reserve; [hasNavBar] is part of the signature so call sites state which
-  /// shape they are laying out, and so a future style whose bar floats over the
-  /// content can account for it here rather than at every call site.
+  /// * 有底部导航栏（主页面 `/`）：保持原有完整净空，不随播放器是否空闲变化，
+  ///   这样主页面的导航栏 / 迷你播放器 / 占位维持原样。
+  /// * 无底部导航栏且当前有歌（二级页播放中）：只避让播放器胶囊本身，不再包含
+  ///   已隐藏的导航胶囊高度，列表可以向下扩展。
+  /// * 无底部导航栏且当前无歌（二级页空闲）：只保留系统底部安全区
+  ///   `viewPadding.bottom`，底部占位真正收起，内容扩展填满。
   static double contentInsetFor(
     BuildContext context,
     DesignStyle style, {
     required bool hasNavBar,
+    bool hasPlayer = true,
   }) {
-    return playerBottomInsetFor(context, style) + playerHeight;
+    if (hasNavBar) {
+      return playerBottomInsetFor(context, style) + playerHeight;
+    }
+    if (!hasPlayer) {
+      return MediaQuery.viewPaddingOf(context).bottom;
+    }
+    return playerBottomInsetWithoutNav(context) + playerHeight;
   }
 
   /// Distance from the bottom edge to the bottom of the nav capsule, including

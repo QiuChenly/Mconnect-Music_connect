@@ -12,7 +12,6 @@ import 'package:mconnect/core/theme/app_background.dart';
 import 'package:mconnect/core/theme/app_background_provider.dart';
 import 'package:mconnect/core/theme/app_theme.dart';
 import 'package:mconnect/core/theme/ui_style_provider.dart';
-import 'package:mconnect/core/widgets/miuix_bottom_layout.dart';
 import 'package:mconnect/core/widgets/miuix_bottom_stack.dart';
 import 'package:mconnect/features/player/presentation/providers/player_provider.dart';
 
@@ -277,12 +276,13 @@ void main() {
     await tester.pump(const Duration(milliseconds: 600));
   });
 
-  testWidgets('page content still stops short of the floating capsules', (
+  testWidgets('二级页空闲时路由内容扩展填满，不再为隐藏的底栏占位', (
     tester,
   ) async {
-    // The other half of the same change: moving the clearance from around the
-    // Navigator into each route must not let content slide back under the mini
-    // player / nav capsule.
+    // 进入每日推荐/喜欢等二级页时底部四个按钮本应消失；旧实现仍按主页面
+    // 的 contentInsetFor(hasNavBar:false) 预留 136/144 dp，列表被顶上去、
+    // 下方空白不扩展。现在无歌时二级页只保留系统底部安全区（此处为 0），
+    // 内容区应真正填满整个视口。
     tester.view.devicePixelRatio = 1.0;
     tester.view.physicalSize = const Size(400, 820);
     addTearDown(tester.view.resetPhysicalSize);
@@ -295,13 +295,6 @@ void main() {
     final insetHost = find.byType(RouteBottomInset);
     expect(insetHost, findsWidgets);
 
-    final expectedInset =
-        MiuixBottomLayout.playerBottomInsetFor(
-          tester.element(insetHost.first),
-          DesignStyle.flat,
-        ) +
-        MiuixBottomLayout.playerHeight;
-
     final content = tester.getRect(
       find
           .descendant(of: insetHost.first, matching: find.byType(Scaffold))
@@ -310,16 +303,10 @@ void main() {
 
     expect(
       content.height,
-      closeTo(820 - expectedInset, 0.5),
-      reason:
-          'the routed content must reserve the floating stack clearance '
-          '($expectedInset dp), even though the sheet above it does not',
+      closeTo(820, 0.5),
+      reason: '二级页空闲时内容应扩展填满视口，不保留底栏/播放器占位',
     );
-    expect(
-      content.bottom,
-      lessThan(820),
-      reason: 'content reaching the bottom edge would sit under the capsules',
-    );
+    expect(content.bottom, closeTo(820, 0.5));
   });
 
   testWidgets('the player route plate keeps one box in both styles', (

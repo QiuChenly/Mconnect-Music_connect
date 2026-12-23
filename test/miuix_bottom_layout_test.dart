@@ -18,7 +18,6 @@ import 'package:mconnect/features/player/presentation/widgets/mini_player_bar.da
 import 'package:mconnect/models/artist.dart';
 import 'package:mconnect/models/platform_type.dart';
 import 'package:mconnect/models/song.dart';
-import '../lib/core/compat/flutter_compat.dart';
 
 const _song = Song(
   id: 'song-1',
@@ -379,31 +378,99 @@ void main() {
     ) async {
       useTallSurface(tester);
       await tester.pumpWidget(
-        host(child: const MiuixBottomStack(child: SizedBox.expand())),
-      );
-      await tester.pump();
-
-      final playerRect = tester.getRect(find.byType(MiniPlayerBar));
-      // 800-tall surface; the capsule's bottom edge must be the shared inset.
-      expect(playerRect.bottom, closeTo(800 - (36 + 52 + 8), 0.5));
-    });
-
-    testWidgets('an idle player collapses but keeps the layout slot', (
-      tester,
-    ) async {
-      useTallSurface(tester);
-      await tester.pumpWidget(
         host(
-          withSong: false,
-          child: const MiuixBottomStack(child: SizedBox.expand()),
+          child: const MiuixBottomStack(
+            navBar: AppBottomNavBar(
+              selectedIndex: 0,
+              onDestinationSelected: _noop,
+            ),
+            child: SizedBox.expand(),
+          ),
         ),
       );
       await tester.pump();
 
-      // No song -> nothing painted, and the content inset drops to the nav
-      // capsule only, so an idle page does not carry a 48 dp hole.
       final playerRect = tester.getRect(find.byType(MiniPlayerBar));
-      expect(playerRect.height, 0);
+      // 800-tall surface; with the home nav bar mounted, the capsule's bottom
+      // edge must be the shared inset (36 + 52 + 8).
+      expect(playerRect.bottom, closeTo(800 - (36 + 52 + 8), 0.5));
+    });
+
+    testWidgets('二级页无底栏且空闲时占位真正收起', (tester) async {
+      useTallSurface(tester);
+      final childKey = GlobalKey();
+      await tester.pumpWidget(
+        host(
+          withSong: false,
+          child: MiuixBottomStack(child: SizedBox.expand(key: childKey)),
+        ),
+      );
+      await tester.pump();
+      expect(
+        tester.getSize(find.byKey(childKey)).height,
+        800,
+        reason: '二级页空闲时底部占位必须真正收起，内容区扩展填满',
+      );
+      expect(find.byType(MiniPlayerBar), findsNothing);
+    });
+
+    testWidgets('二级页无底栏有歌时只避让播放器胶囊', (tester) async {
+      useTallSurface(tester);
+      final childKey = GlobalKey();
+      await tester.pumpWidget(
+        host(child: MiuixBottomStack(child: SizedBox.expand(key: childKey))),
+      );
+      await tester.pump();
+      final playerRect = tester.getRect(find.byType(MiniPlayerBar));
+      expect(
+        playerRect.bottom,
+        closeTo(800 - MiuixBottomLayout.playerGap, 0.5),
+        reason: '二级页不保留已隐藏的导航胶囊高度，播放器只让出安全区与间距',
+      );
+      expect(
+        tester.getSize(find.byKey(childKey)).height,
+        800 - (MiuixBottomLayout.playerGap + MiuixBottomLayout.playerHeight),
+        reason: '二级页有歌时只避让迷你播放器胶囊，不再保留导航胶囊占位',
+      );
+    });
+
+    testWidgets('二级页保留系统底部安全区且不遮挡内容', (tester) async {
+      useTallSurface(tester);
+      tester.view.viewPadding = const FakeViewPadding(bottom: 24);
+      addTearDown(tester.view.resetViewPadding);
+      final childKey = GlobalKey();
+      await tester.pumpWidget(
+        host(
+          withSong: false,
+          child: MiuixBottomStack(child: SizedBox.expand(key: childKey)),
+        ),
+      );
+      await tester.pump();
+      expect(
+        tester.getSize(find.byKey(childKey)).height,
+        800 - 24,
+        reason: '二级页空闲时仍需保留系统底部安全区，避免内容被手势条遮挡',
+      );
+    });
+
+    testWidgets('二级页有歌时播放器与内容避让同时包含系统安全区', (tester) async {
+      useTallSurface(tester);
+      tester.view.viewPadding = const FakeViewPadding(bottom: 24);
+      addTearDown(tester.view.resetViewPadding);
+      final childKey = GlobalKey();
+      await tester.pumpWidget(
+        host(child: MiuixBottomStack(child: SizedBox.expand(key: childKey))),
+      );
+      await tester.pump();
+      final playerRect = tester.getRect(find.byType(MiniPlayerBar));
+      expect(
+        playerRect.bottom,
+        closeTo(800 - 24 - MiuixBottomLayout.playerGap, 0.5),
+      );
+      expect(
+        tester.getSize(find.byKey(childKey)).height,
+        800 - (24 + MiuixBottomLayout.playerGap + MiuixBottomLayout.playerHeight),
+      );
     });
 
     testWidgets('insetChild decides whether the child reserves the clearance', (
@@ -422,7 +489,13 @@ void main() {
 
       await tester.pumpWidget(
         host(
-          child: MiuixBottomStack(child: SizedBox.expand(key: childKey)),
+          child: MiuixBottomStack(
+            navBar: const AppBottomNavBar(
+              selectedIndex: 0,
+              onDestinationSelected: _noop,
+            ),
+            child: SizedBox.expand(key: childKey),
+          ),
         ),
       );
       await tester.pump();

@@ -3962,3 +3962,25 @@ final gTk = pSkey != null ? _hash5381(pSkey) : 5381;   // ← int（:614 定义 
 
 - **系统返回**：只移除 `enableOnBackInvokedCallback` 只能修 Android 13/14；Android 15+ 对 targetSdk 35+ 默认开启预测返回，三级页（/platform-playlists → /playlist/:platform/:id）按返回仍直接 finish Activity 回桌面。改为在 MainActivity 显式声明 `android:enableOnBackInvokedCallback="false"`，强制所有 Android 版本走 legacy `onBackPressed → Flutter popRoute → go_router.popRoute`。`system_back_nesting_test` 用真实 appRouter 压入 歌单列表→歌单详情，连续两次 `handlePopRoute` 依次回到 /platform-playlists 与 /；`android_predictive_back_test` 断言清单值为 false。
 - **滑动切页底部栏不更新**：`HomeScreen._onPageChanged` 只更新自己的 `_currentIndex` 并 `context.go`，壳层 `AppRouteShell._tabIndex` 依赖 didChangeDependencies 镜像，实机/发布构建中不可靠，底部栏仍显示上一项。`TabHostScope` 新增 `onTabChanged` 回调；`HomeScreen._onPageChanged` 在壳内调用它，`AppRouteShell._onSwipeTabChanged` 直接 `setState(_tabIndex = i)` 并 `go('/?tab=i')`；独立运行时仍走本地 navBar。Material 与玻璃共用该索引。`home_swipe_nav_sync_test` 用真实路由左右滑动，断言外层 AppBottomNavBar 与 Material NavigationBar 的 selectedIndex 以及 URL 同步变化。
+
+
+
+## 2026-12-23 阶段 AC：播放页底部留白 + 二级页底部占位收起
+
+> 说明：用户后续确认「进度条从中间开始」是看错了，进度条本身就是对的；本阶段未修改任何进度条/AppSlider/seek 逻辑（`app_slider.dart`、`mini_player_bar.dart`、`player_provider.dart` 均未动）。
+
+### AC.1 播放页底部大块空白
+
+- 根因：`lib/features/player/presentation/screens/player_screen.dart` 的根路由 `/player` body 为 `LayoutBuilder > SingleChildScrollView > ConstrainedBox(minHeight) > Column(mainAxisAlignment: MainAxisAlignment.center)`；内容高度不足一屏时上下对称留白，多出的高度各分一半落在底部（414x840 下控制行距底边约 90dp+），且无 `bottomNavigationBar` 时 Scaffold 虽对外保留 `MediaQuery.padding.bottom`，页面自身未消费系统底部安全区。
+- 修复：body 外层加 `Padding(EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom))` 避让系统底部安全区；`Column.mainAxisAlignment` 由 `center` 改为 `end`，底部控制区贴安全区上沿，多余高度留在内容上方。未写死像素、未用负 margin。
+- 回归：新增 `test/player_screen_bottom_layout_test.dart`（414x840 无安全区：控制行 bottom = 840-12、maxScrollExtent == 0；414x736 + bottom 24 安全区：控制行 bottom = 736-24-12 且进度条不越入安全区）。红→绿：临时改回 `center` 时首条失败（Expected 828, Actual 751.5），恢复 `end` 后通过。
+
+### AC.2 二级页（每日推荐/喜欢等）底部按钮消失但仍占位，列表被顶上有空白
+
+- 根因：`lib/core/widgets/miuix_bottom_layout.dart` 的 `contentInsetFor(context, style, {required hasNavBar})` 忽略 `hasNavBar`，恒返回 `playerBottomInsetFor + playerHeight`（glass 96+48=144 / flat 88+48=136）；`MiuixBottomStack`（`miuix_bottom_stack.dart`）在二级页 `navBar == null` 时仍挂载空闲收缩的 `MiniPlayerBar` 且无播放器也按播放态留白；`RouteBottomInset` 对所有 ShellRoute 叶子页固定按底栏+播放器占位。于是 `app_router.dart` 中 `navBar: null` 的 `/recommendations`、`/likes` 等页面底部被压短 136/144dp，内容区不扩展。
+- 修复：
+  - `MiuixBottomLayout` 新增 `playerBottomInsetWithoutNav(context)`（`viewPadding.bottom + playerGap`）；`playerBottomInsetFor(..., {hasNavBar = true})` 无底栏时返回该值；`contentInsetFor(..., {required hasNavBar, hasPlayer = true})`：主页有底栏保持原完整占位（144/136）；二级页无播放器仅返回 `viewPadding.bottom`（占位真正收起、内容扩展填满、保留系统安全区）；二级页有播放器返回 `playerBottomInsetWithoutNav + playerHeight`（只避让迷你播放器，不保留隐藏的底栏胶囊高度）。主页 `contentInset(context)` 公式不变。
+  - `MiuixBottomStack` 改为 `ConsumerWidget`，经 `playerProvider.select((s) => s.currentSong)` 判断二级页（`navBar == null`）是否挂载 `MiniPlayerBar` 并决定 `hasPlayer`；主页 `navBar != null` 行为保持不变。`RouteBottomInset` 新增 `hasNavBar` 参数并同样按播放器状态计算占位；`app_router.dart` 的 `_appPage` 传 `hasNavBar: state.uri.path == '/'`。
+  - 播放器与占位统一读取 `MiuixBottomLayout.playerBottomInsetFor`，二级页播放器落位 `bottom: viewPadding.bottom + 8`。
+- 回归：`test/miuix_bottom_layout_test.dart` 新增/更新 4 个动态几何用例（二级页空闲内容 800、有歌仅避让播放器 792/744、安全区 24 时 776、有歌+安全区 768/720）；`test/secondary_plate_geometry_test.dart` 旧断言（二级页预留 136）改为校验二级页无歌内容高度=820（扩展填满）。红→绿：临时恢复旧 `contentInsetFor` 恒完整占位时 5 条断言失败（800→656、744→656、776→642、720→642、820→684），恢复新逻辑后全部通过。
+- 风险/说明：`MiuixBottomStack` 现依赖 Riverpod `ProviderScope`（App 入口与已有测试均已具备）；二级页播放状态切换会重建壳层 Stack 内的占位与迷你播放器，属预期行为。

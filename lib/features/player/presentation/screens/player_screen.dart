@@ -189,6 +189,9 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
     final duration = _duration;
     final scheme = Theme.of(context).colorScheme;
     final tokens = DesignTokens.of(context);
+    // 播放页是根路由，不会经过主壳层的底部占位；这里只需避让系统底部安全区，
+    // 避免手势导航栏/实体导航栏遮挡进度条与播放控制区。
+    final bottomSafeInset = MediaQuery.paddingOf(context).bottom;
 
     return GestureDetector(
       behavior: HitTestBehavior.translucent,
@@ -371,9 +374,11 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
             ),
           ],
         ),
-        body: song == null
-            ? Center(child: Text(context.l10n.playerNotPlaying))
-            : LayoutBuilder(
+        body: Padding(
+          padding: EdgeInsets.only(bottom: bottomSafeInset),
+          child: song == null
+              ? Center(child: Text(context.l10n.playerNotPlaying))
+              : LayoutBuilder(
                 builder: (context, constraints) {
                   final artworkSize = constraints.maxHeight < 620
                       ? 220.0
@@ -418,7 +423,10 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 32),
                           child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
+                            // 底部控制区贴住安全区上沿：内容不足一屏时不再上下居中
+                            // 把整块内容抬高、在屏幕底部留下大片空白；多出的高度
+                            // 留在内容上方。系统底部安全区已由外层 Padding 扣掉。
+                            mainAxisAlignment: MainAxisAlignment.end,
                             children: [
                               const SizedBox(height: 12),
                               // Album art or Lyrics with crossfade. Both branches
@@ -847,6 +855,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
                   );
                 },
               ),
+        ),
       ),
     );
   }

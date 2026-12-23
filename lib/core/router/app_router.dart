@@ -594,7 +594,9 @@ AppMotionPage<void> _appPage(
       // "重复 / 缩小 / 黑边" that was reported earlier. (The frosted sheet *may*
       // paint a copy, but only because it is pinned to `AppBackgroundViewport` and
       // asserted pixel-equal by `test/secondary_plate_geometry_test.dart`.)
-      final content = insetContent ? RouteBottomInset(child: child) : child;
+      final content = insetContent
+          ? RouteBottomInset(hasNavBar: state.uri.path == '/', child: child)
+          : child;
       return buildAppPageTransition(
         animation: animation,
         secondaryAnimation: secondaryAnimation,

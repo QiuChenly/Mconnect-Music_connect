@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../desktop/desktop_shell_policy.dart';
 import '../theme/ui_style_provider.dart';
 import 'miuix_bottom_layout.dart';
+import '../../features/player/presentation/providers/player_provider.dart';
 import '../../features/player/presentation/widgets/mini_player_bar.dart';
 
 /// The app's floating bottom layer: the mini-player capsule — painted once for
@@ -57,7 +58,7 @@ import '../../features/player/presentation/widgets/mini_player_bar.dart';
 ///
 /// Keep the default `true` for a stack that hosts page content directly — that
 /// is what `HomeScreen` does when no `ShellRoute` is above it.
-class MiuixBottomStack extends StatelessWidget {
+class MiuixBottomStack extends ConsumerWidget {
   /// The page content. Receives bottom padding sized to the capsules in play, so
   /// it is never covered.
   final Widget child;
@@ -97,20 +98,31 @@ class MiuixBottomStack extends StatelessWidget {
     this.insetChild = true,
   });
 
+  /// 当前是否真的需要绘制迷你播放器。
+  ///
+  /// 通过 Riverpod 读取 `currentSong`，用于让底部占位随页面状态真正收起：
+  /// * 有底栏（主页面 `/`）时始终保留原行为，即使空闲也按播放态占位，保持
+  ///   主页面导航/迷你播放器/内容内边距不随播放状态抖动；
+  /// * 无底栏（二级页）时仅在 `currentSong != null` 时绘制播放器并预留播放器
+  ///   胶囊高度，空闲时不再留下整段空白。
+  bool _shouldShowPlayer(WidgetRef ref) {
+    if (!showPlayer) return false;
+    if (navBar != null) return true;
+    return ref.watch(playerProvider.select((s) => s.currentSong)) != null;
+  }
+
   @override
-  Widget build(BuildContext context) {
-    // The content must clear the player capsule, which floats above everything
-    // else at the bottom. The nav bar always sits *below* the player, so it adds
-    // nothing here.
-    //
-    // Deliberately computed for a *playing* player even when idle: keying this on
-    // `currentSong != null` would make the page padding change the moment
-    // playback starts, and `MiniPlayerBar` already collapses to nothing when
-    // idle, so the cost is only a little slack at the bottom of a silent page.
+  Widget build(BuildContext context, WidgetRef ref) {
+    final showFloatingPlayer = _shouldShowPlayer(ref);
+    // 内容需要避让的底部净空：
+    // - 有底栏时保持原有完整净空（与播放器空闲与否无关）；
+    // - 二级页有歌时只避让播放器胶囊；
+    // - 二级页空闲时只剩系统底部安全区，内容区扩展填满。
     final inset = MiuixBottomLayout.contentInsetFor(
       context,
       style,
       hasNavBar: navBar != null,
+      hasPlayer: showFloatingPlayer,
     );
 
     return Stack(
@@ -132,11 +144,15 @@ class MiuixBottomStack extends StatelessWidget {
         // would still draw over the player wherever they overlap.
         if (navBar != null)
           Positioned(left: 0, right: 0, bottom: 0, child: navBar!),
-        if (showPlayer)
+        if (showFloatingPlayer)
           Positioned(
             left: MiuixBottomLayout.playerSideMargin,
             right: MiuixBottomLayout.playerSideMargin,
-            bottom: MiuixBottomLayout.playerBottomInsetFor(context, style),
+            bottom: MiuixBottomLayout.playerBottomInsetFor(
+              context,
+              style,
+              hasNavBar: navBar != null,
+            ),
             child: const MiniPlayerBar(floating: true),
           ),
       ],
@@ -163,7 +179,17 @@ class MiuixBottomStack extends StatelessWidget {
 class RouteBottomInset extends ConsumerWidget {
   final Widget child;
 
-  const RouteBottomInset({super.key, required this.child});
+  /// 该路由是否挂载底部导航胶囊（主页面 `/`）。
+  ///
+  /// 主页面需要保留完整底部净空；二级页没有底部四个按钮，按播放器状态收起
+  /// 占位，空闲时只保留系统底部安全区。
+  final bool hasNavBar;
+
+  const RouteBottomInset({
+    super.key,
+    required this.child,
+    this.hasNavBar = false,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -173,12 +199,19 @@ class RouteBottomInset extends ConsumerWidget {
     // the mobile path stays byte-for-byte unchanged.
     if (DesktopShellPolicy.isEnabled) return child;
     final style = ref.watch(uiStyleProvider).style;
+    // 二级页没有底部四个按钮，占位必须随播放器状态真正收起：
+    // 有歌时只为迷你播放器留出胶囊高度，空闲时只保留系统底部安全区，内容区
+    // 扩展填满，不再为已隐藏的导航胶囊保留 144/136 dp。
+    final hasPlayer = hasNavBar
+        ? true
+        : ref.watch(playerProvider.select((s) => s.currentSong)) != null;
     return Padding(
       padding: EdgeInsets.only(
         bottom: MiuixBottomLayout.contentInsetFor(
           context,
           style,
-          hasNavBar: false,
+          hasNavBar: hasNavBar,
+          hasPlayer: hasPlayer,
         ),
       ),
       child: child,
