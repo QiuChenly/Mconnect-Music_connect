@@ -31,6 +31,12 @@ subprojects { proj ->
                 if (sdkInt < 34) {
                     proj.android.compileSdkVersion 34
                 }
+                // API19 移植：sqlite3_flutter_libs 0.5.42 声明 compileSdk=35，而 AGP 7.2.0 自带
+                // 的 aapt2 7.2.0 无法解析 android-35 的 resources.arsc（release 构建 verifyReleaseResources
+                // 报 RES_TABLE_TYPE_TYPE entry offsets overlap），本机 android-34 完整可用，统一压回 34
+                if (sdkInt > 34) {
+                    proj.android.compileSdkVersion 34
+                }
             }
             def co = proj.android.compileOptions
             if (co.sourceCompatibility != null && co.sourceCompatibility.toString().contains('17')) {
